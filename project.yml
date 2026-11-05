@@ -1,0 +1,73 @@
+name: InterviewSpeakingCoach
+options:
+  bundleIdPrefix: net.icuai
+  deploymentTarget:
+    macOS: '15.0'
+    iOS: '18.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '0.2.0'
+    CURRENT_PROJECT_VERSION: '1'
+    SWIFT_EMIT_LOC_STRINGS: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ''
+targets:
+  InterviewSpeakingCoach-macOS:
+    type: application
+    platform: macOS
+    sources: [App, Models, Services, ViewModels, Views]
+    settings:
+      base:
+        PRODUCT_NAME: InterviewSpeakingCoach
+        PRODUCT_MODULE_NAME: InterviewSpeakingCoach
+        PRODUCT_BUNDLE_IDENTIFIER: net.icuai.interviewspeakingcoach.macos
+        INFOPLIST_FILE: Support/macOS-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Support/macOS.entitlements
+        ENABLE_APP_SANDBOX: YES
+  InterviewSpeakingCoach-iOS:
+    type: application
+    platform: iOS
+    sources: [App, Models, Services, ViewModels, Views]
+    settings:
+      base:
+        PRODUCT_NAME: InterviewSpeakingCoach
+        PRODUCT_MODULE_NAME: InterviewSpeakingCoach
+        PRODUCT_BUNDLE_IDENTIFIER: net.icuai.interviewspeakingcoach.ios
+        INFOPLIST_FILE: Support/iOS-Info.plist
+        TARGETED_DEVICE_FAMILY: '1,2'
+  InterviewSpeakingCoachTests-macOS:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: InterviewSpeakingCoach-macOS
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: InterviewSpeakingCoachTests
+  InterviewSpeakingCoachTests-iOS:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: InterviewSpeakingCoach-iOS
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: InterviewSpeakingCoachTests
+schemes:
+  InterviewSpeakingCoach-macOS:
+    build:
+      targets:
+        InterviewSpeakingCoach-macOS: all
+    run:
+      config: Debug
+    test:
+      targets: [InterviewSpeakingCoachTests-macOS]
+  InterviewSpeakingCoach-iOS:
+    build:
+      targets:
+        InterviewSpeakingCoach-iOS: all
+    run:
+      config: Debug
+    test:
+      targets: [InterviewSpeakingCoachTests-iOS]

@@ -1,0 +1,257 @@
+import SwiftUI
+
+struct InterviewView: View {
+    @ObservedObject var settings: AppSettings
+    @ObservedObject var coach: InterviewCoach
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                header
+                if let session = coach.session {
+                    progress(session)
+                }
+                if let message = coach.errorMessage {
+                    Label(message, systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                }
+                questionPanel
+                if coach.phase == .recording {
+                    SpeechRecordingPanel(input: coach.speech)
+                }
+                actionPanel
+                if let session = coach.session, !session.exchanges.isEmpty {
+                    exchangesPanel(session)
+                }
+                Text("评分基于语音转写的文字，不能据此判定口音或音素准确度；本地识别优先，是否允许系统在线识别可在设置中控制。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(20)
+            .frame(maxWidth: 850)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationTitle("Interview Speaking Coach")
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("FACE-TO-FACE PRACTICE")
+                .font(.caption.weight(.bold))
+                .tracking(1.7)
+                .foregroundStyle(.secondary)
+            Text(settings.jobTitle)
+                .font(.title2.bold())
+            HStack(spacing: 8) {
+                Label(settings.strictMode ? "严格模拟" : "逐题反馈", systemImage: "person.fill.questionmark")
+                Text("·")
+                Text("\(settings.targetQuestions) 道题")
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func progress(_ session: InterviewSession) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("面试进度")
+                Spacer()
+                Text("\(session.exchanges.count) / \(session.targetQuestions)")
+                    .monospacedDigit()
+            }
+            .font(.caption)
+            ProgressView(value: Double(session.exchanges.count),
+                         total: Double(max(1, session.targetQuestions)))
+        }
+    }
+
+    private var questionPanel: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Label("AI INTERVIEWER", systemImage: "person.crop.circle.fill")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if coach.phase == .connecting || coach.phase == .evaluating {
+                    ProgressView().controlSize(.small)
+                }
+            }
+            if !coach.question.isEmpty {
+                Text(coach.question)
+                    .font(.title3.weight(.medium))
+                    .textSelection(.enabled)
+                Button {
+                    coach.replayQuestion()
+                } label: {
+                    Label("重听面试官提问", systemImage: "speaker.wave.2")
+                }
+                .buttonStyle(.borderless)
+                .disabled(coach.phase == .recording)
+            } else {
+                Text(statusText)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: 135, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private var statusText: String {
+        switch coach.phase {
+        case .idle: return "准备好后点击「开始面试」。面试官将用英语逐题提问。"
+        case .connecting: return "正在生成面试问题…"
+        case .evaluating: return "正在分析回答并准备下一道问题…"
+        case .finished: return "面试结束。可查看下方复盘或进入训练历史。"
+        case .failed: return "发生问题。请检查提示和模型设置。"
+        case .ready, .recording: return ""
+        }
+    }
+
+    @ViewBuilder
+    private var actionPanel: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            switch coach.phase {
+            case .idle:
+                Button { coach.start(settings: settings) } label: {
+                    Label("开始模拟面试", systemImage: "play.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+            case .ready:
+                Button { coach.beginAnswer(settings: settings) } label: {
+                    Label("开始说话", systemImage: "mic.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                Button("提前结束整场面试") { coach.endEarly() }
+                    .font(.caption)
+            case .recording:
+                Button { coach.finishAnswer(settings: settings) } label: {
+                    Label("结束回答并提交", systemImage: "stop.circle.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .tint(.red)
+            case .connecting, .evaluating:
+                ProgressView("本地模型处理中…")
+                    .frame(maxWidth: .infinity)
+            case .failed:
+                if coach.session != nil && coach.question != "" {
+                    Button("重试分析这段录音") { coach.retryEvaluation(settings: settings) }
+                        .buttonStyle(.borderedProminent)
+                } else {
+                    Button("重新尝试开始面试") { coach.reset(); coach.start(settings: settings) }
+                        .buttonStyle(.borderedProminent)
+                }
+                Button("退出当前面试") { coach.reset() }
+                    .buttonStyle(.bordered)
+            case .finished:
+                Button("开始新一轮") { coach.reset(); coach.start(settings: settings) }
+                    .buttonStyle(.borderedProminent)
+                Button("返回首页") { coach.reset() }
+                    .buttonStyle(.bordered)
+            }
+        }
+    }
+
+    private func exchangesPanel(_ session: InterviewSession) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("回答记录")
+                .font(.headline)
+            if session.strictMode && coach.phase != .finished {
+                Label("严格模拟中：已保存 \(session.exchanges.count) 段回答。结束后展示评分和纠正。",
+                      systemImage: "lock.fill")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(session.exchanges.indices, id: \.self) { index in
+                    let exchange = session.exchanges[index]
+                    ExchangeCard(index: index + 1, exchange: exchange, replay: { coach.replay(exchange) })
+                }
+            }
+        }
+    }
+}
+
+private struct SpeechRecordingPanel: View {
+    @ObservedObject var input: SpeechInput
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("正在录音", systemImage: "record.circle.fill")
+                .font(.headline)
+                .foregroundStyle(.red)
+            Text(input.transcript.isEmpty ? "现在用英文回答。自动转写会显示在这里…" : input.transcript)
+                .textSelection(.enabled)
+                .foregroundStyle(input.transcript.isEmpty ? .secondary : .primary)
+                .frame(maxWidth: .infinity, minHeight: 65, alignment: .topLeading)
+            Text("当前为按回合录制；不会自动打断你。")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(15)
+        .background(.red.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
+    }
+}
+
+struct ExchangeCard: View {
+    let index: Int
+    let exchange: InterviewExchange
+    let replay: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Q\(index). \(exchange.question)")
+                .font(.headline)
+            Text(exchange.transcript)
+                .textSelection(.enabled)
+            HStack {
+                Text("\(Int(exchange.durationSeconds)) 秒")
+                Text("·")
+                Text("\(exchange.wordsPerMinute) WPM（估算）")
+                Spacer()
+                if exchange.recordingFilename != nil {
+                    Button(action: replay) { Label("回听", systemImage: "play.circle") }
+                        .buttonStyle(.borderless)
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            if let review = exchange.review {
+                HStack(spacing: 8) {
+                    ForEach(review.dimensions.indices, id: \.self) { index in
+                        let item = review.dimensions[index]
+                        VStack(spacing: 3) {
+                            Text("\(item.1)/5").font(.caption.weight(.bold))
+                            Text(item.0).font(.system(size: 10)).foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(7)
+                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8))
+                    }
+                }
+                if let notes = review.notes, !notes.isEmpty {
+                    Text(notes).font(.subheadline)
+                }
+                if let answer = review.suggestedAnswer, !answer.isEmpty {
+                    Text("改进示范（不应背诵）")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Text(answer).font(.subheadline).italic().textSelection(.enabled)
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+    }
+}

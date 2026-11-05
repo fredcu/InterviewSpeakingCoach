@@ -1,0 +1,199 @@
+import Foundation
+
+enum LLMError: LocalizedError {
+    case invalidServerURL
+    case serverError(String)
+    case emptyResponse
+    case malformedResponse
+
+    var errorDescription: String? {
+        switch self {
+        case .invalidServerURL: return "请在设置中填写模型 API 地址。iPhone 需要 Mac 的局域网 IP，不能用 localhost。"
+        case .serverError(let reason): return "模型服务错误：\(reason)"
+        case .emptyResponse: return "模型返回空内容。请加载 Instruct/非 Thinking 模型后重试。"
+        case .malformedResponse: return "无法解析模型返回的内容。"
+        }
+    }
+}
+
+struct LLMConfiguration {
+    let serverURL: String
+    let modelID: String
+    let token: String
+    let jobTitle: String
+    let jobDescription: String
+    let resumeNotes: String
+
+    @MainActor init(from settings: AppSettings) {
+        serverURL = settings.serverURL
+        modelID = settings.modelID
+        token = settings.accessToken
+        jobTitle = settings.jobTitle
+        jobDescription = settings.jobDescription
+        resumeNotes = settings.resumeNotes
+    }
+}
+
+struct LLMClient {
+    let configuration: LLMConfiguration
+
+    private var baseURL: URL? {
+        let text = configuration.serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, let url = URL(string: text),
+              ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+              url.host != nil else { return nil }
+        return url
+    }
+
+    func connectivityCheck() async throws -> String {
+        let items = try await availableModels()
+        guard let first = items.first else { throw LLMError.serverError("未发现已加载/可用模型") }
+        return "已连接：\(items.count) 个模型；首选 \(first)"
+    }
+
+    func firstQuestion() async throws -> String {
+        let system = PromptLibrary.system(job: configuration)
+        let user = """
+        Start a realistic in-person interview now. Ask ONE natural, spoken-English opening question.
+        No markdown, no answer, no preamble. Under 35 words.
+        """
+        return try await complete(system: system, user: user)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    func evaluate(question: String,
+                  transcript: String,
+                  earlier: [InterviewExchange],
+                  hasNext: Bool) async throws -> CoachReview {
+        let history = earlier.suffix(5).map {
+            "Question: \($0.question)\nCandidate answer: \($0.transcript)"
+        }.joined(separator: "\n---\n")
+        let system = PromptLibrary.system(job: configuration)
+        let user = """
+        Evaluate this spontaneous spoken interview answer. The transcript may contain ASR errors.
+        Earlier exchange context:\n\(history)
+        Current question: \(question)
+        Candidate answer transcript: \(transcript)
+        There will be another question: \(hasNext)
+
+        Return ONLY one JSON object with these exact keys:
+        {
+          "relevance": 1,
+          "specificity": 1,
+          "structure": 1,
+          "grammar": 1,
+          "notes": "简短中文反馈，指出最重要的2个问题；如有语法问题引用英文片段。不要对口音进行判断。",
+          "suggestedAnswer": "A concise, natural English improvement that stays strictly within the candidate's stated facts and does NOT invent metrics, responsibilities, or results.",
+          "nextQuestion": "An English follow-up that probes the candidate's last answer, or a new relevant question. Empty string if no next question.",
+          "isFollowUp": true
+        }
+        Scores 1-5 assess only the TRANSCRIPT's job relevance, specificity, answer structure, and grammar.
+        Never score phoneme pronunciation or accent from text. If the transcript is incomplete, note uncertainty.
+        If there will be another question, prefer a short probing follow-up if the answer allows it.
+        If there is not another question, nextQuestion MUST be empty.
+        JSON only, no markdown or reasoning tags.
+        """
+        let raw = try await complete(system: system, user: user)
+        guard let object = PromptLibrary.extractJSONObject(raw),
+              let data = object.data(using: .utf8),
+              let review = try? JSONDecoder().decode(CoachReview.self, from: data) else {
+            throw LLMError.malformedResponse
+        }
+        return review
+    }
+
+    private func availableModels() async throws -> [String] {
+        guard let url = baseURL?.appendingPathComponent("models") else {
+            throw LLMError.invalidServerURL
+        }
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 15
+        addToken(to: &request)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try validate(response, data: data)
+        return try JSONDecoder().decode(ModelSummary.self, from: data).data.map(\.id)
+    }
+
+    private func complete(system: String, user: String) async throws -> String {
+        guard let url = baseURL?.appendingPathComponent("chat").appendingPathComponent("completions") else {
+            throw LLMError.invalidServerURL
+        }
+        let model = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
+        let selected: String?
+        if model.isEmpty {
+            selected = try await availableModels().first
+        } else {
+            selected = model
+        }
+        guard let selected, !selected.isEmpty else {
+            throw LLMError.serverError("请先在 LM Studio 加载一个聊天模型")
+        }
+        let payload = ChatCompletionRequest(model: selected,
+                                            messages: [.init(role: "system", content: system),
+                                                       .init(role: "user", content: user)],
+                                            temperature: 0.35,
+                                            max_tokens: 1250)
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.timeoutInterval = 120
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        addToken(to: &request)
+        request.httpBody = try JSONEncoder().encode(payload)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try validate(response, data: data)
+        let decoded = try JSONDecoder().decode(CompletionResult.self, from: data)
+        guard let content = decoded.choices.first?.message.content,
+              !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw LLMError.emptyResponse
+        }
+        return content
+    }
+
+    private func addToken(to request: inout URLRequest) {
+        let token = configuration.token.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !token.isEmpty { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
+    }
+
+    private func validate(_ response: URLResponse, data: Data) throws {
+        guard let http = response as? HTTPURLResponse else { return }
+        guard (200...299).contains(http.statusCode) else {
+            let detail = String(data: data.prefix(600), encoding: .utf8) ?? "HTTP \(http.statusCode)"
+            throw LLMError.serverError("HTTP \(http.statusCode): \(detail)")
+        }
+    }
+}
+
+private struct ChatCompletionRequest: Encodable {
+    let model: String
+    let messages: [ChatMessage]
+    let temperature: Double
+    let max_tokens: Int
+}
+
+private struct ChatMessage: Encodable {
+    let role: String
+    let content: String
+}
+
+enum PromptLibrary {
+    static func system(job: LLMConfiguration) -> String {
+        """
+        You are a realistic, professional Australian hiring manager interviewing a candidate in English.
+        Role: \(job.jobTitle)
+        Job description: \(job.jobDescription.prefix(9000))
+        Candidate verified resume notes: \(job.resumeNotes.prefix(9000))
+        Conduct rigorous but fair face-to-face interview practice.
+        Ask about ownership, impact, supply chain, inventory, replenishment, ERP UAT, and collaboration only when relevant.
+        Do not assume the candidate did something without supporting facts. Never manufacture measurements or achievements.
+        Ask ONE question at a time; follow up on vague or unsupported answers.
+        The interview questions must be in natural professional English.
+        """
+    }
+
+    static func extractJSONObject(_ text: String) -> String? {
+        guard let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"), start <= end else {
+            return nil
+        }
+        return String(text[start...end])
+    }
+}
