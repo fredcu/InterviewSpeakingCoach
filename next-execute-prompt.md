@@ -8,9 +8,11 @@
 
 先读 `AGENTS.md` 和第 1 节通用规则，然后做 **PH-1**（第 2 节）：按 2.3 → 2.7 的顺序做，写一份研究报告和一份完成报告。**只做 Mac 上的离线实验，不改 App 代码。**
 
+**规格已修订（2026-11-06，见 2.10）**：上一次执行因 OpenPronounce 需要白名单外的第二个模型和联网 TTS 而正确停下。修订后去掉 M1，固定 Torch 版本，照修订后的规格重新执行。`docs/handoffs/PH-1-completed.md` 里已有的停止报告保留，在末尾追加「重新执行」一节。1.1 节第 2 条改为：工作区只应有这份停止报告。
+
 | 任务 | 内容 | 产出 |
 |---|---|---|
-| PH-1 | 音素评分离线实验：用中文母语者真人语料比较 4 种判法，决定能否接进发音练习 | `docs/research/PH-1-phoneme-scoring.md`、`docs/handoffs/PH-1-completed.md` |
+| PH-1 | 音素评分离线实验：用中文母语者真人语料比较 3 种判法（M0、M2、M3），决定能否接进发音练习 | `docs/research/PH-1-phoneme-scoring.md`、`docs/handoffs/PH-1-completed.md` |
 
 已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
@@ -65,12 +67,12 @@
 |---|---|---|---|
 | speechocean762 | OpenSLR 101（`speechocean762.tar.gz`），或 Hugging Face `mispeech/speechocean762` | CC BY 4.0 | 约 520 MB |
 | `facebook/wav2vec2-lv-60-espeak-cv-ft` | Hugging Face | Apache-2.0 | 约 1.3 GB |
-| OpenPronounce，提交 `74bc17ea406e` | `github.com/Halleck45/OpenPronounce` | MIT | 小 |
-| `torch`、`torchaudio`、`transformers`、`numpy`、`soundfile` 等 Python 包 | PyPI，装在 venv 里 | 各自开源许可 | — |
+| `torch==2.8.0`、`torchaudio==2.8.0`、和它们兼容的 `transformers`，以及 `numpy`、`soundfile` 等 Python 包 | PyPI，装在 venv 里（版本全部写死在 `requirements.txt`） | 各自开源许可 | — |
 
 - `espeak-ng` 已在 `/opt/homebrew/bin/espeak-ng`，不要重装。
+- venv 用 `/opt/homebrew/bin/python3.11 -m venv ~/Project-work/isc-PH-1/venv` 建（Torch 2.8 不支持 3.14/3.15）。不下载新的 Python。
 - 不参考、不复制没有许可证的代码（例如 `frank613/CTC-based-GOP`）；可以照论文方法自己写。
-- 下载的数据和代码当作不可信：解压到各自的空目录；脚本放在 `tools/phoneme-lab/`，用 `python -I` 运行，不在数据目录里执行任何东西。OpenPronounce 只从 venv 里安装的包调用。
+- 下载的数据当作不可信：解压到它自己的空目录；脚本放在 `tools/phoneme-lab/`，用 `python -I` 运行，不在数据目录里执行任何东西。
 - 总磁盘占用不超过 6 GB，报告里写实际大小。
 
 ### 2.3 数据
@@ -80,15 +82,14 @@
 - 划分：从官方 train 里随机取 500 句做**校准集**（只用来定阈值），从官方 test 里随机取 1000 句做**测试集**（只用来报结果）。随机种子写死，句子 ID 列表存进工作目录。所有数字只在测试集上报。
 - speechocean762 用 ARPAbet 音素，模型输出 IPA（eSpeak 风格）。写一张 ARPAbet → IPA 对照表放在 `tools/phoneme-lab/`，在报告里列出有歧义的音素和你的处理方式（例如 `AH0`/`AH1`、`ER`、带重音的元音）。
 
-### 2.4 四种判法
+### 2.4 三种判法
 
 全部用同一个声学模型 `wav2vec2-lv-60-espeak-cv-ft`，这样差别只来自判法。
 
 | 编号 | 判法 | 说明 |
 |---|---|---|
 | M0 | SA-B 的 PH 原法 | 贪心解码出音素串，和参考音素对齐，不一致就判错。作为最差基线 |
-| M1 | OpenPronounce 原样 | 按它的 README 调用，取它给出的词/音素判定；它内部的阈值不改 |
-| M2 | GOP | 用 `torchaudio.functional.forced_align` 把音频强制对齐到参考音素，按每个音素片段的 CTC 后验算 GOP（参考音素的平均对数后验减去该片段内最佳竞争音素的平均对数后验，或论文里等价的定义，报告写清公式）。阈值在校准集上选：先固定「正常音素误报率 ≤ 10%」，再看召回 |
+| M2 | GOP | 用 `torchaudio.functional.forced_align`（2.8.0 里已标弃用但可用，警告不用处理）把音频强制对齐到参考音素，按每个音素片段的 CTC 后验算 GOP（参考音素的平均对数后验减去该片段内最佳竞争音素的平均对数后验，或论文里等价的定义，报告写清公式）。阈值在校准集上选：先固定「正常音素误报率 ≤ 10%」，再看召回 |
 | M3 | 二选一混淆验证 | 只检查中文母语者常见的混淆：`θ/s`、`θ/t`、`ð/d`、`ð/z`、`v/w`、`r/l`、`ʃ/s`、`n/l`、词尾辅音漏读、长短元音 `iː/ɪ`。对参考里含这些音素的位置，生成混淆版音素串，两版分别强制对齐，比较对数似然；混淆版明显更好（差值超过在校准集上选的阈值）才判错。只对这些位置给结论，其余位置不判 |
 
 ### 2.5 要报的数字（测试集）
@@ -110,14 +111,14 @@
 3. 词级召回率 ≥ 0.4（M3 按它覆盖的范围算，并单独写覆盖率）；
 4. 11–30 词的句子，加载后每句 95 分位耗时 ≤ 2 秒。
 
-几种判法都不满足时，写清差多少、最接近的是哪一种、还能怎么改（例如换模型、组合 M2 和 M3），不要为了过门槛调整测试集或标准。
+三种判法都不满足时，写清差多少、最接近的是哪一种、还能怎么改（例如换模型、组合 M2 和 M3），不要为了过门槛调整测试集或标准。
 
 ### 2.7 研究报告 `docs/research/PH-1-phoneme-scoring.md`
 
 用中文写，给 Fred 看得懂：
 
 1. 结论放最前面：哪种判法最好、是否过门槛、建议做不做 PH-2。
-2. 数据、划分、标准、四种判法各一段。
+2. 数据、划分、标准、三种判法各一段；说明为什么没跑 OpenPronounce（见 2.10），并引用它作者自己写的「标出的错词里只有约 1/5 人工也判为错」作为参考，注明这是作者的说法、不是本实验测的。
 3. 2.5 的全部数字和 10 句对照表。
 4. 已知局限（例如 speechocean762 是朗读儿童和成人混合、和 Fred 的口音不完全一样；eSpeak 参考读音是美式还是英式，对澳洲口音面试是否合适）。
 5. **如果过门槛**：PH-2 的接入设计草案（只写设计，不写代码）：Mac 上跑一个本地 HTTP 服务（和 LM Studio 同样的用法，iPhone 经局域网调用 `192.168.1.249`），接口（输入：音频文件 + 目标句；输出：每个词、每个音素的判定和分数），发音练习页怎么显示（逐词标色、点词看是哪个音素），模型点评怎么用这些结果；服务的启动、端口、失败时 App 怎么退回到现在的文字判断。
@@ -136,4 +137,17 @@
 - 工作目录里的数据、模型和 venv **保留**（PH-2 可能要用），报告里写总大小和删除命令，由 Fred 决定是否删。
 - 本任务不构建 App，1.3 节的 `mdfind` 清理照样跑一遍并报告结果。
 - 总结最后一行 `完成时间：HH:MM`（运行 `date '+%H:%M'` 读取）。
+
+### 2.10 规格修订（2026-11-06，审核方）
+
+上一次执行的停止报告（`docs/handoffs/PH-1-completed.md`）指出：
+
+1. OpenPronounce 提交 `74bc17ea406e` 还要下载 `facebook/wav2vec2-large-960h`（约 1.2 GB），默认用 gTTS 联网合成参考读音；
+2. `torchaudio.functional.forced_align` 在 2.8 标为弃用、2.9 移除。
+
+处理：
+
+- **去掉 M1（OpenPronounce）。** 理由：它要多一个模型和联网或另装的 TTS，破坏「同一个声学模型、离线」的对照条件；按 `docs/research/SA-B-followup-solutions.md` 的调研，它的音素部分用的也是 `wav2vec2-lv-60-espeak-cv-ft`，作者自己报的精确率约 1/5，作为基线的信息量不大。M0 已经是基线。编号 M2、M3 不改，方便对照旧文档。
+- **固定 `torch==2.8.0`、`torchaudio==2.8.0`，用 Python 3.11。** 如果这两个版本在本机装不上，不要换别的版本：改用自己写的 CTC 强制对齐（标准 Viterbi 动态规划，几十行），放在 `tools/phoneme-lab/`，并在 README 里写明；两种情况都在报告里写实际用的是哪个。
+- 下载白名单以 2.2 节修订后的表为准，没有其他新增。
 
