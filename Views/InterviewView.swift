@@ -3,6 +3,7 @@ import SwiftUI
 struct InterviewView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ScrollView {
@@ -35,6 +36,10 @@ struct InterviewView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Interview Speaking Coach")
+        .onDisappear { coach.audio.stopSpeaking() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { coach.audio.stopSpeaking() }
+        }
     }
 
     private var header: some View {
@@ -175,7 +180,10 @@ struct InterviewView: View {
             } else {
                 ForEach(session.exchanges.indices, id: \.self) { index in
                     let exchange = session.exchanges[index]
-                    ExchangeCard(index: index + 1, exchange: exchange, replay: { coach.replay(exchange) })
+                    ExchangeCard(index: index + 1,
+                                 exchange: exchange,
+                                 audio: coach.audio,
+                                 replay: { coach.replay(exchange) })
                 }
             }
         }
@@ -206,7 +214,10 @@ private struct SpeechRecordingPanel: View {
 struct ExchangeCard: View {
     let index: Int
     let exchange: InterviewExchange
+    @ObservedObject var audio: SpeechOutput
     let replay: () -> Void
+    @State private var isEditingProgress = false
+    @State private var editedProgress: TimeInterval = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -219,9 +230,13 @@ struct ExchangeCard: View {
                 Text("·")
                 Text(exchange.metrics == nil ? "\(exchange.wordsPerMinute) WPM（估算）" : "\(exchange.wordsPerMinute) WPM")
                 Spacer()
-                if exchange.recordingFilename != nil {
-                    Button(action: replay) { Label("回听", systemImage: "play.circle") }
-                        .buttonStyle(.borderless)
+                if let filename = exchange.recordingFilename {
+                    if audio.playingFilename == filename {
+                        playbackControls
+                    } else {
+                        Button(action: replay) { Label("回听", systemImage: "play.circle") }
+                            .buttonStyle(.borderless)
+                    }
                 }
             }
             .font(.caption)
@@ -269,5 +284,50 @@ struct ExchangeCard: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    private var playbackControls: some View {
+        HStack(spacing: 7) {
+            Button {
+                if audio.isPaused { audio.resumePlayback() }
+                else { audio.pausePlayback() }
+            } label: {
+                Image(systemName: audio.isPaused ? "play.circle" : "pause.circle")
+            }
+            .accessibilityLabel(audio.isPaused ? "播放" : "暂停")
+            .buttonStyle(.borderless)
+
+            Button { audio.stopPlayback() } label: {
+                Image(systemName: "stop.circle")
+            }
+            .accessibilityLabel("停止")
+            .buttonStyle(.borderless)
+
+            Slider(value: progressValue,
+                   in: 0...audio.duration,
+                   onEditingChanged: updateProgressEditing)
+                .disabled(audio.duration <= 0)
+                .accessibilityLabel("回放进度")
+                .accessibilityValue(SpeechOutput.formattedTime(audio.currentTime))
+
+            Text("\(SpeechOutput.formattedTime(audio.currentTime)) / \(SpeechOutput.formattedTime(audio.duration))")
+                .font(.caption)
+                .monospacedDigit()
+        }
+    }
+
+    private var progressValue: Binding<TimeInterval> {
+        Binding(get: { isEditingProgress ? editedProgress : audio.currentTime },
+                set: { editedProgress = $0 })
+    }
+
+    private func updateProgressEditing(_ editing: Bool) {
+        if editing {
+            editedProgress = audio.currentTime
+            isEditingProgress = true
+        } else {
+            audio.seek(to: editedProgress)
+            isEditingProgress = false
+        }
     }
 }

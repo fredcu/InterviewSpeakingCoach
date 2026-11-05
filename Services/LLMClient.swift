@@ -72,19 +72,25 @@ struct LLMClient {
         let system = PromptLibrary.system(job: configuration)
         let metricsBlock: String
         if let metrics {
+            let seconds: (Double) -> String = {
+                String(format: "%.1f", locale: Locale(identifier: "en_US_POSIX"), $0)
+            }
+            let confidence: (Double) -> String = {
+                String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0)
+            }
             let pauses = metrics.longPauses.isEmpty
                 ? "none"
-                : metrics.longPauses.map { "\($0.afterWord): \($0.seconds) seconds" }.joined(separator: ", ")
+                : metrics.longPauses.map { "\($0.afterWord): \(seconds($0.seconds)) seconds" }.joined(separator: ", ")
             var lines = [
                 "Speech metrics:",
-                "- Speech start delay: \(metrics.speechStartSeconds) seconds",
+                "- Speech start delay: \(seconds(metrics.speechStartSeconds)) seconds",
                 "- Speaking rate: \(metrics.wordsPerMinute) words per minute",
-                "- Average pause: \(metrics.averagePauseSeconds.map { String($0) } ?? "unavailable") seconds",
+                "- Average pause: \(metrics.averagePauseSeconds.map(seconds) ?? "unavailable") seconds",
                 "- Long pauses: \(pauses)"
             ]
             if metrics.averageConfidence > 0 {
-                lines.append("- Average recognition confidence: \(metrics.averageConfidence)")
-                lines.append("- Low-confidence words: \(metrics.lowConfidenceWords.map { "\($0.word) (\($0.confidence))" }.joined(separator: ", "))")
+                lines.append("- Average recognition confidence: \(confidence(metrics.averageConfidence))")
+                lines.append("- Low-confidence words: \(metrics.lowConfidenceWords.map { "\($0.word) (\(confidence($0.confidence)))" }.joined(separator: ", "))")
             } else {
                 lines.append("- Recognition confidence: unavailable")
             }

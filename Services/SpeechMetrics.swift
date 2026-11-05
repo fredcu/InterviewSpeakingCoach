@@ -33,9 +33,10 @@ struct SpeechMetrics: Codable, Equatable, Sendable {
                           speechDuration: Double?,
                           averagePauseDuration: Double?) -> SpeechMetrics? {
         guard let first = words.first, let last = words.last else { return nil }
+        let wordCount = words.reduce(0) { $0 + $1.word.split(whereSeparator: \.isWhitespace).count }
         let duration = speechDuration.flatMap { $0 > 0 ? $0 : nil }
             ?? (last.timestamp + last.duration - first.timestamp)
-        let wordsPerMinute = duration > 0 ? Int(Double(words.count) / duration * 60) : 0
+        let wordsPerMinute = duration > 0 ? Int(Double(wordCount) / duration * 60) : 0
         let longPauses = zip(words, words.dropFirst()).compactMap { previous, next in
             let seconds = next.timestamp - previous.timestamp - previous.duration
             return seconds >= longPauseThresholdSeconds

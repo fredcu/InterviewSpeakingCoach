@@ -42,6 +42,7 @@ struct HistoryView: View {
 private struct SessionDetailView: View {
     let session: InterviewSession
     @StateObject private var player = SpeechOutput()
+    @Environment(\.scenePhase) private var scenePhase
     @State private var errorMessage: String?
 
     var body: some View {
@@ -53,7 +54,7 @@ private struct SessionDetailView: View {
                     .foregroundStyle(.secondary)
                 ForEach(session.exchanges.indices, id: \.self) { index in
                     let exchange = session.exchanges[index]
-                    ExchangeCard(index: index + 1, exchange: exchange) {
+                    ExchangeCard(index: index + 1, exchange: exchange, audio: player) {
                         guard let filename = exchange.recordingFilename else { return }
                         do { try player.playRecorded(filename) }
                         catch { errorMessage = error.localizedDescription }
@@ -72,6 +73,10 @@ private struct SessionDetailView: View {
             Button("确定", role: .cancel) { errorMessage = nil }
         } message: {
             Text(errorMessage ?? "未知错误")
+        }
+        .onDisappear { player.stopPlayback() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { player.stopSpeaking() }
         }
     }
 }

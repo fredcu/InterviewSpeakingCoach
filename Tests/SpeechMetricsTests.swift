@@ -36,6 +36,15 @@ final class SpeechMetricsTests: XCTestCase {
         XCTAssertEqual(metrics?.wordsPerMinute, 48)
     }
 
+    func testWordsPerMinuteCountsWordsInsideSegments() {
+        let metrics = SpeechMetrics.calculate(words: [
+            .init(word: "had a", timestamp: 0, duration: 0.4, confidence: 0.8),
+            .init(word: "them in the", timestamp: 0.5, duration: 0.5, confidence: 0.8)
+        ], speechDuration: 60, averagePauseDuration: nil)
+
+        XCTAssertEqual(metrics?.wordsPerMinute, 5)
+    }
+
     func testAllZeroConfidenceDoesNotMarkWordsAsUnclear() {
         let metrics = SpeechMetrics.calculate(words: [
             .init(word: "I", timestamp: 0, duration: 0.3, confidence: 0),
@@ -76,6 +85,19 @@ final class SpeechAssessmentDecodingTests: XCTestCase {
         XCTAssertEqual(review.clarity, 2)
         XCTAssertEqual(review.grammarIssues?.first,
                        GrammarIssue(quote: "we has", correction: "we had", type: .past_tense))
+    }
+
+    func testCoachReviewKeepsValidGrammarIssuesAndDropsIncompleteOnes() throws {
+        let review = try JSONDecoder().decode(CoachReview.self, from: Data(#"""
+        {"grammarIssues":[
+          {"correction":"we had","type":"past_tense"},
+          {"quote":"we has","correction":"we had","type":"past_tense"}
+        ]}
+        """#.utf8))
+
+        XCTAssertEqual(review.grammarIssues, [
+            GrammarIssue(quote: "we has", correction: "we had", type: .past_tense)
+        ])
     }
 
     func testCoachReviewDecodesOldFormatAndMissingGrammarIssues() throws {
@@ -122,5 +144,18 @@ final class SpeechAssessmentDecodingTests: XCTestCase {
         let data = try JSONEncoder().encode(exchange)
 
         XCTAssertEqual(try JSONDecoder().decode(InterviewExchange.self, from: data), exchange)
+    }
+}
+
+final class PlaybackValueTests: XCTestCase {
+    func testPlaybackTimeFormatting() {
+        XCTAssertEqual(SpeechOutput.formattedTime(0), "0:00")
+        XCTAssertEqual(SpeechOutput.formattedTime(65.4), "1:05")
+        XCTAssertEqual(SpeechOutput.formattedTime(599.9), "9:59")
+    }
+
+    func testPlaybackSeekClamping() {
+        XCTAssertEqual(SpeechOutput.clampedTime(-1, duration: 10), 0)
+        XCTAssertEqual(SpeechOutput.clampedTime(12, duration: 10), 10)
     }
 }
