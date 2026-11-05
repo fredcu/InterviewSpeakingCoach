@@ -132,10 +132,10 @@ struct LLMClient {
                                             messages: [.init(role: "system", content: system),
                                                        .init(role: "user", content: user)],
                                             temperature: 0.35,
-                                            max_tokens: 1250)
+                                            max_tokens: 3000) // thinking models spend ~600+ of these on reasoning
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.timeoutInterval = 120
+        request.timeoutInterval = 300 // 27B thinking model took ~112s for one review
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         addToken(to: &request)
         request.httpBody = try JSONEncoder().encode(payload)
