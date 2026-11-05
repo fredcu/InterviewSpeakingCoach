@@ -28,6 +28,7 @@ final class InterviewCoach: ObservableObject {
     private var modelAnswerCache: [String: String] = [:]
     private var generatingAnswerFor: String?
     private var pendingNextQuestion: PendingNextQuestion?
+    private var isPickedMode = false
     @Published private(set) var isRetrying = false
 
     var hasPendingNextQuestion: Bool { pendingNextQuestion != nil }
@@ -48,9 +49,14 @@ final class InterviewCoach: ObservableObject {
                          isLastQuestion: Bool,
                          review: CoachReview,
                          bankQuestions: [QuestionBankItem],
-                         fallback: String) -> PendingNextQuestion? {
+                         fallback: String,
+                         isPickedMode: Bool = false) -> PendingNextQuestion? {
         guard !isRetry else { return pendingNextQuestion }
         guard !isLastQuestion else { return nil }
+        if isPickedMode {
+            // Picked questions run in bank order; the model's nextQuestion / isFollowUp are ignored.
+            return bankQuestions.first.map { PendingNextQuestion(question: $0.question, bankItem: $0) }
+        }
         switch selectNextQuestion(review: review, bankQuestions: bankQuestions, fallback: fallback) {
         case .followUp(let question), .model(let question), .fallback(let question):
             return PendingNextQuestion(question: question, bankItem: nil)
@@ -103,13 +109,20 @@ final class InterviewCoach: ObservableObject {
         }
     }
 
-    func start(settings: AppSettings, firstQuestion: String? = nil) {
+    func start(settings: AppSettings, firstQuestion: String? = nil, selectedQuestions: [QuestionBankItem]? = nil) {
         guard phase == .idle || phase == .finished || phase == .failed else { return }
         errorMessage = nil
         pendingAnswer = nil
         question = ""
-        let initialQuestion = Self.selectInitialQuestion(firstQuestion: firstQuestion,
+        isPickedMode = !(selectedQuestions ?? []).isEmpty
+        let initialQuestion: InitialQuestionSelection
+        if let picked = selectedQuestions, let first = picked.first {
+            initialQuestion = InitialQuestionSelection(question: first.question, bankItem: first,
+                                                       remainingBankQuestions: Array(picked.dropFirst()))
+        } else {
+            initialQuestion = Self.selectInitialQuestion(firstQuestion: firstQuestion,
                                                          bankQuestions: SessionStore.loadQuestionBank().shuffled())
+        }
         remainingBankQuestions = initialQuestion.remainingBankQuestions
         currentBankItem = nil
         currentModelAnswer = nil
@@ -125,7 +138,7 @@ final class InterviewCoach: ObservableObject {
         let config = LLMConfiguration(from: settings)
         session = InterviewSession(jobTitle: settings.jobTitle,
                                    strictMode: settings.strictMode,
-                                   targetQuestions: settings.targetQuestions)
+                                   targetQuestions: isPickedMode ? (selectedQuestions?.count ?? 0) : settings.targetQuestions)
         Task {
             do {
                 if let opening = initialQuestion.question {
@@ -291,7 +304,8 @@ final class InterviewCoach: ObservableObject {
                                      isLastQuestion: isLast,
                                      review: review,
                                      bankQuestions: remainingBankQuestions,
-                                     fallback: Self.fallbackQuestion(after: answered + 1))
+                                     fallback: Self.fallbackQuestion(after: answered + 1),
+                                     isPickedMode: isPickedMode)
             if !retry, let bankItem = next?.bankItem,
                remainingBankQuestions.first?.id == bankItem.id {
                 remainingBankQuestions.removeFirst()
@@ -374,6 +388,7 @@ final class InterviewCoach: ObservableObject {
         question = ""
         pendingAnswer = nil
         remainingBankQuestions = []
+        isPickedMode = false
         currentBankItem = nil
         currentModelAnswer = nil
         currentModelAnswerSource = nil

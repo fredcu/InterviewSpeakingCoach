@@ -4,6 +4,8 @@ struct InterviewView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showingPicker = false
+    @State private var bank: [QuestionBankItem] = []
 
     var body: some View {
         ScrollView {
@@ -36,6 +38,14 @@ struct InterviewView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Interview Speaking Coach")
+        .onAppear { bank = SessionStore.loadQuestionBank() }
+        .onChange(of: coach.phase) { _, _ in bank = SessionStore.loadQuestionBank() }
+        .sheet(isPresented: $showingPicker) {
+            QuestionPickerView(items: bank) { picked in
+                if coach.phase == .finished { coach.reset() }
+                coach.start(settings: settings, selectedQuestions: picked)
+            }
+        }
         .onDisappear { coach.audio.stopSpeaking() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { coach.audio.stopSpeaking() }
@@ -174,6 +184,7 @@ struct InterviewView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                pickButton
             case .ready:
                 Button { coach.beginAnswer(settings: settings) } label: {
                     Label("开始说话", systemImage: "mic.fill")
@@ -223,9 +234,22 @@ struct InterviewView: View {
             case .finished:
                 Button("开始新一轮") { coach.reset(); coach.start(settings: settings) }
                     .buttonStyle(.borderedProminent)
+                pickButton
                 Button("返回首页") { coach.reset() }
                     .buttonStyle(.bordered)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var pickButton: some View {
+        if !settings.strictMode && !bank.isEmpty {
+            Button { showingPicker = true } label: {
+                Label("从题库选题", systemImage: "checklist")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
         }
     }
 

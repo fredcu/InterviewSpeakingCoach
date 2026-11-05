@@ -170,6 +170,31 @@ First paragraph.
         XCTAssertEqual(retry, firstAnswer)
     }
 
+    @MainActor
+    func testPickedModeFollowsBankOrderIgnoresFollowUpAndKeepsNextOnRetry() {
+        let a = QuestionBankItem(question: "A", modelAnswer: "a")
+        let b = QuestionBankItem(question: "B", modelAnswer: "b")
+        let next = InterviewCoach.nextStep(isRetry: false, pendingNextQuestion: nil, isLastQuestion: false,
+                                           review: review(next: "Follow up", isFollowUp: true),
+                                           bankQuestions: [a, b], fallback: "Fallback", isPickedMode: true)
+        XCTAssertEqual(next, PendingNextQuestion(question: "A", bankItem: a))
+
+        let last = InterviewCoach.nextStep(isRetry: false, pendingNextQuestion: nil, isLastQuestion: true,
+                                           review: review(next: "Follow up", isFollowUp: true),
+                                           bankQuestions: [], fallback: "Fallback", isPickedMode: true)
+        XCTAssertNil(last)
+
+        let exhausted = InterviewCoach.nextStep(isRetry: false, pendingNextQuestion: nil, isLastQuestion: false,
+                                                review: review(next: "Model", isFollowUp: false),
+                                                bankQuestions: [], fallback: "Fallback", isPickedMode: true)
+        XCTAssertNil(exhausted)
+
+        let retry = InterviewCoach.nextStep(isRetry: true, pendingNextQuestion: next, isLastQuestion: false,
+                                            review: review(next: "Other", isFollowUp: true),
+                                            bankQuestions: [b], fallback: "Fallback", isPickedMode: true)
+        XCTAssertEqual(retry, next)
+    }
+
     func testAnswerNumberingWithoutRetries() {
         XCTAssertEqual(InterviewAnswerNumbering.prefixes(for: makeNumberingExchanges([nil, nil, nil])),
                        ["Q1", "Q2", "Q3"])

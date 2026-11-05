@@ -14,7 +14,7 @@
 |---|---|---|
 | PH-1 | 音素评分离线实验：用中文母语者真人语料比较 3 种判法（M0、M2、M3），决定能否接进发音练习 | `docs/research/PH-1-phoneme-scoring.md`、`docs/handoffs/PH-1-completed.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -150,47 +150,3 @@
 - **去掉 M1（OpenPronounce）。** 理由：它要多一个模型和联网或另装的 TTS，破坏「同一个声学模型、离线」的对照条件；按 `docs/research/SA-B-followup-solutions.md` 的调研，它的音素部分用的也是 `wav2vec2-lv-60-espeak-cv-ft`，作者自己报的精确率约 1/5，作为基线的信息量不大。M0 已经是基线。编号 M2、M3 不改，方便对照旧文档。
 - **固定 `torch==2.8.0`、`torchaudio==2.8.0`，用 Python 3.11。** 如果这两个版本在本机装不上，不要换别的版本：改用自己写的 CTC 强制对齐（标准 Viterbi 动态规划，几十行），放在 `tools/phoneme-lab/`，并在 README 里写明；两种情况都在报告里写实际用的是哪个。
 - 下载白名单以 2.2 节修订后的表为准，没有其他新增。
-
-
----
-
-## 3. 任务 QS-1：非严格模式自选题库题目（Sonnet 子进程并行做，外部执行端不做本节）
-
-### 3.1 背景（Fred 2026-11-06）
-
-非严格模式下，题库非空时，Fred 想自己挑几道题练，而不是随机出题。
-
-### 3.2 行为
-
-- **入口**：`InterviewView` 的 `.idle` 阶段，「开始模拟面试」下面加一个 `.bordered` 按钮 `Label("从题库选题", systemImage: "checklist")`。只在非严格模式（`settings.strictMode == false`）且题库非空时显示。`.finished` 阶段的「开始新一轮」旁边同样加这个按钮（同样条件）。
-- **选题 sheet**：列出全部题库题目（按题库顺序），点一行切换勾选（勾选用 `Image(systemName: "checkmark")` 放在行尾）。工具栏：「取消」、「开始」（没选时禁用）；另有「全选」/「全不选」切换。选择存在 sheet 的本地状态，不持久化。
-- **选题模式的一场面试**：
-  - 主问题 = 所选题目，按题库顺序，不打乱；
-  - **不追问**：评完后下一题 = 所选的下一题，忽略模型返回的 `nextQuestion` / `isFollowUp`；所选题目答完 = 最后一题（显示「完成面试」）；
-  - 这一场的 `targetQuestions` = 所选题数（不改 `AppSettings.targetQuestions`）；
-  - 示范回答照常用题库的；FB-1 的「下一题 / 重答这一题」、重答计数、`.reviewed` 流程全部照旧。
-- 普通「开始模拟面试」和 WK-1 的「练这道题」行为不变。
-- 选题模式标记只在本场内有效，`start`（普通开始）、`reset` 清掉。
-
-### 3.3 写法
-
-- `InterviewCoach.start(settings:firstQuestion:selectedQuestions:)`，`selectedQuestions: [QuestionBankItem]? = nil`；`nil` 时完全是现在的行为。
-- "选题模式下下一题是什么"写成纯函数（或扩展现有 `nextStep`），单测覆盖：所选题按顺序出；不追问；最后一题后为空；重答不改变存好的下一题。
-- 选题 sheet 放在新文件 `Views/QuestionPickerView.swift`。
-
-### 3.4 允许改动的路径
-
-- `ViewModels/InterviewCoach.swift`、`Views/InterviewView.swift`、新增 `Views/QuestionPickerView.swift`、`Models/InterviewModels.swift`（如需）、`Tests/`。
-- 新增文件后运行 `xcodegen generate`。**不要碰** `tools/phoneme-lab/`、`docs/research/`、`docs/handoffs/PH-1-*`（外部执行端正在做 PH-1）。
-
-### 3.5 验证
-
-```
-cd /Users/fredcu/Project/InterviewSpeakingCoach
-xcodegen generate
-xcodebuild -project InterviewSpeakingCoach.xcodeproj -scheme InterviewSpeakingCoach-macOS -derivedDataPath ~/Project-work/isc-QS-1/dd.noindex test
-xcodebuild -project InterviewSpeakingCoach.xcodeproj -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -derivedDataPath ~/Project-work/isc-QS-1/dd.noindex build
-```
-
-- 写明测试数和失败数（现有 56 个保持通过）。不装真机、不装 `/Applications`、不启动模拟器。按 1.3 清理（`mdfind` 列出的 `/Applications/InterviewSpeakingCoach.app` 是 Fred 的安装，不删）。
-- 完成报告 `docs/handoffs/QS-1-completed.md`，按 `AGENTS.md` 交接格式，写出入口、sheet、选题模式出题、`targetQuestions` 处理分别在哪段代码（文件:行）。最后一行 `完成时间：HH:MM`。
