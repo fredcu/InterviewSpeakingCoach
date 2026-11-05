@@ -1,6 +1,6 @@
 # 下一个执行任务
 
-**PB-1：录音回放可停止 + SA-A 遗留修正。**
+**PB-1：录音回放控制（暂停、停止、进度条）+ SA-A 遗留修正。**
 
 先读 `AGENTS.md`，再按 `docs/handoffs/PB-1-execute.md` 执行。开发文档：`docs/dev/PB-1_Playback_Stop.md`。
 
