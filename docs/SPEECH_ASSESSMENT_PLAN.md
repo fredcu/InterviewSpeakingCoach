@@ -1,6 +1,6 @@
 # 发音与语法评估方案
 
-状态：2026-11-05 定稿第一版。阶段 A 已派发：任务 SA-A，开发文档 `docs/dev/SA-A_Speech_Metrics.md`，交接 `docs/handoffs/SA-A-execute.md`。B、C 待 Fred 决定。
+状态：2026-11-05 定稿第一版。阶段 A（SA-A）已完成，见 `docs/handoffs/SA-A-review.md`。阶段 B 实验已派发：任务 SA-B，开发文档 `docs/dev/SA-B_Verbatim_ASR_Spike.md`，交接 `docs/handoffs/SA-B-execute.md`。C 待 Fred 决定。
 
 ## 1. 目标
 

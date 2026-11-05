@@ -1,5 +1,7 @@
 # 下一个执行任务
 
-**当前没有待执行任务。** SA-A（自由回答的流利度、清晰度和语法细化）已于 2026-11-05 审核通过并提交，记录见 `docs/handoffs/SA-A-review.md`。
+**SA-B：逐字转写实验（防止语法错误被识别器改掉）。** 只做实验和研究报告，不改 App。
 
-下一项由 Fred 按 `docs/SPEECH_ASSESSMENT_PLAN.md` 指定后，Claude 主会话再写交接并更新本文件。
+先读 `AGENTS.md`，再按 `docs/handoffs/SA-B-execute.md` 执行。开发文档：`docs/dev/SA-B_Verbatim_ASR_Spike.md`。
+
+完成后写 `docs/handoffs/SA-B-completed.md`，由 Claude 主会话审核。
