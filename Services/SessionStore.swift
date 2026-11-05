@@ -40,14 +40,27 @@ enum SessionStore {
     }
 
     static func loadAll(in root: URL) -> [InterviewSession] {
+        (try? loadSessions(in: root).sessions) ?? []
+    }
+
+    static func loadSessions(in root: URL) throws -> (sessions: [InterviewSession], unreadableJSONCount: Int) {
+        let manager = FileManager.default
         let directory = root.appendingPathComponent("Sessions", isDirectory: true)
-        let urls = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        guard manager.fileExists(atPath: directory.path) else { return ([], 0) }
+        let urls = try manager.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.isRegularFileKey])
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        return urls.filter { $0.pathExtension == "json" }.compactMap { url in
-            guard let data = try? Data(contentsOf: url) else { return nil }
-            return try? decoder.decode(InterviewSession.self, from: data)
-        }.sorted { $0.startedAt > $1.startedAt }
+        var sessions: [InterviewSession] = []
+        var unreadableJSONCount = 0
+        for url in urls where url.pathExtension == "json" {
+            do {
+                guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { continue }
+                sessions.append(try decoder.decode(InterviewSession.self, from: Data(contentsOf: url)))
+            } catch {
+                unreadableJSONCount += 1
+            }
+        }
+        return (sessions.sorted { $0.startedAt > $1.startedAt }, unreadableJSONCount)
     }
 
     static func delete(_ session: InterviewSession) throws {
@@ -99,8 +112,14 @@ enum SessionStore {
     }
 
     static func cleanOrphanRecordings(now: Date = Date()) throws {
+        try cleanOrphanRecordings(in: documentsDirectory(), now: now)
+    }
+
+    static func cleanOrphanRecordings(in root: URL, now: Date = Date()) throws {
         let manager = FileManager.default
-        let directory = recordingsDirectory()
+        let load = try loadSessions(in: root)
+        guard load.unreadableJSONCount == 0 else { return }
+        let directory = root.appendingPathComponent("Recordings", isDirectory: true)
         guard manager.fileExists(atPath: directory.path) else { return }
         let urls = try manager.contentsOfDirectory(at: directory,
                                                    includingPropertiesForKeys: [.contentModificationDateKey],
@@ -111,7 +130,7 @@ enum SessionStore {
             return RecordingFile(filename: url.lastPathComponent,
                                  modificationDate: values.contentModificationDate)
         }
-        let referenced = Set(loadAll().flatMap { $0.exchanges.compactMap(\.recordingFilename) })
+        let referenced = Set(load.sessions.flatMap { $0.exchanges.compactMap(\.recordingFilename) })
         for filename in orphanRecordingFilenames(files: files, referencedFilenames: referenced, now: now) {
             let url = directory.appendingPathComponent(filename)
             if manager.fileExists(atPath: url.path) { try manager.removeItem(at: url) }

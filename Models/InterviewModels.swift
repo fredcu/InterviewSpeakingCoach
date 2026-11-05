@@ -31,6 +31,12 @@ enum InterviewQuestionSource: Equatable {
     case fallback(String)
 }
 
+struct InitialQuestionSelection: Equatable {
+    let question: String?
+    let bankItem: QuestionBankItem?
+    let remainingBankQuestions: [QuestionBankItem]
+}
+
 struct QuestionBankMergeResult: Equatable {
     let items: [QuestionBankItem]
     let added: Int
@@ -173,6 +179,16 @@ struct GrammarIssue: Codable, Equatable {
 
 enum GrammarIssueType: String, Codable, Equatable {
     case past_tense, agreement, article, preposition, other
+
+    var displayName: String {
+        switch self {
+        case .past_tense: "过去时"
+        case .agreement: "主谓一致"
+        case .article: "冠词"
+        case .preposition: "介词"
+        case .other: "其他"
+        }
+    }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

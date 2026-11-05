@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct HistoryView: View {
+    @ObservedObject var coach: InterviewCoach
+    let onPracticeQuestion: (String) -> Void
     @State private var items: [InterviewSession] = []
     @State private var selectedForDeletion: InterviewSession?
     @State private var confirmingDeletion = false
@@ -12,6 +14,11 @@ struct HistoryView: View {
                 ContentUnavailableView("还没有训练记录", systemImage: "waveform",
                                        description: Text("完成一轮面试后，录音和反馈会保存在本机。"))
             } else {
+                NavigationLink {
+                    WeakPointsView(sessions: items, coach: coach, onPracticeQuestion: onPracticeQuestion)
+                } label: {
+                    Label("弱项汇总", systemImage: "chart.bar.doc.horizontal")
+                }
                 ForEach(items) { session in
                     NavigationLink {
                         SessionDetailView(session: session)

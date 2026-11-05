@@ -69,6 +69,31 @@ final class InterviewCoach: ObservableObject {
         return .fallback(fallback)
     }
 
+    static func selectInitialQuestion(firstQuestion: String?,
+                                      bankQuestions: [QuestionBankItem]) -> InitialQuestionSelection {
+        var remaining = bankQuestions
+        guard let firstQuestion else {
+            guard !remaining.isEmpty else {
+                return InitialQuestionSelection(question: nil, bankItem: nil, remainingBankQuestions: [])
+            }
+            let item = remaining.removeFirst()
+            return InitialQuestionSelection(question: item.question,
+                                            bankItem: item,
+                                            remainingBankQuestions: remaining)
+        }
+
+        let key = firstQuestion.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let matchingItem = remaining.first {
+            $0.question.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == key
+        }
+        remaining.removeAll {
+            $0.question.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == key
+        }
+        return InitialQuestionSelection(question: firstQuestion,
+                                        bankItem: matchingItem,
+                                        remainingBankQuestions: remaining)
+    }
+
     func checkConnection(settings: AppSettings) {
         let config = LLMConfiguration(from: settings)
         connectionStatus = "正在连接…"
@@ -78,11 +103,14 @@ final class InterviewCoach: ObservableObject {
         }
     }
 
-    func start(settings: AppSettings) {
+    func start(settings: AppSettings, firstQuestion: String? = nil) {
         guard phase == .idle || phase == .finished || phase == .failed else { return }
         errorMessage = nil
+        pendingAnswer = nil
         question = ""
-        remainingBankQuestions = SessionStore.loadQuestionBank().shuffled()
+        let initialQuestion = Self.selectInitialQuestion(firstQuestion: firstQuestion,
+                                                         bankQuestions: SessionStore.loadQuestionBank().shuffled())
+        remainingBankQuestions = initialQuestion.remainingBankQuestions
         currentBankItem = nil
         currentModelAnswer = nil
         currentModelAnswerSource = nil
@@ -102,9 +130,8 @@ final class InterviewCoach: ObservableObject {
                                    targetQuestions: settings.targetQuestions)
         Task {
             do {
-                if let first = remainingBankQuestions.first {
-                    remainingBankQuestions.removeFirst()
-                    setQuestion(first.question, bankItem: first, settings: settings)
+                if let opening = initialQuestion.question {
+                    setQuestion(opening, bankItem: initialQuestion.bankItem, settings: settings)
                 } else {
                     let opening = try await LLMClient(configuration: config).firstQuestion()
                     guard !opening.isEmpty else { throw LLMError.emptyResponse }
