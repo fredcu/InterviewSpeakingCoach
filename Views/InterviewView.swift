@@ -159,7 +159,7 @@ struct InterviewView: View {
         case .evaluating: return "正在分析回答并准备下一道问题…"
         case .finished: return "面试结束。可查看下方复盘或进入训练历史。"
         case .failed: return "发生问题。请检查提示和模型设置。"
-        case .ready, .recording: return ""
+        case .ready, .recording, .reviewed: return ""
         }
     }
 
@@ -181,16 +181,10 @@ struct InterviewView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                .disabled(coach.microphoneOwner != nil)
                 if coach.isRetrying {
-                    Button { coach.backToNext(settings: settings) } label: {
-                        Label("回到下一题", systemImage: "arrow.uturn.forward")
-                    }
-                    .buttonStyle(.bordered)
-                } else if coach.canRetryPrevious {
-                    Button { coach.retryPrevious(settings: settings) } label: {
-                        Label("重答上一题", systemImage: "arrow.uturn.backward")
-                    }
-                    .buttonStyle(.bordered)
+                    advanceQuestionButton
+                        .buttonStyle(.bordered)
                 }
                 Button("提前结束整场面试") { coach.endEarly() }
                     .font(.caption)
@@ -205,6 +199,17 @@ struct InterviewView: View {
             case .connecting, .evaluating:
                 ProgressView("本地模型处理中…")
                     .frame(maxWidth: .infinity)
+            case .reviewed:
+                advanceQuestionButton
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                Button {
+                    coach.retryReviewedQuestion(settings: settings)
+                } label: {
+                    Label("重答这一题", systemImage: "arrow.uturn.backward")
+                }
+                .buttonStyle(.bordered)
+                Button("提前结束整场面试") { coach.endEarly() }
             case .failed:
                 if coach.session != nil && coach.question != "" {
                     Button("重试分析这段录音") { coach.retryEvaluation(settings: settings) }
@@ -216,17 +221,19 @@ struct InterviewView: View {
                 Button("退出当前面试") { coach.reset() }
                     .buttonStyle(.bordered)
             case .finished:
-                if coach.canRetryPrevious {
-                    Button { coach.retryPrevious(settings: settings) } label: {
-                        Label("重答上一题", systemImage: "arrow.uturn.backward")
-                    }
-                    .buttonStyle(.bordered)
-                }
                 Button("开始新一轮") { coach.reset(); coach.start(settings: settings) }
                     .buttonStyle(.borderedProminent)
                 Button("返回首页") { coach.reset() }
                     .buttonStyle(.bordered)
             }
+        }
+    }
+
+    private var advanceQuestionButton: some View {
+        Button { coach.advanceAfterQuestion(settings: settings) } label: {
+            Label(coach.hasPendingNextQuestion ? "下一题" : "完成面试",
+                  systemImage: coach.hasPendingNextQuestion ? "arrow.right" : "checkmark")
+                .frame(maxWidth: .infinity)
         }
     }
 
@@ -240,9 +247,10 @@ struct InterviewView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                ForEach(session.exchanges.indices, id: \.self) { index in
+                let prefixes = InterviewAnswerNumbering.prefixes(for: session.exchanges)
+                ForEach(Array(session.exchanges.indices.reversed()), id: \.self) { index in
                     let exchange = session.exchanges[index]
-                    ExchangeCard(index: index + 1,
+                    ExchangeCard(titlePrefix: prefixes[index],
                                  exchange: exchange,
                                  audio: coach.audio,
                                  replay: { coach.replay(exchange) })
@@ -252,8 +260,9 @@ struct InterviewView: View {
     }
 }
 
-private struct SpeechRecordingPanel: View {
+struct SpeechRecordingPanel: View {
     @ObservedObject var input: SpeechInput
+    var showsTurnBasedHint = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -264,9 +273,11 @@ private struct SpeechRecordingPanel: View {
                 .textSelection(.enabled)
                 .foregroundStyle(input.transcript.isEmpty ? .secondary : .primary)
                 .frame(maxWidth: .infinity, minHeight: 65, alignment: .topLeading)
-            Text("当前为按回合录制；不会自动打断你。")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            if showsTurnBasedHint {
+                Text("当前为按回合录制；不会自动打断你。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(15)
         .background(.red.opacity(0.05), in: RoundedRectangle(cornerRadius: 14))
@@ -274,16 +285,14 @@ private struct SpeechRecordingPanel: View {
 }
 
 struct ExchangeCard: View {
-    let index: Int
+    let titlePrefix: String
     let exchange: InterviewExchange
     @ObservedObject var audio: SpeechOutput
     let replay: () -> Void
-    @State private var isEditingProgress = false
-    @State private var editedProgress: TimeInterval = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Q\(index)\(exchange.isRetry == true ? " · 重答" : ""). \(exchange.question)")
+            Text("\(titlePrefix). \(exchange.question)")
                 .font(.headline)
             Text(exchange.transcript)
                 .textSelection(.enabled)
@@ -302,7 +311,7 @@ struct ExchangeCard: View {
             .font(.caption)
             .foregroundStyle(.secondary)
             if let filename = exchange.recordingFilename, audio.playingFilename == filename {
-                playbackControls
+                PlaybackControls(audio: audio)
             }
             if let review = exchange.review {
                 HStack(spacing: 8) {
@@ -361,7 +370,14 @@ struct ExchangeCard: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
     }
 
-    private var playbackControls: some View {
+}
+
+struct PlaybackControls: View {
+    @ObservedObject var audio: SpeechOutput
+    @State private var isEditingProgress = false
+    @State private var editedProgress: TimeInterval = 0
+
+    var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 4) {
                 Button {
@@ -396,7 +412,7 @@ struct ExchangeCard: View {
     }
 }
 
-private struct PlaybackProgressTrack: View {
+struct PlaybackProgressTrack: View {
     @ObservedObject var audio: SpeechOutput
     @Binding var isEditing: Bool
     @Binding var editedTime: TimeInterval

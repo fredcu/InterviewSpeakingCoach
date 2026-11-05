@@ -113,9 +113,10 @@ private struct SessionDetailView: View {
                 Text(session.startedAt.formatted(date: .long, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                ForEach(session.exchanges.indices, id: \.self) { index in
+                let prefixes = InterviewAnswerNumbering.prefixes(for: session.exchanges)
+                ForEach(Array(session.exchanges.indices.reversed()), id: \.self) { index in
                     let exchange = session.exchanges[index]
-                    ExchangeCard(index: index + 1, exchange: exchange, audio: player) {
+                    ExchangeCard(titlePrefix: prefixes[index], exchange: exchange, audio: player) {
                         guard let filename = exchange.recordingFilename else { return }
                         do { try player.playRecorded(filename) }
                         catch { errorMessage = error.localizedDescription }

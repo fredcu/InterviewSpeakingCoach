@@ -72,6 +72,49 @@ struct LLMClient {
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    func pronunciationFeedback(target: String,
+                               transcript: String,
+                               mismatchedWords: [String],
+                               metrics: SpeechMetrics?) async throws -> String {
+        try await complete(system: PromptLibrary.system(job: configuration),
+                           user: Self.pronunciationFeedbackPrompt(target: target,
+                                                                 transcript: transcript,
+                                                                 mismatchedWords: mismatchedWords,
+                                                                 metrics: metrics))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    static func pronunciationFeedbackPrompt(target: String,
+                                            transcript: String,
+                                            mismatchedWords: [String],
+                                            metrics: SpeechMetrics?) -> String {
+        let confidence: (Double) -> String = {
+            String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0)
+        }
+        let unclearWords = metrics.map {
+            $0.lowConfidenceWords.isEmpty
+                ? "无"
+                : $0.lowConfidenceWords.map { "\($0.word) (\(confidence($0.confidence)))" }.joined(separator: ", ")
+        } ?? "不可用"
+        let pauses = metrics.map {
+            $0.longPauses.isEmpty
+                ? "无"
+                : $0.longPauses.map { "\($0.afterWord): \(confidence($0.seconds)) 秒" }.joined(separator: ", ")
+        } ?? "不可用"
+        return """
+        目标句：\(target)
+        语音识别转写（来自 ASR，可能包含识别错误）：\(transcript.isEmpty ? "（空）" : transcript)
+        没对上的目标词：\(mismatchedWords.isEmpty ? "无" : mismatchedWords.joined(separator: ", "))
+        识别不清的词及置信度（0 到 1）：\(unclearWords)
+        语速：\(metrics.map { "\($0.wordsPerMinute) WPM" } ?? "不可用")
+        长停顿：\(pauses)
+
+        请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。
+        如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。
+        只输出纯文本，不要 Markdown。
+        """
+    }
+
     func evaluate(question: String,
                   transcript: String,
                   earlier: [InterviewExchange],

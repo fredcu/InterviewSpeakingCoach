@@ -143,17 +143,46 @@ First paragraph.
     }
 
     @MainActor
-    func testNextStepAfterRetryAndNormalAnswers() {
+    func testNextStepStoresFirstQuestionAndPreservesItAcrossRetries() {
         let bank = QuestionBankItem(question: "Bank", modelAnswer: "A")
-        let r = review(next: "Probe", isFollowUp: true)
-        func step(retry: Bool, stash: Bool, last: Bool) -> InterviewCoach.NextStep {
-            InterviewCoach.nextStep(isRetry: retry, hasStashedNext: stash, isLastQuestion: last,
-                                    review: r, bankQuestions: [bank], fallback: "F")
-        }
-        XCTAssertEqual(step(retry: false, stash: false, last: false), .question(.followUp("Probe")))
-        XCTAssertEqual(step(retry: false, stash: false, last: true), .finish)
-        XCTAssertEqual(step(retry: true, stash: true, last: false), .stashed)
-        XCTAssertEqual(step(retry: true, stash: false, last: true), .finish)
+        let firstAnswer = InterviewCoach.nextStep(isRetry: false,
+                                                  pendingNextQuestion: nil,
+                                                  isLastQuestion: false,
+                                                  review: review(next: "Model question", isFollowUp: false),
+                                                  bankQuestions: [bank],
+                                                  fallback: "Fallback")
+        XCTAssertEqual(firstAnswer, PendingNextQuestion(question: "Bank", bankItem: bank))
+
+        let finalAnswer = InterviewCoach.nextStep(isRetry: false,
+                                                  pendingNextQuestion: nil,
+                                                  isLastQuestion: true,
+                                                  review: review(next: "Ignored", isFollowUp: true),
+                                                  bankQuestions: [bank],
+                                                  fallback: "Fallback")
+        XCTAssertNil(finalAnswer)
+
+        let retry = InterviewCoach.nextStep(isRetry: true,
+                                            pendingNextQuestion: firstAnswer,
+                                            isLastQuestion: false,
+                                            review: review(next: "Different question", isFollowUp: true),
+                                            bankQuestions: [],
+                                            fallback: "Fallback")
+        XCTAssertEqual(retry, firstAnswer)
+    }
+
+    func testAnswerNumberingWithoutRetries() {
+        XCTAssertEqual(InterviewAnswerNumbering.prefixes(for: makeNumberingExchanges([nil, nil, nil])),
+                       ["Q1", "Q2", "Q3"])
+    }
+
+    func testAnswerNumberingCountsRepeatedAnswersForSameQuestion() {
+        XCTAssertEqual(InterviewAnswerNumbering.prefixes(for: makeNumberingExchanges([nil, true, true])),
+                       ["Q1", "Q1 · 重答 1", "Q1 · 重答 2"])
+    }
+
+    func testAnswerNumberingResetsRetryCountForInterleavedQuestions() {
+        XCTAssertEqual(InterviewAnswerNumbering.prefixes(for: makeNumberingExchanges([nil, true, nil, true, nil])),
+                       ["Q1", "Q1 · 重答 1", "Q2", "Q2 · 重答 1", "Q3"])
     }
 
     func testAnsweredQuestionCountExcludesRetriesAndIsRetryRoundTrips() throws {
@@ -177,6 +206,13 @@ First paragraph.
                              InterviewExchange(question: "Q", transcript: "A", recordingFilename: $0,
                                                durationSeconds: 1, review: nil)
                          })
+    }
+
+    private func makeNumberingExchanges(_ retries: [Bool?]) -> [InterviewExchange] {
+        retries.map { retry in
+            InterviewExchange(question: "Q", transcript: "A", recordingFilename: nil,
+                              durationSeconds: 1, review: nil, isRetry: retry)
+        }
     }
 
     private func review(next: String?, isFollowUp: Bool?) -> CoachReview {

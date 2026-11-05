@@ -37,6 +37,11 @@ struct InitialQuestionSelection: Equatable {
     let remainingBankQuestions: [QuestionBankItem]
 }
 
+struct PendingNextQuestion: Equatable {
+    let question: String
+    let bankItem: QuestionBankItem?
+}
+
 struct QuestionBankMergeResult: Equatable {
     let items: [QuestionBankItem]
     let added: Int
@@ -112,6 +117,25 @@ struct InterviewExchange: Codable, Identifiable, Equatable {
         guard durationSeconds > 1 else { return 0 }
         let count = transcript.split(whereSeparator: \.isWhitespace).count
         return Int((Double(count) / durationSeconds) * 60)
+    }
+}
+
+enum InterviewAnswerNumbering {
+    static func prefixes(for exchanges: [InterviewExchange]) -> [String] {
+        var questionNumber = 0
+        var retryNumber = 0
+        var prefixes: [String] = []
+        for exchange in exchanges {
+            if exchange.isRetry == true {
+                retryNumber += 1
+                prefixes.append("Q\(questionNumber) · 重答 \(retryNumber)")
+            } else {
+                questionNumber += 1
+                retryNumber = 0
+                prefixes.append("Q\(questionNumber)")
+            }
+        }
+        return prefixes
     }
 }
 
@@ -207,7 +231,7 @@ struct RecordedAnswer {
 }
 
 enum CoachPhase: Equatable {
-    case idle, connecting, ready, recording, evaluating, finished, failed
+    case idle, connecting, ready, recording, evaluating, reviewed, finished, failed
 }
 
 struct ModelSummary: Decodable {

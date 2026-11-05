@@ -21,10 +21,13 @@
 		1959F3070281CE6CAF578A9A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B5A95F029F4791DC0CCB16 /* AppSettings.swift */; };
 		1BB1F6444EA528F2B2C7E181 /* WeakPointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CC1ADB128C6146DE93012 /* WeakPointsView.swift */; };
 		1D512D7DE762114AA8706961 /* SpeechInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BEF231028F97D384842445 /* SpeechInput.swift */; };
+		2C2147DECD72DD7EED6E2CC7 /* PronunciationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B97EC39D9F3D276B920F715 /* PronunciationView.swift */; };
 		32A455AB43AD87CF479FD03C /* SpeechMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C08B01B1CBF9C717F8FD5F5 /* SpeechMetrics.swift */; };
 		3B0288FEB4E4302588FB55CC /* SpeechOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E024ED9A17D904987C06A8F1 /* SpeechOutput.swift */; };
 		43DB89CFE640908ABA425AAD /* SpeechMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A95201FF84EFFB52D509FB2A /* SpeechMetricsTests.swift */; };
+		54FD1F4AD0DF3B7C6379215C /* PronunciationPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF11714993F655E88EDB145 /* PronunciationPractice.swift */; };
 		554710F073C8272227412663 /* PromptLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */; };
+		56056471379E3B961C066D47 /* PronunciationPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF11714993F655E88EDB145 /* PronunciationPractice.swift */; };
 		574FE183CEB54729CD41EBDB /* InterviewSpeakingCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */; };
 		58539858F019396E39F3EB14 /* InterviewCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */; };
 		5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */; };
@@ -34,11 +37,16 @@
 		687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5CCDA407D52B89451E72F8 /* LLMClient.swift */; };
 		697A3982C22835A47776CCA1 /* PromptLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */; };
 		6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
+		6DA438728A2D9B33A5697F70 /* PronunciationCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D99CA41922D3AB6DDC676A /* PronunciationCoach.swift */; };
+		6E9001959057AD7FA28F0195 /* PronunciationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B97EC39D9F3D276B920F715 /* PronunciationView.swift */; };
 		707E95F484B98740B1410628 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD43E84EAD266384D56D5BFF /* SessionStore.swift */; };
 		75365E8C29CEFED2749E74A0 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */; };
 		78DD68596734B1CDE96AA842 /* QuestionBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72553395742F2485D10DE20 /* QuestionBankView.swift */; };
 		7A9B968CE5CA5281CA0F468F /* SpeechMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C08B01B1CBF9C717F8FD5F5 /* SpeechMetrics.swift */; };
+		7F24E178A9BB1A47BDBFEB82 /* PronunciationCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D99CA41922D3AB6DDC676A /* PronunciationCoach.swift */; };
 		8F73423E7E4EE80BED91F143 /* InterviewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */; };
+		988343D3DE917D64897EBB6E /* PronunciationPracticeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9626440D487160EF33A8530 /* PronunciationPracticeTests.swift */; };
+		9B4FC6E91B8676C27CA29BCE /* PronunciationPracticeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9626440D487160EF33A8530 /* PronunciationPracticeTests.swift */; };
 		9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
 		A75539EBD22D2383C017A862 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B5A95F029F4791DC0CCB16 /* AppSettings.swift */; };
 		B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A863FDA944B890ADC1EAD592 /* RootView.swift */; };
@@ -77,15 +85,19 @@
 		10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewSpeakingCoachApp.swift; sourceTree = "<group>"; };
 		214AA0DAE65FD6C42BA7E05F /* InterviewSpeakingCoachTests-macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "InterviewSpeakingCoachTests-macOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		239C70AC6CD98705E21C6D3A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3B97EC39D9F3D276B920F715 /* PronunciationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationView.swift; sourceTree = "<group>"; };
 		5F1CC1ADB128C6146DE93012 /* WeakPointsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakPointsView.swift; sourceTree = "<group>"; };
 		6855B420C464BC55C957FCC6 /* InterviewSpeakingCoachTests-iOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "InterviewSpeakingCoachTests-iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		692AACF9A5342AD123B047A6 /* InterviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewView.swift; sourceTree = "<group>"; };
+		6DF11714993F655E88EDB145 /* PronunciationPractice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationPractice.swift; sourceTree = "<group>"; };
 		7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptLibraryTests.swift; sourceTree = "<group>"; };
+		84D99CA41922D3AB6DDC676A /* PronunciationCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationCoach.swift; sourceTree = "<group>"; };
 		8B176E2BC1CBEF54491054AA /* WeakPointSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakPointSummary.swift; sourceTree = "<group>"; };
 		8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStoreAndQuestionBankTests.swift; sourceTree = "<group>"; };
 		9C08B01B1CBF9C717F8FD5F5 /* SpeechMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechMetrics.swift; sourceTree = "<group>"; };
 		A863FDA944B890ADC1EAD592 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		A95201FF84EFFB52D509FB2A /* SpeechMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechMetricsTests.swift; sourceTree = "<group>"; };
+		A9626440D487160EF33A8530 /* PronunciationPracticeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationPracticeTests.swift; sourceTree = "<group>"; };
 		AD43E84EAD266384D56D5BFF /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewCoach.swift; sourceTree = "<group>"; };
 		C5F3A8D9A6911CA34E4BAAE4 /* InterviewSpeakingCoach-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "InterviewSpeakingCoach-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -105,6 +117,7 @@
 			children = (
 				0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */,
 				692AACF9A5342AD123B047A6 /* InterviewView.swift */,
+				3B97EC39D9F3D276B920F715 /* PronunciationView.swift */,
 				F72553395742F2485D10DE20 /* QuestionBankView.swift */,
 				A863FDA944B890ADC1EAD592 /* RootView.swift */,
 				FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */,
@@ -131,6 +144,7 @@
 			isa = PBXGroup;
 			children = (
 				EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */,
+				6DF11714993F655E88EDB145 /* PronunciationPractice.swift */,
 				8B176E2BC1CBEF54491054AA /* WeakPointSummary.swift */,
 			);
 			path = Models;
@@ -156,6 +170,7 @@
 			isa = PBXGroup;
 			children = (
 				BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */,
+				84D99CA41922D3AB6DDC676A /* PronunciationCoach.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -178,6 +193,7 @@
 			isa = PBXGroup;
 			children = (
 				7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */,
+				A9626440D487160EF33A8530 /* PronunciationPracticeTests.swift */,
 				8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */,
 				A95201FF84EFFB52D509FB2A /* SpeechMetricsTests.swift */,
 				DCDD957BB6AC4C96DD26CF8F /* WeakPointSummaryTests.swift */,
@@ -352,6 +368,9 @@
 				5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */,
 				9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */,
 				D951E94E9B68A914D4225FAF /* LLMClient.swift in Sources */,
+				6DA438728A2D9B33A5697F70 /* PronunciationCoach.swift in Sources */,
+				54FD1F4AD0DF3B7C6379215C /* PronunciationPractice.swift in Sources */,
+				2C2147DECD72DD7EED6E2CC7 /* PronunciationView.swift in Sources */,
 				B657E389502B805052604FC8 /* QuestionBankView.swift in Sources */,
 				0D2E4FCA572AFE66FC142DE9 /* RootView.swift in Sources */,
 				707E95F484B98740B1410628 /* SessionStore.swift in Sources */,
@@ -369,6 +388,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				697A3982C22835A47776CCA1 /* PromptLibraryTests.swift in Sources */,
+				9B4FC6E91B8676C27CA29BCE /* PronunciationPracticeTests.swift in Sources */,
 				065B49CD73A52A61118DAB79 /* SessionStoreAndQuestionBankTests.swift in Sources */,
 				43DB89CFE640908ABA425AAD /* SpeechMetricsTests.swift in Sources */,
 				0DC9796219D1B2C1A68B351D /* WeakPointSummaryTests.swift in Sources */,
@@ -387,6 +407,9 @@
 				574FE183CEB54729CD41EBDB /* InterviewSpeakingCoachApp.swift in Sources */,
 				6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */,
 				687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */,
+				7F24E178A9BB1A47BDBFEB82 /* PronunciationCoach.swift in Sources */,
+				56056471379E3B961C066D47 /* PronunciationPractice.swift in Sources */,
+				6E9001959057AD7FA28F0195 /* PronunciationView.swift in Sources */,
 				78DD68596734B1CDE96AA842 /* QuestionBankView.swift in Sources */,
 				B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */,
 				034C00CA0D917287C49FFB78 /* SessionStore.swift in Sources */,
@@ -404,6 +427,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				554710F073C8272227412663 /* PromptLibraryTests.swift in Sources */,
+				988343D3DE917D64897EBB6E /* PronunciationPracticeTests.swift in Sources */,
 				02CD645967310099CD0FD7EB /* SessionStoreAndQuestionBankTests.swift in Sources */,
 				176BA34215862E2769F88F25 /* SpeechMetricsTests.swift in Sources */,
 				C904FEB209BBD958A1D12C35 /* WeakPointSummaryTests.swift in Sources */,

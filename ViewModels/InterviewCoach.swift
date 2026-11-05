@@ -1,6 +1,11 @@
 import Foundation
 import Combine
 
+enum MicrophoneOwner: Equatable {
+    case interview
+    case pronunciation
+}
+
 @MainActor
 final class InterviewCoach: ObservableObject {
     @Published private(set) var phase: CoachPhase = .idle
@@ -11,6 +16,7 @@ final class InterviewCoach: ObservableObject {
     @Published private(set) var isGeneratingModelAnswer = false
     @Published private(set) var modelAnswerError: String?
     @Published private(set) var modelAnswerWasShown = false
+    @Published private(set) var microphoneOwner: MicrophoneOwner?
     @Published var errorMessage: String?
     @Published var connectionStatus = "尚未检查"
 
@@ -21,41 +27,35 @@ final class InterviewCoach: ObservableObject {
     private var currentBankItem: QuestionBankItem?
     private var modelAnswerCache: [String: String] = [:]
     private var generatingAnswerFor: String?
-    /// Next question (nil question = the interview had finished) parked while the previous one is re-answered.
-    private var stashedNext: StashedNext?
-    private var lastAnsweredBankItem: QuestionBankItem?
+    private var pendingNextQuestion: PendingNextQuestion?
     @Published private(set) var isRetrying = false
-    @Published private(set) var endedEarly = false
 
-    private struct StashedNext {
-        var question: String?
-        var bankItem: QuestionBankItem?
-        var finishedAt: Date?
+    var hasPendingNextQuestion: Bool { pendingNextQuestion != nil }
+
+    func acquireMicrophone(for owner: MicrophoneOwner) -> Bool {
+        guard microphoneOwner == nil else { return false }
+        microphoneOwner = owner
+        return true
     }
 
-    enum NextStep: Equatable {
-        case stashed
-        case question(InterviewQuestionSource)
-        case finish
+    func releaseMicrophone(for owner: MicrophoneOwner) {
+        guard microphoneOwner == owner else { return }
+        microphoneOwner = nil
     }
 
     static func nextStep(isRetry: Bool,
-                         hasStashedNext: Bool,
+                         pendingNextQuestion: PendingNextQuestion?,
                          isLastQuestion: Bool,
                          review: CoachReview,
                          bankQuestions: [QuestionBankItem],
-                         fallback: String) -> NextStep {
-        if isRetry { return hasStashedNext ? .stashed : .finish }
-        if isLastQuestion { return .finish }
-        return .question(selectNextQuestion(review: review, bankQuestions: bankQuestions, fallback: fallback))
-    }
-
-    var canRetryPrevious: Bool {
-        guard let session, !session.strictMode, !isRetrying, !session.exchanges.isEmpty else { return false }
-        switch phase {
-        case .ready: return true
-        case .finished: return !endedEarly
-        default: return false
+                         fallback: String) -> PendingNextQuestion? {
+        guard !isRetry else { return pendingNextQuestion }
+        guard !isLastQuestion else { return nil }
+        switch selectNextQuestion(review: review, bankQuestions: bankQuestions, fallback: fallback) {
+        case .followUp(let question), .model(let question), .fallback(let question):
+            return PendingNextQuestion(question: question, bankItem: nil)
+        case .bank(let item):
+            return PendingNextQuestion(question: item.question, bankItem: item)
         }
     }
 
@@ -119,10 +119,8 @@ final class InterviewCoach: ObservableObject {
         isGeneratingModelAnswer = false
         modelAnswerCache = [:]
         generatingAnswerFor = nil
-        stashedNext = nil
-        lastAnsweredBankItem = nil
+        pendingNextQuestion = nil
         isRetrying = false
-        endedEarly = false
         phase = .connecting
         let config = LLMConfiguration(from: settings)
         session = InterviewSession(jobTitle: settings.jobTitle,
@@ -147,7 +145,7 @@ final class InterviewCoach: ObservableObject {
     }
 
     func beginAnswer(settings: AppSettings) {
-        guard phase == .ready else { return }
+        guard phase == .ready, acquireMicrophone(for: .interview) else { return }
         audio.stopSpeaking()
         errorMessage = nil
         Task {
@@ -156,6 +154,7 @@ final class InterviewCoach: ObservableObject {
                 phase = .recording
             } catch {
                 errorMessage = error.localizedDescription
+                releaseMicrophone(for: .interview)
                 phase = .ready
             }
         }
@@ -166,6 +165,7 @@ final class InterviewCoach: ObservableObject {
         phase = .evaluating
         Task {
             let answer = await speech.stop()
+            releaseMicrophone(for: .interview)
             guard !answer.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 errorMessage = "没有识别到英文回答。录音仍保存在设备中，可重录这道题。"
                 phase = .ready
@@ -183,37 +183,40 @@ final class InterviewCoach: ObservableObject {
         Task { await processPendingAnswer(settings: settings) }
     }
 
-    func retryPrevious(settings: AppSettings) {
-        guard canRetryPrevious, var session, let last = session.exchanges.last else { return }
+    func retryReviewedQuestion(settings: AppSettings) {
+        guard phase == .reviewed else { return }
         audio.stopSpeaking()
         errorMessage = nil
-        let wasFinished = phase == .finished
-        stashedNext = StashedNext(question: wasFinished ? nil : question,
-                                  bankItem: wasFinished ? nil : currentBankItem,
-                                  finishedAt: session.finishedAt)
-        session.finishedAt = nil
-        self.session = session
         isRetrying = true
-        setQuestion(last.question, bankItem: lastAnsweredBankItem, settings: settings)
         phase = .ready
         if settings.speakQuestions { audio.say(question) }
     }
 
-    func backToNext(settings: AppSettings) {
-        guard phase == .ready, isRetrying, let stash = stashedNext else { return }
+    func advanceAfterQuestion(settings: AppSettings) {
+        guard phase == .reviewed || (phase == .ready && isRetrying) else { return }
         audio.stopSpeaking()
         errorMessage = nil
-        stashedNext = nil
         isRetrying = false
-        if let next = stash.question {
-            setQuestion(next, bankItem: stash.bankItem, settings: settings)
+        if let next = pendingNextQuestion {
+            pendingNextQuestion = nil
+            setQuestion(next.question, bankItem: next.bankItem, settings: settings)
             phase = .ready
             if settings.speakQuestions { audio.say(question) }
         } else {
-            session?.finishedAt = stash.finishedAt
-            setQuestion("", bankItem: nil, settings: settings)
-            phase = .finished
+            finishInterview(settings: settings)
         }
+    }
+
+    private func finishInterview(settings: AppSettings) {
+        guard var session else { return }
+        session.finishedAt = Date()
+        self.session = session
+        pendingNextQuestion = nil
+        isRetrying = false
+        setQuestion("", bankItem: nil, settings: settings)
+        phase = .finished
+        do { try SessionStore.save(session) }
+        catch { errorMessage = "本地记录保存失败：\(error.localizedDescription)" }
     }
 
     func prepareModelAnswer(settings: AppSettings) {
@@ -261,9 +264,8 @@ final class InterviewCoach: ObservableObject {
         guard var session, let pendingAnswer else { return }
         let retry = isRetrying
         let answered = session.answeredQuestionCount
-        let hasStashedNext = stashedNext?.question != nil
         let isLast = answered + 1 >= session.targetQuestions
-        let hasNext = retry ? hasStashedNext : !isLast
+        let hasNext = retry ? pendingNextQuestion != nil : !isLast
         let config = LLMConfiguration(from: settings)
         do {
             let review = try await LLMClient(configuration: config)
@@ -284,35 +286,31 @@ final class InterviewCoach: ObservableObject {
                                              isRetry: retry ? true : nil)
             session.exchanges.append(exchange)
             self.pendingAnswer = nil
-            lastAnsweredBankItem = currentBankItem
-            let step = Self.nextStep(isRetry: retry,
-                                     hasStashedNext: hasStashedNext,
+            let next = Self.nextStep(isRetry: retry,
+                                     pendingNextQuestion: pendingNextQuestion,
                                      isLastQuestion: isLast,
                                      review: review,
                                      bankQuestions: remainingBankQuestions,
                                      fallback: Self.fallbackQuestion(after: answered + 1))
-            let stash = stashedNext
-            stashedNext = nil
+            if !retry, let bankItem = next?.bankItem,
+               remainingBankQuestions.first?.id == bankItem.id {
+                remainingBankQuestions.removeFirst()
+            }
+            pendingNextQuestion = next
             isRetrying = false
-            switch step {
-            case .finish:
-                session.finishedAt = Date()
-                setQuestion("", bankItem: nil, settings: settings)
-                phase = .finished
-            case .stashed:
-                setQuestion(stash?.question ?? "", bankItem: stash?.bankItem, settings: settings)
-                phase = .ready
-                if settings.speakQuestions { audio.say(question) }
-            case .question(let source):
-                switch source {
-                case .followUp(let text), .model(let text), .fallback(let text):
-                    setQuestion(text, bankItem: nil, settings: settings)
-                case .bank(let item):
-                    remainingBankQuestions.removeFirst()
-                    setQuestion(item.question, bankItem: item, settings: settings)
+            if session.strictMode {
+                pendingNextQuestion = nil
+                if let next {
+                    setQuestion(next.question, bankItem: next.bankItem, settings: settings)
+                    phase = .ready
+                    if settings.speakQuestions { audio.say(question) }
+                } else {
+                    session.finishedAt = Date()
+                    setQuestion("", bankItem: nil, settings: settings)
+                    phase = .finished
                 }
-                phase = .ready
-                if settings.speakQuestions { audio.say(question) }
+            } else {
+                phase = .reviewed
             }
             self.session = session
             do { try SessionStore.save(session) }
@@ -363,9 +361,8 @@ final class InterviewCoach: ObservableObject {
         audio.stopSpeaking()
         session.finishedAt = Date()
         self.session = session
-        stashedNext = nil
+        pendingNextQuestion = nil
         isRetrying = false
-        endedEarly = true
         phase = .finished
         try? SessionStore.save(session)
     }
@@ -385,10 +382,8 @@ final class InterviewCoach: ObservableObject {
         isGeneratingModelAnswer = false
         generatingAnswerFor = nil
         modelAnswerCache = [:]
-        stashedNext = nil
-        lastAnsweredBankItem = nil
+        pendingNextQuestion = nil
         isRetrying = false
-        endedEarly = false
         errorMessage = nil
         phase = .idle
     }

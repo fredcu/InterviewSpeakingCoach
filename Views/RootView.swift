@@ -3,7 +3,17 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
+    @StateObject private var pronunciationCoach: PronunciationCoach
     @State private var selectedTab = 0
+
+    init(settings: AppSettings, coach: InterviewCoach) {
+        _settings = ObservedObject(wrappedValue: settings)
+        _coach = ObservedObject(wrappedValue: coach)
+        _pronunciationCoach = StateObject(wrappedValue: PronunciationCoach(input: coach.speech,
+                                                                            audio: coach.audio,
+                                                                            interviewCoach: coach,
+                                                                            settings: settings))
+    }
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -14,19 +24,25 @@ struct RootView: View {
             .tag(0)
 
             NavigationStack {
+                PronunciationView(coach: pronunciationCoach, interviewCoach: coach)
+            }
+            .tabItem { Label("发音练习", systemImage: "waveform.and.mic") }
+            .tag(1)
+
+            NavigationStack {
                 HistoryView(coach: coach) { question in
                     selectedTab = 0
                     coach.start(settings: settings, firstQuestion: question)
                 }
             }
             .tabItem { Label("训练历史", systemImage: "clock.arrow.circlepath") }
-            .tag(1)
+            .tag(2)
 
             NavigationStack {
                 SettingsView(settings: settings, coach: coach)
             }
             .tabItem { Label("岗位与模型", systemImage: "slider.horizontal.3") }
-            .tag(2)
+            .tag(3)
         }
         #if os(macOS)
         .frame(minWidth: 760, minHeight: 600)
