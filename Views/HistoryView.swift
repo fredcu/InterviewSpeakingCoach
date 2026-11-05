@@ -20,7 +20,7 @@ struct HistoryView: View {
                             Text(session.jobTitle).font(.headline)
                             Text(session.startedAt.formatted(date: .abbreviated, time: .shortened))
                             HStack {
-                                Text("\(session.exchanges.count) / \(session.targetQuestions) 题")
+                                Text("\(session.answeredQuestionCount) / \(session.targetQuestions) 题")
                                 Text(session.finishedAt == nil ? "进行中" : "已结束")
                             }
                             .font(.caption)

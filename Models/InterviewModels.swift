@@ -8,6 +8,9 @@ struct InterviewSession: Codable, Identifiable {
     var strictMode: Bool
     var targetQuestions: Int
     var exchanges: [InterviewExchange] = []
+
+    /// Questions answered, not counting re-answers of an earlier question.
+    var answeredQuestionCount: Int { exchanges.filter { $0.isRetry != true }.count }
 }
 
 struct QuestionBankItem: Codable, Identifiable, Equatable {
@@ -96,6 +99,7 @@ struct InterviewExchange: Codable, Identifiable, Equatable {
     var modelAnswer: String? = nil
     var modelAnswerSource: ModelAnswerSource? = nil
     var modelAnswerShown: Bool? = nil
+    var isRetry: Bool? = nil
 
     var wordsPerMinute: Int {
         if let metrics { return metrics.wordsPerMinute }

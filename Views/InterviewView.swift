@@ -66,11 +66,11 @@ struct InterviewView: View {
             HStack {
                 Text("面试进度")
                 Spacer()
-                Text("\(session.exchanges.count) / \(session.targetQuestions)")
+                Text("\(session.answeredQuestionCount) / \(session.targetQuestions)")
                     .monospacedDigit()
             }
             .font(.caption)
-            ProgressView(value: Double(session.exchanges.count),
+            ProgressView(value: Double(session.answeredQuestionCount),
                          total: Double(max(1, session.targetQuestions)))
         }
     }
@@ -181,6 +181,17 @@ struct InterviewView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
+                if coach.isRetrying {
+                    Button { coach.backToNext(settings: settings) } label: {
+                        Label("回到下一题", systemImage: "arrow.uturn.forward")
+                    }
+                    .buttonStyle(.bordered)
+                } else if coach.canRetryPrevious {
+                    Button { coach.retryPrevious(settings: settings) } label: {
+                        Label("重答上一题", systemImage: "arrow.uturn.backward")
+                    }
+                    .buttonStyle(.bordered)
+                }
                 Button("提前结束整场面试") { coach.endEarly() }
                     .font(.caption)
             case .recording:
@@ -205,6 +216,12 @@ struct InterviewView: View {
                 Button("退出当前面试") { coach.reset() }
                     .buttonStyle(.bordered)
             case .finished:
+                if coach.canRetryPrevious {
+                    Button { coach.retryPrevious(settings: settings) } label: {
+                        Label("重答上一题", systemImage: "arrow.uturn.backward")
+                    }
+                    .buttonStyle(.bordered)
+                }
                 Button("开始新一轮") { coach.reset(); coach.start(settings: settings) }
                     .buttonStyle(.borderedProminent)
                 Button("返回首页") { coach.reset() }
@@ -266,7 +283,7 @@ struct ExchangeCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Q\(index). \(exchange.question)")
+            Text("Q\(index)\(exchange.isRetry == true ? " · 重答" : ""). \(exchange.question)")
                 .font(.headline)
             Text(exchange.transcript)
                 .textSelection(.enabled)

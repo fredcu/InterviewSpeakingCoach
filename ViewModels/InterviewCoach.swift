@@ -21,6 +21,43 @@ final class InterviewCoach: ObservableObject {
     private var currentBankItem: QuestionBankItem?
     private var modelAnswerCache: [String: String] = [:]
     private var generatingAnswerFor: String?
+    /// Next question (nil question = the interview had finished) parked while the previous one is re-answered.
+    private var stashedNext: StashedNext?
+    private var lastAnsweredBankItem: QuestionBankItem?
+    @Published private(set) var isRetrying = false
+    @Published private(set) var endedEarly = false
+
+    private struct StashedNext {
+        var question: String?
+        var bankItem: QuestionBankItem?
+        var finishedAt: Date?
+    }
+
+    enum NextStep: Equatable {
+        case stashed
+        case question(InterviewQuestionSource)
+        case finish
+    }
+
+    static func nextStep(isRetry: Bool,
+                         hasStashedNext: Bool,
+                         isLastQuestion: Bool,
+                         review: CoachReview,
+                         bankQuestions: [QuestionBankItem],
+                         fallback: String) -> NextStep {
+        if isRetry { return hasStashedNext ? .stashed : .finish }
+        if isLastQuestion { return .finish }
+        return .question(selectNextQuestion(review: review, bankQuestions: bankQuestions, fallback: fallback))
+    }
+
+    var canRetryPrevious: Bool {
+        guard let session, !session.strictMode, !isRetrying, !session.exchanges.isEmpty else { return false }
+        switch phase {
+        case .ready: return true
+        case .finished: return !endedEarly
+        default: return false
+        }
+    }
 
     static func selectNextQuestion(review: CoachReview,
                                    bankQuestions: [QuestionBankItem],
@@ -54,6 +91,10 @@ final class InterviewCoach: ObservableObject {
         isGeneratingModelAnswer = false
         modelAnswerCache = [:]
         generatingAnswerFor = nil
+        stashedNext = nil
+        lastAnsweredBankItem = nil
+        isRetrying = false
+        endedEarly = false
         phase = .connecting
         let config = LLMConfiguration(from: settings)
         session = InterviewSession(jobTitle: settings.jobTitle,
@@ -115,6 +156,39 @@ final class InterviewCoach: ObservableObject {
         Task { await processPendingAnswer(settings: settings) }
     }
 
+    func retryPrevious(settings: AppSettings) {
+        guard canRetryPrevious, var session, let last = session.exchanges.last else { return }
+        audio.stopSpeaking()
+        errorMessage = nil
+        let wasFinished = phase == .finished
+        stashedNext = StashedNext(question: wasFinished ? nil : question,
+                                  bankItem: wasFinished ? nil : currentBankItem,
+                                  finishedAt: session.finishedAt)
+        session.finishedAt = nil
+        self.session = session
+        isRetrying = true
+        setQuestion(last.question, bankItem: lastAnsweredBankItem, settings: settings)
+        phase = .ready
+        if settings.speakQuestions { audio.say(question) }
+    }
+
+    func backToNext(settings: AppSettings) {
+        guard phase == .ready, isRetrying, let stash = stashedNext else { return }
+        audio.stopSpeaking()
+        errorMessage = nil
+        stashedNext = nil
+        isRetrying = false
+        if let next = stash.question {
+            setQuestion(next, bankItem: stash.bankItem, settings: settings)
+            phase = .ready
+            if settings.speakQuestions { audio.say(question) }
+        } else {
+            session?.finishedAt = stash.finishedAt
+            setQuestion("", bankItem: nil, settings: settings)
+            phase = .finished
+        }
+    }
+
     func prepareModelAnswer(settings: AppSettings) {
         guard !settings.strictMode, !question.isEmpty else { return }
         modelAnswerWasShown = true
@@ -158,14 +232,18 @@ final class InterviewCoach: ObservableObject {
 
     private func processPendingAnswer(settings: AppSettings) async {
         guard var session, let pendingAnswer else { return }
-        let isFinal = session.exchanges.count + 1 >= session.targetQuestions
+        let retry = isRetrying
+        let answered = session.answeredQuestionCount
+        let hasStashedNext = stashedNext?.question != nil
+        let isLast = answered + 1 >= session.targetQuestions
+        let hasNext = retry ? hasStashedNext : !isLast
         let config = LLMConfiguration(from: settings)
         do {
             let review = try await LLMClient(configuration: config)
                 .evaluate(question: question,
                           transcript: pendingAnswer.transcript,
                           earlier: session.exchanges,
-                          hasNext: !isFinal,
+                          hasNext: hasNext,
                           metrics: pendingAnswer.metrics)
             let exchange = InterviewExchange(question: question,
                                              transcript: pendingAnswer.transcript,
@@ -175,18 +253,31 @@ final class InterviewCoach: ObservableObject {
                                              metrics: pendingAnswer.metrics,
                                              modelAnswer: currentModelAnswer,
                                              modelAnswerSource: currentModelAnswerSource,
-                                             modelAnswerShown: modelAnswerWasShown)
+                                             modelAnswerShown: modelAnswerWasShown,
+                                             isRetry: retry ? true : nil)
             session.exchanges.append(exchange)
             self.pendingAnswer = nil
-            if isFinal {
+            lastAnsweredBankItem = currentBankItem
+            let step = Self.nextStep(isRetry: retry,
+                                     hasStashedNext: hasStashedNext,
+                                     isLastQuestion: isLast,
+                                     review: review,
+                                     bankQuestions: remainingBankQuestions,
+                                     fallback: Self.fallbackQuestion(after: answered + 1))
+            let stash = stashedNext
+            stashedNext = nil
+            isRetrying = false
+            switch step {
+            case .finish:
                 session.finishedAt = Date()
                 setQuestion("", bankItem: nil, settings: settings)
                 phase = .finished
-            } else {
-                let next = Self.selectNextQuestion(review: review,
-                                                   bankQuestions: remainingBankQuestions,
-                                                   fallback: Self.fallbackQuestion(after: session.exchanges.count))
-                switch next {
+            case .stashed:
+                setQuestion(stash?.question ?? "", bankItem: stash?.bankItem, settings: settings)
+                phase = .ready
+                if settings.speakQuestions { audio.say(question) }
+            case .question(let source):
+                switch source {
                 case .followUp(let text), .model(let text), .fallback(let text):
                     setQuestion(text, bankItem: nil, settings: settings)
                 case .bank(let item):
@@ -245,6 +336,9 @@ final class InterviewCoach: ObservableObject {
         audio.stopSpeaking()
         session.finishedAt = Date()
         self.session = session
+        stashedNext = nil
+        isRetrying = false
+        endedEarly = true
         phase = .finished
         try? SessionStore.save(session)
     }
@@ -264,6 +358,10 @@ final class InterviewCoach: ObservableObject {
         isGeneratingModelAnswer = false
         generatingAnswerFor = nil
         modelAnswerCache = [:]
+        stashedNext = nil
+        lastAnsweredBankItem = nil
+        isRetrying = false
+        endedEarly = false
         errorMessage = nil
         phase = .idle
     }

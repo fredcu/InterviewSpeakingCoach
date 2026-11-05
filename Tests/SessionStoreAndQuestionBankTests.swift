@@ -142,6 +142,31 @@ First paragraph.
         XCTAssertEqual(roundTripped, current)
     }
 
+    @MainActor
+    func testNextStepAfterRetryAndNormalAnswers() {
+        let bank = QuestionBankItem(question: "Bank", modelAnswer: "A")
+        let r = review(next: "Probe", isFollowUp: true)
+        func step(retry: Bool, stash: Bool, last: Bool) -> InterviewCoach.NextStep {
+            InterviewCoach.nextStep(isRetry: retry, hasStashedNext: stash, isLastQuestion: last,
+                                    review: r, bankQuestions: [bank], fallback: "F")
+        }
+        XCTAssertEqual(step(retry: false, stash: false, last: false), .question(.followUp("Probe")))
+        XCTAssertEqual(step(retry: false, stash: false, last: true), .finish)
+        XCTAssertEqual(step(retry: true, stash: true, last: false), .stashed)
+        XCTAssertEqual(step(retry: true, stash: false, last: true), .finish)
+    }
+
+    func testAnsweredQuestionCountExcludesRetriesAndIsRetryRoundTrips() throws {
+        var session = makeSession(filenames: ["a", "b"])
+        session.exchanges[1].isRetry = true
+        XCTAssertEqual(session.answeredQuestionCount, 1)
+
+        let old = try JSONDecoder().decode(InterviewExchange.self, from: Data(#"{"id":"00000000-0000-0000-0000-000000000001","askedAt":0,"question":"Q","transcript":"A","durationSeconds":1}"#.utf8))
+        XCTAssertNil(old.isRetry)
+        let back = try JSONDecoder().decode(InterviewExchange.self, from: JSONEncoder().encode(session.exchanges[1]))
+        XCTAssertEqual(back.isRetry, true)
+    }
+
     func testTextNormalizationRemovesBOMAndNormalizesLineEndings() {
         XCTAssertEqual(DocumentTextImporter.normalizeText("\u{FEFF}a\r\nb\rc"), "a\nb\nc")
     }
