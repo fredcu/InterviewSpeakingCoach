@@ -4,14 +4,16 @@
 
 - **执行：** Fred 派发的外部执行端
 - **审核：** Claude 主会话（实现者不得自签通过）
-- 先读 `AGENTS.md`，再读第 1 节通用规则，然后只做 Fred 指定的那一个任务。Fred 没指定时，按下表顺序做第一个"待做"的任务。
+## 本次要做的
 
-| 任务 | 内容 | 状态 | 完成报告 |
+先读 `AGENTS.md` 和第 1 节通用规则，然后**按顺序做完下表两个任务**：先 PB-1，再 SA-B。每个任务单独写一份完成报告。PB-1 做完不用等审核，直接开始 SA-B。
+
+| 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| PB-1 | 录音回放控制（暂停、停止、进度条）+ SA-A 遗留修正 | 待做 | `docs/handoffs/PB-1-completed.md` |
-| SA-B | 逐字转写实验：防止识别器把语法和发音改对 | 待做 | `docs/handoffs/SA-B-completed.md` |
+| 1 | PB-1 | 录音回放控制（暂停、停止、进度条）+ SA-A 遗留修正（第 2 节） | `docs/handoffs/PB-1-completed.md` |
+| 2 | SA-B | 逐字转写实验：防止识别器把语法和发音改对（第 3 节） | `docs/handoffs/SA-B-completed.md` |
 
-PB-1 改 App 代码，SA-B 只做实验和研究报告；两者改的文件不重叠，Fred 可以派两个执行端同时做。
+SA-B 开工检查时，工作区里会有 PB-1 的未提交改动，这是正常的（见 1.1）。PB-1 中途停下（开工检查不符、超出允许路径等）时，写完 PB-1 的报告说明原因，仍继续做 SA-B。
 
 ---
 
@@ -21,7 +23,7 @@ PB-1 改 App 代码，SA-B 只做实验和研究报告；两者改的文件不�
 1. 记下基线：`git -C /Users/fredcu/Project log --oneline -1`。
 2. 确认：
    - `git -C /Users/fredcu/Project branch --show-current` 输出 `main`；
-   - `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 无输出。若另一个任务正在同时进行，以"除那个任务允许的路径外无改动"为准。
+   - `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 无输出。做 SA-B 时，允许出现 PB-1 允许路径（2.3 节）下的改动和 `docs/handoffs/PB-1-completed.md`，此外不能有改动。
 
    任一不符就停下，报告实际输出，不要自行修正。
 3. 临时目录：`~/Project-work/isc-<任务编号>/`。
@@ -248,7 +250,7 @@ PH：偏差位置是否被标出（标出率）；对照句和每句里读对的
 ### 3.9 验证（结果写进完成报告）
 - 判分脚本对同一份转写 CSV 跑两次，输出一致（贴两次输出的 `shasum -a 256`）。
 - 手工抽查：从 CSV 随机挑 5 行，人工判断错误点或偏差是否保留，与脚本结果对照，写出 5 行原文和两边结论。
-- `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只多出 3.8 节的两个文件。
+- `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 比 SA-B 开工时只多出 3.8 节的两个文件。
 - 完成报告另写：跳过的候选及原因。
 
 ### 3.10 保留与不做

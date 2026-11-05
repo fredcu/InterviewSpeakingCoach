@@ -13,7 +13,7 @@
 
 ## 文档
 
-- **唯一交接文档**：根目录 `next-execute-prompt.md`（Fred 2026-11-05）。给外部执行端的所有任务（新任务、返工）都写在这一个文件里：任务表 + 通用规则 + 每个任务一节完整规格。不另写执行交接或开发文档。只做 Fred 指定的那一个任务，不扩大范围。
+- **唯一交接文档**：根目录 `next-execute-prompt.md`（Fred 2026-11-05）。给外部执行端的所有任务（新任务、返工）都写在这一个文件里：任务表 + 通用规则 + 每个任务一节完整规格。不另写执行交接或开发文档。Fred 派发时只说"执行 `next-execute-prompt.md`"，不另外指定任务，所以文件开头必须写死本次做哪些任务、什么顺序；执行端照做，不扩大范围。
 - 执行端不改 `next-execute-prompt.md`；完成后写 `docs/handoffs/<任务编号>-completed.md`。
 - 审核写 `docs/handoffs/<任务编号>-review.md`，并更新 `next-execute-prompt.md`：通过的任务删掉那一节、任务表标「已通过」；需返工的，把返工范围写进该任务那一节，标明返工第 N 次。
 - `docs/dev/SA-A_Speech_Metrics.md`、`docs/handoffs/SA-A-execute.md` 是改规则前的历史记录，以后不再这样拆分。
