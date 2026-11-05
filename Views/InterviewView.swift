@@ -26,7 +26,7 @@ struct InterviewView: View {
                 if let session = coach.session, !session.exchanges.isEmpty {
                     exchangesPanel(session)
                 }
-                Text("评分基于语音转写的文字，不能据此判定口音或音素准确度；本地识别优先，是否允许系统在线识别可在设置中控制。")
+                Text("清晰度基于语音识别置信度，不是音素级发音评分。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -217,7 +217,7 @@ struct ExchangeCard: View {
             HStack {
                 Text("\(Int(exchange.durationSeconds)) 秒")
                 Text("·")
-                Text("\(exchange.wordsPerMinute) WPM（估算）")
+                Text(exchange.metrics == nil ? "\(exchange.wordsPerMinute) WPM（估算）" : "\(exchange.wordsPerMinute) WPM")
                 Spacer()
                 if exchange.recordingFilename != nil {
                     Button(action: replay) { Label("回听", systemImage: "play.circle") }
@@ -238,6 +238,22 @@ struct ExchangeCard: View {
                         .padding(7)
                         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8))
                     }
+                }
+                if let metrics = exchange.metrics,
+                   metrics.averageConfidence > 0,
+                   !metrics.lowConfidenceWords.isEmpty {
+                    Text("识别不清：" + metrics.lowConfidenceWords.map {
+                        "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
+                    }.joined(separator: "、"))
+                        .font(.subheadline)
+                }
+                if let metrics = exchange.metrics, !metrics.longPauses.isEmpty {
+                    Text("长停顿：\(metrics.longPauses.count) 次")
+                        .font(.subheadline)
+                }
+                if let grammarIssues = review.grammarIssues, !grammarIssues.isEmpty {
+                    Text(grammarIssues.map { "\($0.quote) → \($0.correction)" }.joined(separator: "\n"))
+                        .font(.subheadline)
                 }
                 if let notes = review.notes, !notes.isEmpty {
                     Text(notes).font(.subheadline)

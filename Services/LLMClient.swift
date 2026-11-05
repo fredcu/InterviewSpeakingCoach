@@ -64,16 +64,40 @@ struct LLMClient {
     func evaluate(question: String,
                   transcript: String,
                   earlier: [InterviewExchange],
-                  hasNext: Bool) async throws -> CoachReview {
+                  hasNext: Bool,
+                  metrics: SpeechMetrics?) async throws -> CoachReview {
         let history = earlier.suffix(5).map {
             "Question: \($0.question)\nCandidate answer: \($0.transcript)"
         }.joined(separator: "\n---\n")
         let system = PromptLibrary.system(job: configuration)
+        let metricsBlock: String
+        if let metrics {
+            let pauses = metrics.longPauses.isEmpty
+                ? "none"
+                : metrics.longPauses.map { "\($0.afterWord): \($0.seconds) seconds" }.joined(separator: ", ")
+            var lines = [
+                "Speech metrics:",
+                "- Speech start delay: \(metrics.speechStartSeconds) seconds",
+                "- Speaking rate: \(metrics.wordsPerMinute) words per minute",
+                "- Average pause: \(metrics.averagePauseSeconds.map { String($0) } ?? "unavailable") seconds",
+                "- Long pauses: \(pauses)"
+            ]
+            if metrics.averageConfidence > 0 {
+                lines.append("- Average recognition confidence: \(metrics.averageConfidence)")
+                lines.append("- Low-confidence words: \(metrics.lowConfidenceWords.map { "\($0.word) (\($0.confidence))" }.joined(separator: ", "))")
+            } else {
+                lines.append("- Recognition confidence: unavailable")
+            }
+            metricsBlock = lines.joined(separator: "\n")
+        } else {
+            metricsBlock = "Speech metrics: unavailable."
+        }
         let user = """
         Evaluate this spontaneous spoken interview answer. The transcript may contain ASR errors.
         Earlier exchange context:\n\(history)
         Current question: \(question)
         Candidate answer transcript: \(transcript)
+        \(metricsBlock)
         There will be another question: \(hasNext)
 
         Return ONLY one JSON object with these exact keys:
@@ -82,12 +106,18 @@ struct LLMClient {
           "specificity": 1,
           "structure": 1,
           "grammar": 1,
+          "fluency": 1,
+          "clarity": 1,
+          "grammarIssues": [{"quote":"exact transcript text","correction":"corrected text","type":"past_tense"}],
           "notes": "简短中文反馈，指出最重要的2个问题；如有语法问题引用英文片段。不要对口音进行判断。",
           "suggestedAnswer": "A concise, natural English improvement that stays strictly within the candidate's stated facts and does NOT invent metrics, responsibilities, or results.",
           "nextQuestion": "An English follow-up that probes the candidate's last answer, or a new relevant question. Empty string if no next question.",
           "isFollowUp": true
         }
-        Scores 1-5 assess only the TRANSCRIPT's job relevance, specificity, answer structure, and grammar.
+        Relevance, specificity, structure, and grammar scores (1-5) assess only the TRANSCRIPT.
+        Fluency is a 1-5 score based on available speech timing metrics; return null if those metrics are unavailable.
+        Clarity is a 1-5 score based only on recognition confidence and means how easy the words were to recognize. It is not phoneme or accent scoring. Return null if confidence data is unavailable or all confidence values are zero.
+        Each grammarIssues quote MUST be an exact original substring of the candidate answer transcript. Return an empty array when there are no grammar issues. Types must be past_tense, agreement, article, preposition, or other.
         Never score phoneme pronunciation or accent from text. If the transcript is incomplete, note uncertainty.
         If there will be another question, prefer a short probing follow-up if the answer allows it.
         If there is not another question, nextQuestion MUST be empty.

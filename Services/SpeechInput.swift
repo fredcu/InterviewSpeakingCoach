@@ -16,6 +16,10 @@ final class SpeechInput: ObservableObject {
     private var recognitionTask: SFSpeechRecognitionTask?
     private var startedAt: Date?
     private var audioURL: URL?
+    private var finalMetrics: SpeechMetrics?
+    private var recognitionFinished = false
+    private var finalResultContinuation: CheckedContinuation<SpeechMetrics?, Never>?
+    private var finalResultTimeout: Task<Void, Never>?
 
     func start(allowNetworkSpeech: Bool) async throws {
         guard !isRecording else { return }
@@ -37,6 +41,8 @@ final class SpeechInput: ObservableObject {
         }
 
         transcript = ""
+        finalMetrics = nil
+        recognitionFinished = false
         recognitionTask?.cancel()
         recognitionTask = nil
 
@@ -58,9 +64,31 @@ final class SpeechInput: ObservableObject {
         request.shouldReportPartialResults = true
         request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
 
-        recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, _ in
-            guard let text = result?.bestTranscription.formattedString else { return }
-            Task { @MainActor [weak self] in self?.transcript = text }
+        recognitionTask = recognizer.recognitionTask(with: request) { [weak self] result, error in
+            let text = result?.bestTranscription.formattedString
+            let isFinal = result?.isFinal == true
+            let failed = error != nil
+            let words = isFinal ? result?.bestTranscription.segments.map {
+                SpeechMetricWord(word: $0.substring,
+                                 timestamp: $0.timestamp,
+                                 duration: $0.duration,
+                                 confidence: Double($0.confidence))
+            } : nil
+            let metadata = isFinal ? result?.speechRecognitionMetadata : nil
+            let speechDuration = metadata?.speechDuration
+            let averagePauseDuration = metadata?.averagePauseDuration
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if let text { self.transcript = text }
+                if let words {
+                    self.finalMetrics = SpeechMetrics.calculate(words: words,
+                                                                speechDuration: speechDuration,
+                                                                averagePauseDuration: averagePauseDuration)
+                    self.finishRecognitionWait()
+                } else if failed {
+                    self.finishRecognitionWait()
+                }
+            }
         }
 
         input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
@@ -96,16 +124,36 @@ final class SpeechInput: ObservableObject {
         engine = nil
         request = nil
         isRecording = false
-        // Allow the recognizer a short interval to return the last partial/final transcript.
-        try? await Task.sleep(nanoseconds: 450_000_000)
+        let metrics = await withCheckedContinuation { continuation in
+            if recognitionFinished {
+                continuation.resume(returning: finalMetrics)
+            } else {
+                finalResultContinuation = continuation
+                finalResultTimeout = Task { @MainActor [weak self] in
+                    try? await Task.sleep(nanoseconds: 3_000_000_000)
+                    guard !Task.isCancelled else { return }
+                    self?.finishRecognitionWait()
+                }
+            }
+        }
         recognitionTask?.cancel()
         recognitionTask = nil
         let result = RecordedAnswer(transcript: transcript,
                                     recordingFilename: audioURL?.lastPathComponent,
-                                    durationSeconds: max(0, duration))
+                                    durationSeconds: max(0, duration),
+                                    metrics: metrics)
         startedAt = nil
         audioURL = nil
         return result
+    }
+
+    private func finishRecognitionWait() {
+        recognitionFinished = true
+        finalResultTimeout?.cancel()
+        finalResultTimeout = nil
+        guard let continuation = finalResultContinuation else { return }
+        finalResultContinuation = nil
+        continuation.resume(returning: finalMetrics)
     }
 }
 

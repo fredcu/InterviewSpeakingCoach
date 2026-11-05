@@ -10,7 +10,7 @@ struct InterviewSession: Codable, Identifiable {
     var exchanges: [InterviewExchange] = []
 }
 
-struct InterviewExchange: Codable, Identifiable {
+struct InterviewExchange: Codable, Identifiable, Equatable {
     var id: UUID = UUID()
     var askedAt: Date = Date()
     var question: String
@@ -18,19 +18,24 @@ struct InterviewExchange: Codable, Identifiable {
     var recordingFilename: String?
     var durationSeconds: Double
     var review: CoachReview?
+    var metrics: SpeechMetrics? = nil
 
     var wordsPerMinute: Int {
+        if let metrics { return metrics.wordsPerMinute }
         guard durationSeconds > 1 else { return 0 }
         let count = transcript.split(whereSeparator: \.isWhitespace).count
         return Int((Double(count) / durationSeconds) * 60)
     }
 }
 
-struct CoachReview: Codable {
+struct CoachReview: Codable, Equatable {
     var relevance: Int?
     var specificity: Int?
     var structure: Int?
     var grammar: Int?
+    var fluency: Int? = nil
+    var clarity: Int? = nil
+    var grammarIssues: [GrammarIssue]? = nil
     var notes: String?
     var suggestedAnswer: String?
     var nextQuestion: String?
@@ -41,8 +46,25 @@ struct CoachReview: Codable {
             ("岗位相关性", relevance),
             ("具体证据", specificity),
             ("回答结构", structure),
-            ("语法时态", grammar)
+            ("语法时态", grammar),
+            ("表达流利度", fluency),
+            ("语音清晰度", clarity)
         ].compactMap { label, score in score.map { (label, min(5, max(1, $0))) } }
+    }
+}
+
+struct GrammarIssue: Codable, Equatable {
+    var quote: String
+    var correction: String
+    var type: GrammarIssueType
+}
+
+enum GrammarIssueType: String, Codable, Equatable {
+    case past_tense, agreement, article, preposition, other
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        self = Self(rawValue: try container.decode(String.self)) ?? .other
     }
 }
 
@@ -50,6 +72,7 @@ struct RecordedAnswer {
     var transcript: String
     var recordingFilename: String?
     var durationSeconds: Double
+    var metrics: SpeechMetrics? = nil
 }
 
 enum CoachPhase: Equatable {

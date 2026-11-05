@@ -63,7 +63,7 @@ struct SettingsView: View {
                 Text("默认关闭在线识别；若启用，设备可能向 Apple 发送录音内容进行转写。")
                     .font(.caption).foregroundStyle(.secondary)
                 Stepper("目标问题数：\(settings.targetQuestions)", value: $settings.targetQuestions, in: 2...12)
-                Text("口音/发音未进行音素级评分，自动反馈只基于语音转写。")
+                Text("清晰度基于语音识别置信度，不是音素级发音评分。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

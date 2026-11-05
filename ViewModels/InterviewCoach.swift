@@ -91,12 +91,14 @@ final class InterviewCoach: ObservableObject {
                 .evaluate(question: question,
                           transcript: pendingAnswer.transcript,
                           earlier: session.exchanges,
-                          hasNext: !isFinal)
+                          hasNext: !isFinal,
+                          metrics: pendingAnswer.metrics)
             let exchange = InterviewExchange(question: question,
                                              transcript: pendingAnswer.transcript,
                                              recordingFilename: pendingAnswer.recordingFilename,
                                              durationSeconds: pendingAnswer.durationSeconds,
-                                             review: review)
+                                             review: review,
+                                             metrics: pendingAnswer.metrics)
             session.exchanges.append(exchange)
             self.pendingAnswer = nil
             if isFinal {
