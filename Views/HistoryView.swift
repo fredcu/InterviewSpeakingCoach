@@ -2,6 +2,9 @@ import SwiftUI
 
 struct HistoryView: View {
     @State private var items: [InterviewSession] = []
+    @State private var selectedForDeletion: InterviewSession?
+    @State private var confirmingDeletion = false
+    @State private var errorMessage: String?
 
     var body: some View {
         List {
@@ -24,18 +27,69 @@ struct HistoryView: View {
                             .foregroundStyle(.secondary)
                         }
                     }
+                    #if os(iOS)
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) { askDelete(session) } label: {
+                            Label("删除", systemImage: "trash")
+                        }
+                    }
+                    #endif
+                    #if os(macOS)
+                    .contextMenu {
+                        Button("删除", systemImage: "trash", role: .destructive) { askDelete(session) }
+                    }
+                    #endif
                 }
             }
+            Text("录音共 \(ByteCountFormatter.string(fromByteCount: SessionStore.recordingStorageBytes(), countStyle: .file))")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         }
         .navigationTitle("训练历史")
         .toolbar {
             Button {
-                items = SessionStore.loadAll()
+                loadHistory()
             } label: {
                 Label("刷新", systemImage: "arrow.clockwise")
             }
         }
-        .onAppear { items = SessionStore.loadAll() }
+        .onAppear(perform: loadHistory)
+        .confirmationDialog("删除这次训练？", isPresented: $confirmingDeletion, titleVisibility: .visible) {
+            Button("删除", role: .destructive, action: deleteSelected)
+            Button("取消", role: .cancel) { selectedForDeletion = nil }
+        } message: {
+            Text("录音会一起删除。")
+        }
+        .alert("无法删除训练", isPresented: Binding(
+            get: { errorMessage != nil },
+            set: { if !$0 { errorMessage = nil } }
+        )) {
+            Button("确定", role: .cancel) { errorMessage = nil }
+        } message: {
+            Text(errorMessage ?? "未知错误")
+        }
+    }
+
+    private func askDelete(_ session: InterviewSession) {
+        selectedForDeletion = session
+        confirmingDeletion = true
+    }
+
+    private func deleteSelected() {
+        guard let session = selectedForDeletion else { return }
+        do {
+            try SessionStore.delete(session)
+            selectedForDeletion = nil
+            loadHistory()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    private func loadHistory() {
+        do { try SessionStore.cleanOrphanRecordings() }
+        catch { errorMessage = "清理未引用录音失败：\(error.localizedDescription)" }
+        items = SessionStore.loadAll()
     }
 }
 

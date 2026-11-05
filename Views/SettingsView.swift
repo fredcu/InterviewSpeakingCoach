@@ -5,7 +5,8 @@ struct SettingsView: View {
     @ObservedObject var coach: InterviewCoach
     @State private var importing = false
     @State private var importedToResume = false
-    @State private var importError: String?
+    @State private var alertMessage: String?
+    @State private var editingField: EditableField?
 
     var body: some View {
         Form {
@@ -38,23 +39,26 @@ struct SettingsView: View {
             }
             Section("目标岗位") {
                 TextField("职位名称", text: $settings.jobTitle)
-                Text("招聘描述（JD）").font(.caption.weight(.semibold))
-                TextEditor(text: $settings.jobDescription)
-                    .frame(minHeight: 105)
-                Button("导入 JD（PDF / TXT / MD）") {
-                    importedToResume = false
-                    importing = true
-                }
-                Text("简历要点（请只使用已实际提交的版本）").font(.caption.weight(.semibold))
-                TextEditor(text: $settings.resumeNotes)
-                    .frame(minHeight: 105)
-                Button("导入简历（PDF / TXT / MD）") {
-                    importedToResume = true
-                    importing = true
-                }
+                sourceRow(title: settings.jobDescriptionFilename.isEmpty
+                          ? (settings.jobDescription.isEmpty ? "JD 未导入" : "JD 文本")
+                          : settings.jobDescriptionFilename,
+                          field: .jobDescription,
+                          isResume: false)
+                sourceRow(title: settings.resumeNotesFilename.isEmpty
+                          ? (settings.resumeNotes.isEmpty ? "简历未导入" : "简历文本")
+                          : settings.resumeNotesFilename,
+                          field: .resumeNotes,
+                          isResume: true)
                 Text("DOCX 直接导入将在后续版本增加；现阶段可在 Word 中复制文字粘贴。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+            Section("题库") {
+                NavigationLink {
+                    QuestionBankView()
+                } label: {
+                    Label("题目与示范回答", systemImage: "text.book.closed")
+                }
             }
             Section("训练方式") {
                 Toggle("严格模拟：整场结束后才展示反馈", isOn: $settings.strictMode)
@@ -74,20 +78,65 @@ struct SettingsView: View {
             do {
                 let url = try result.get()
                 let text = try DocumentTextImporter.read(url: url)
-                if importedToResume { settings.resumeNotes = text }
-                else { settings.jobDescription = text }
-                importError = nil
+                if importedToResume {
+                    settings.resumeNotes = text
+                    settings.resumeNotesFilename = url.lastPathComponent
+                } else {
+                    settings.jobDescription = text
+                    settings.jobDescriptionFilename = url.lastPathComponent
+                }
+                if text.count > PromptLibrary.sourceTextCharacterLimit {
+                    alertMessage = "已导入。超过 9000 字符的部分不会发给模型。"
+                }
             } catch {
-                importError = error.localizedDescription
+                alertMessage = error.localizedDescription
             }
         }
-        .alert("导入文件失败", isPresented: Binding(
-            get: { importError != nil },
-            set: { if !$0 { importError = nil } }
-        )) {
-            Button("确定", role: .cancel) { importError = nil }
-        } message: {
-            Text(importError ?? "未知错误")
+        .sheet(item: $editingField) { field in
+            NavigationStack {
+                TextEditor(text: textBinding(for: field))
+                    .padding()
+                    .navigationTitle(field.title)
+                    .toolbar {
+                        Button("完成") { editingField = nil }
+                    }
+            }
+            .frame(minWidth: 420, minHeight: 360)
         }
+        .alert("导入文件", isPresented: Binding(
+            get: { alertMessage != nil },
+            set: { if !$0 { alertMessage = nil } }
+        )) {
+            Button("确定", role: .cancel) { alertMessage = nil }
+        } message: {
+            Text(alertMessage ?? "")
+        }
+    }
+
+    private func sourceRow(title: String, field: EditableField, isResume: Bool) -> some View {
+        HStack(spacing: 10) {
+            Label(title, systemImage: "doc.text")
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .layoutPriority(1)
+            Spacer(minLength: 4)
+            Button("编辑") { editingField = field }
+            Button("导入") {
+                importedToResume = isResume
+                importing = true
+            }
+        }
+    }
+
+    private func textBinding(for field: EditableField) -> Binding<String> {
+        field == .jobDescription ? $settings.jobDescription : $settings.resumeNotes
+    }
+
+    private enum EditableField: String, Identifiable {
+        case jobDescription
+        case resumeNotes
+
+        var id: String { rawValue }
+        var title: String { self == .jobDescription ? "招聘描述（JD）" : "简历要点" }
     }
 }

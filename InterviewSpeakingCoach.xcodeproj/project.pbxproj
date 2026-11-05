@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		02CD645967310099CD0FD7EB /* SessionStoreAndQuestionBankTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */; };
 		034C00CA0D917287C49FFB78 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD43E84EAD266384D56D5BFF /* SessionStore.swift */; };
+		065B49CD73A52A61118DAB79 /* SessionStoreAndQuestionBankTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */; };
 		06D5CDE08ABF833C3191268E /* SpeechInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BEF231028F97D384842445 /* SpeechInput.swift */; };
 		099D5C776BD0DD7257382EAE /* DocumentTextImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */; };
 		0D2E4FCA572AFE66FC142DE9 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A863FDA944B890ADC1EAD592 /* RootView.swift */; };
@@ -29,11 +31,13 @@
 		6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
 		707E95F484B98740B1410628 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD43E84EAD266384D56D5BFF /* SessionStore.swift */; };
 		75365E8C29CEFED2749E74A0 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */; };
+		78DD68596734B1CDE96AA842 /* QuestionBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72553395742F2485D10DE20 /* QuestionBankView.swift */; };
 		7A9B968CE5CA5281CA0F468F /* SpeechMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C08B01B1CBF9C717F8FD5F5 /* SpeechMetrics.swift */; };
 		8F73423E7E4EE80BED91F143 /* InterviewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */; };
 		9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
 		A75539EBD22D2383C017A862 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B5A95F029F4791DC0CCB16 /* AppSettings.swift */; };
 		B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A863FDA944B890ADC1EAD592 /* RootView.swift */; };
+		B657E389502B805052604FC8 /* QuestionBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72553395742F2485D10DE20 /* QuestionBankView.swift */; };
 		B9EA0CD19C9B11B9652F4529 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */; };
 		C11A219DDFF16A2E4BB8A063 /* DocumentTextImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */; };
 		C4FC6211FD57CED1D726B026 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */; };
@@ -70,6 +74,7 @@
 		6855B420C464BC55C957FCC6 /* InterviewSpeakingCoachTests-iOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "InterviewSpeakingCoachTests-iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		692AACF9A5342AD123B047A6 /* InterviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewView.swift; sourceTree = "<group>"; };
 		7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptLibraryTests.swift; sourceTree = "<group>"; };
+		8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStoreAndQuestionBankTests.swift; sourceTree = "<group>"; };
 		9C08B01B1CBF9C717F8FD5F5 /* SpeechMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechMetrics.swift; sourceTree = "<group>"; };
 		A863FDA944B890ADC1EAD592 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		A95201FF84EFFB52D509FB2A /* SpeechMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechMetricsTests.swift; sourceTree = "<group>"; };
@@ -80,6 +85,7 @@
 		E024ED9A17D904987C06A8F1 /* SpeechOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechOutput.swift; sourceTree = "<group>"; };
 		E7BEF231028F97D384842445 /* SpeechInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechInput.swift; sourceTree = "<group>"; };
 		EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewModels.swift; sourceTree = "<group>"; };
+		F72553395742F2485D10DE20 /* QuestionBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionBankView.swift; sourceTree = "<group>"; };
 		FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentTextImporter.swift; sourceTree = "<group>"; };
 		FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -90,6 +96,7 @@
 			children = (
 				0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */,
 				692AACF9A5342AD123B047A6 /* InterviewView.swift */,
+				F72553395742F2485D10DE20 /* QuestionBankView.swift */,
 				A863FDA944B890ADC1EAD592 /* RootView.swift */,
 				FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */,
 			);
@@ -160,6 +167,7 @@
 			isa = PBXGroup;
 			children = (
 				7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */,
+				8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */,
 				A95201FF84EFFB52D509FB2A /* SpeechMetricsTests.swift */,
 			);
 			path = Tests;
@@ -332,6 +340,7 @@
 				5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */,
 				9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */,
 				D951E94E9B68A914D4225FAF /* LLMClient.swift in Sources */,
+				B657E389502B805052604FC8 /* QuestionBankView.swift in Sources */,
 				0D2E4FCA572AFE66FC142DE9 /* RootView.swift in Sources */,
 				707E95F484B98740B1410628 /* SessionStore.swift in Sources */,
 				C4FC6211FD57CED1D726B026 /* SettingsView.swift in Sources */,
@@ -346,6 +355,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				697A3982C22835A47776CCA1 /* PromptLibraryTests.swift in Sources */,
+				065B49CD73A52A61118DAB79 /* SessionStoreAndQuestionBankTests.swift in Sources */,
 				43DB89CFE640908ABA425AAD /* SpeechMetricsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -362,6 +372,7 @@
 				574FE183CEB54729CD41EBDB /* InterviewSpeakingCoachApp.swift in Sources */,
 				6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */,
 				687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */,
+				78DD68596734B1CDE96AA842 /* QuestionBankView.swift in Sources */,
 				B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */,
 				034C00CA0D917287C49FFB78 /* SessionStore.swift in Sources */,
 				5FBAF4B02245DE68035D566B /* SettingsView.swift in Sources */,
@@ -376,6 +387,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				554710F073C8272227412663 /* PromptLibraryTests.swift in Sources */,
+				02CD645967310099CD0FD7EB /* SessionStoreAndQuestionBankTests.swift in Sources */,
 				176BA34215862E2769F88F25 /* SpeechMetricsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

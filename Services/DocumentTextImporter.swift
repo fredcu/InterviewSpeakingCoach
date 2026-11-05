@@ -14,7 +14,13 @@ enum DocumentTextImporter {
             }
             return result
         }
-        return try String(contentsOf: url, encoding: .utf8)
+        return normalizeText(try String(contentsOf: url, encoding: .utf8))
+    }
+
+    static func normalizeText(_ text: String) -> String {
+        let withoutBOM = text.hasPrefix("\u{FEFF}") ? String(text.dropFirst()) : text
+        return withoutBOM.replacingOccurrences(of: "\r\n", with: "\n")
+            .replacingOccurrences(of: "\r", with: "\n")
     }
 
     enum ImportError: LocalizedError {

@@ -6,12 +6,31 @@ final class InterviewCoach: ObservableObject {
     @Published private(set) var phase: CoachPhase = .idle
     @Published private(set) var question = ""
     @Published private(set) var session: InterviewSession?
+    @Published private(set) var currentModelAnswer: String?
+    @Published private(set) var currentModelAnswerSource: ModelAnswerSource?
+    @Published private(set) var isGeneratingModelAnswer = false
+    @Published private(set) var modelAnswerError: String?
+    @Published private(set) var modelAnswerWasShown = false
     @Published var errorMessage: String?
     @Published var connectionStatus = "尚未检查"
 
     let speech = SpeechInput()
     let audio = SpeechOutput()
     private var pendingAnswer: RecordedAnswer?
+    private var remainingBankQuestions: [QuestionBankItem] = []
+    private var currentBankItem: QuestionBankItem?
+    private var modelAnswerCache: [String: String] = [:]
+    private var generatingAnswerFor: String?
+
+    static func selectNextQuestion(review: CoachReview,
+                                   bankQuestions: [QuestionBankItem],
+                                   fallback: String) -> InterviewQuestionSource {
+        let next = review.nextQuestion?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if review.isFollowUp == true, let next, !next.isEmpty { return .followUp(next) }
+        if let bankQuestion = bankQuestions.first { return .bank(bankQuestion) }
+        if let next, !next.isEmpty { return .model(next) }
+        return .fallback(fallback)
+    }
 
     func checkConnection(settings: AppSettings) {
         let config = LLMConfiguration(from: settings)
@@ -26,6 +45,15 @@ final class InterviewCoach: ObservableObject {
         guard phase == .idle || phase == .finished || phase == .failed else { return }
         errorMessage = nil
         question = ""
+        remainingBankQuestions = SessionStore.loadQuestionBank().shuffled()
+        currentBankItem = nil
+        currentModelAnswer = nil
+        currentModelAnswerSource = nil
+        modelAnswerError = nil
+        modelAnswerWasShown = false
+        isGeneratingModelAnswer = false
+        modelAnswerCache = [:]
+        generatingAnswerFor = nil
         phase = .connecting
         let config = LLMConfiguration(from: settings)
         session = InterviewSession(jobTitle: settings.jobTitle,
@@ -33,11 +61,16 @@ final class InterviewCoach: ObservableObject {
                                    targetQuestions: settings.targetQuestions)
         Task {
             do {
-                let opening = try await LLMClient(configuration: config).firstQuestion()
-                guard !opening.isEmpty else { throw LLMError.emptyResponse }
-                question = opening
+                if let first = remainingBankQuestions.first {
+                    remainingBankQuestions.removeFirst()
+                    setQuestion(first.question, bankItem: first, settings: settings)
+                } else {
+                    let opening = try await LLMClient(configuration: config).firstQuestion()
+                    guard !opening.isEmpty else { throw LLMError.emptyResponse }
+                    setQuestion(opening, bankItem: nil, settings: settings)
+                }
                 phase = .ready
-                if settings.speakQuestions { audio.say(opening) }
+                if settings.speakQuestions { audio.say(question) }
             } catch {
                 errorMessage = error.localizedDescription
                 phase = .failed
@@ -82,6 +115,47 @@ final class InterviewCoach: ObservableObject {
         Task { await processPendingAnswer(settings: settings) }
     }
 
+    func prepareModelAnswer(settings: AppSettings) {
+        guard !settings.strictMode, !question.isEmpty else { return }
+        modelAnswerWasShown = true
+        if let currentBankItem {
+            currentModelAnswer = currentBankItem.modelAnswer
+            currentModelAnswerSource = .bank
+            modelAnswerError = nil
+            return
+        }
+        if let cached = modelAnswerCache[question] {
+            currentModelAnswer = cached
+            currentModelAnswerSource = .generated
+            modelAnswerError = nil
+            return
+        }
+        guard generatingAnswerFor != question else { return }
+
+        let requestedQuestion = question
+        let client = LLMClient(configuration: LLMConfiguration(from: settings))
+        generatingAnswerFor = requestedQuestion
+        isGeneratingModelAnswer = true
+        modelAnswerError = nil
+        Task {
+            do {
+                let answer = try await client.modelAnswer(question: requestedQuestion)
+                modelAnswerCache[requestedQuestion] = answer
+                if question == requestedQuestion {
+                    currentModelAnswer = answer
+                    currentModelAnswerSource = .generated
+                    isGeneratingModelAnswer = false
+                }
+            } catch {
+                if question == requestedQuestion {
+                    modelAnswerError = error.localizedDescription
+                    isGeneratingModelAnswer = false
+                }
+            }
+            if generatingAnswerFor == requestedQuestion { generatingAnswerFor = nil }
+        }
+    }
+
     private func processPendingAnswer(settings: AppSettings) async {
         guard var session, let pendingAnswer else { return }
         let isFinal = session.exchanges.count + 1 >= session.targetQuestions
@@ -98,32 +172,29 @@ final class InterviewCoach: ObservableObject {
                                              recordingFilename: pendingAnswer.recordingFilename,
                                              durationSeconds: pendingAnswer.durationSeconds,
                                              review: review,
-                                             metrics: pendingAnswer.metrics)
+                                             metrics: pendingAnswer.metrics,
+                                             modelAnswer: currentModelAnswer,
+                                             modelAnswerSource: currentModelAnswerSource,
+                                             modelAnswerShown: modelAnswerWasShown)
             session.exchanges.append(exchange)
             self.pendingAnswer = nil
             if isFinal {
                 session.finishedAt = Date()
-                question = ""
+                setQuestion("", bankItem: nil, settings: settings)
                 phase = .finished
-            } else if let followup = review.nextQuestion?.trimmingCharacters(in: .whitespacesAndNewlines),
-                      !followup.isEmpty {
-                question = followup
-                phase = .ready
-                if settings.speakQuestions { audio.say(followup) }
             } else {
-                // If the model omitted nextQuestion, continue with a stable local fallback
-                // instead of discarding a successfully evaluated answer.
-                let fallback = [
-                    "Tell me about a time you identified an inventory discrepancy. What did you do personally?",
-                    "How do you prioritise replenishment decisions when supply is constrained?",
-                    "Describe an ERP or systems change you supported and how you verified data quality.",
-                    "Tell me about a difficult supplier or stakeholder discussion and how you handled it.",
-                    "How do you balance inventory availability, working capital and service levels?"
-                ]
-                let next = fallback[session.exchanges.count % fallback.count]
-                question = next
+                let next = Self.selectNextQuestion(review: review,
+                                                   bankQuestions: remainingBankQuestions,
+                                                   fallback: Self.fallbackQuestion(after: session.exchanges.count))
+                switch next {
+                case .followUp(let text), .model(let text), .fallback(let text):
+                    setQuestion(text, bankItem: nil, settings: settings)
+                case .bank(let item):
+                    remainingBankQuestions.removeFirst()
+                    setQuestion(item.question, bankItem: item, settings: settings)
+                }
                 phase = .ready
-                if settings.speakQuestions { audio.say(next) }
+                if settings.speakQuestions { audio.say(question) }
             }
             self.session = session
             do { try SessionStore.save(session) }
@@ -136,6 +207,28 @@ final class InterviewCoach: ObservableObject {
     }
 
     func replayQuestion() { if !question.isEmpty { audio.say(question) } }
+
+    private func setQuestion(_ text: String, bankItem: QuestionBankItem?, settings: AppSettings) {
+        question = text
+        currentBankItem = bankItem
+        currentModelAnswer = bankItem?.modelAnswer
+        currentModelAnswerSource = bankItem == nil ? nil : .bank
+        modelAnswerError = nil
+        modelAnswerWasShown = false
+        isGeneratingModelAnswer = false
+        if settings.showModelAnswer && !settings.strictMode { prepareModelAnswer(settings: settings) }
+    }
+
+    private static func fallbackQuestion(after exchangeCount: Int) -> String {
+        let fallback = [
+            "Tell me about a time you identified an inventory discrepancy. What did you do personally?",
+            "How do you prioritise replenishment decisions when supply is constrained?",
+            "Describe an ERP or systems change you supported and how you verified data quality.",
+            "Tell me about a difficult supplier or stakeholder discussion and how you handled it.",
+            "How do you balance inventory availability, working capital and service levels?"
+        ]
+        return fallback[exchangeCount % fallback.count]
+    }
 
     func replay(_ exchange: InterviewExchange) {
         guard let filename = exchange.recordingFilename else { return }
@@ -162,6 +255,15 @@ final class InterviewCoach: ObservableObject {
         session = nil
         question = ""
         pendingAnswer = nil
+        remainingBankQuestions = []
+        currentBankItem = nil
+        currentModelAnswer = nil
+        currentModelAnswerSource = nil
+        modelAnswerError = nil
+        modelAnswerWasShown = false
+        isGeneratingModelAnswer = false
+        generatingAnswerFor = nil
+        modelAnswerCache = [:]
         errorMessage = nil
         phase = .idle
     }

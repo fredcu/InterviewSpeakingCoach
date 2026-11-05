@@ -10,6 +10,80 @@ struct InterviewSession: Codable, Identifiable {
     var exchanges: [InterviewExchange] = []
 }
 
+struct QuestionBankItem: Codable, Identifiable, Equatable {
+    var id: UUID = UUID()
+    var question: String
+    var modelAnswer: String
+}
+
+enum ModelAnswerSource: String, Codable, Equatable {
+    case bank
+    case generated
+}
+
+enum InterviewQuestionSource: Equatable {
+    case followUp(String)
+    case bank(QuestionBankItem)
+    case model(String)
+    case fallback(String)
+}
+
+struct QuestionBankMergeResult: Equatable {
+    let items: [QuestionBankItem]
+    let added: Int
+    let updated: Int
+}
+
+enum QuestionBankMarkdown {
+    static func parse(_ text: String) -> [QuestionBankItem] {
+        let normalized = DocumentTextImporter.normalizeText(text)
+        var entries: [(String, [String])] = []
+        var question: String?
+        var answer: [String] = []
+
+        for line in normalized.components(separatedBy: "\n") {
+            if line.hasPrefix("## ") {
+                if let question { entries.append((question, answer)) }
+                question = String(line.dropFirst(3)).trimmingCharacters(in: .whitespacesAndNewlines)
+                answer = []
+            } else if question != nil {
+                answer.append(line)
+            }
+        }
+        if let question { entries.append((question, answer)) }
+
+        return entries.compactMap { question, answer in
+            guard !question.isEmpty else { return nil }
+            return QuestionBankItem(question: question,
+                                    modelAnswer: answer.joined(separator: "\n")
+                                        .trimmingCharacters(in: .whitespacesAndNewlines))
+        }
+    }
+
+    static func render(_ items: [QuestionBankItem]) -> String {
+        items.map { "## \($0.question)\n\n\($0.modelAnswer)" }.joined(separator: "\n\n") + (items.isEmpty ? "" : "\n")
+    }
+
+    static func merge(_ imported: [QuestionBankItem], into existing: [QuestionBankItem]) -> QuestionBankMergeResult {
+        var items = existing
+        var added = 0
+        var updated = 0
+        for item in imported {
+            let key = item.question.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            if let index = items.firstIndex(where: {
+                $0.question.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == key
+            }) {
+                items[index].modelAnswer = item.modelAnswer
+                updated += 1
+            } else {
+                items.append(item)
+                added += 1
+            }
+        }
+        return QuestionBankMergeResult(items: items, added: added, updated: updated)
+    }
+}
+
 struct InterviewExchange: Codable, Identifiable, Equatable {
     var id: UUID = UUID()
     var askedAt: Date = Date()
@@ -19,6 +93,9 @@ struct InterviewExchange: Codable, Identifiable, Equatable {
     var durationSeconds: Double
     var review: CoachReview?
     var metrics: SpeechMetrics? = nil
+    var modelAnswer: String? = nil
+    var modelAnswerSource: ModelAnswerSource? = nil
+    var modelAnswerShown: Bool? = nil
 
     var wordsPerMinute: Int {
         if let metrics { return metrics.wordsPerMinute }
@@ -104,6 +181,9 @@ struct RecordedAnswer {
     var recordingFilename: String?
     var durationSeconds: Double
     var metrics: SpeechMetrics? = nil
+    var modelAnswer: String? = nil
+    var modelAnswerSource: ModelAnswerSource? = nil
+    var modelAnswerShown: Bool? = nil
 }
 
 enum CoachPhase: Equatable {

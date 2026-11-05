@@ -90,13 +90,28 @@ struct InterviewView: View {
                 Text(coach.question)
                     .font(.title3.weight(.medium))
                     .textSelection(.enabled)
-                Button {
-                    coach.replayQuestion()
-                } label: {
-                    Label("重听面试官提问", systemImage: "speaker.wave.2")
+                HStack(spacing: 14) {
+                    Button {
+                        coach.replayQuestion()
+                    } label: {
+                        Label("重听面试官提问", systemImage: "speaker.wave.2")
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(coach.phase == .recording)
+
+                    if !settings.strictMode {
+                        Button {
+                            settings.showModelAnswer.toggle()
+                            if settings.showModelAnswer { coach.prepareModelAnswer(settings: settings) }
+                        } label: {
+                            Label("示范回答", systemImage: "text.book.closed")
+                        }
+                        .buttonStyle(.borderless)
+                    }
                 }
-                .buttonStyle(.borderless)
-                .disabled(coach.phase == .recording)
+                if !settings.strictMode && settings.showModelAnswer {
+                    modelAnswerPanel
+                }
             } else {
                 Text(statusText)
                     .foregroundStyle(.secondary)
@@ -105,6 +120,36 @@ struct InterviewView: View {
         .padding(18)
         .frame(maxWidth: .infinity, minHeight: 135, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    @ViewBuilder
+    private var modelAnswerPanel: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if coach.currentModelAnswerSource == .generated {
+                Text("模型生成")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            if coach.isGeneratingModelAnswer {
+                ProgressView()
+            } else if let error = coach.modelAnswerError {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(error).font(.subheadline)
+                    Button("重试") { coach.prepareModelAnswer(settings: settings) }
+                        .buttonStyle(.borderless)
+                }
+            } else if let answer = coach.currentModelAnswer {
+                ScrollView {
+                    Text(answer)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .textSelection(.enabled)
+                }
+                .frame(maxHeight: 220)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: 220, alignment: .topLeading)
+        .padding(10)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
     }
 
     private var statusText: String {
@@ -231,9 +276,7 @@ struct ExchangeCard: View {
                 Text(exchange.metrics == nil ? "\(exchange.wordsPerMinute) WPM（估算）" : "\(exchange.wordsPerMinute) WPM")
                 Spacer()
                 if let filename = exchange.recordingFilename {
-                    if audio.playingFilename == filename {
-                        playbackControls
-                    } else {
+                    if audio.playingFilename != filename {
                         Button(action: replay) { Label("回听", systemImage: "play.circle") }
                             .buttonStyle(.borderless)
                     }
@@ -241,6 +284,9 @@ struct ExchangeCard: View {
             }
             .font(.caption)
             .foregroundStyle(.secondary)
+            if let filename = exchange.recordingFilename, audio.playingFilename == filename {
+                playbackControls
+            }
             if let review = exchange.review {
                 HStack(spacing: 8) {
                     ForEach(review.dimensions.indices, id: \.self) { index in
@@ -273,6 +319,18 @@ struct ExchangeCard: View {
                 if let notes = review.notes, !notes.isEmpty {
                     Text(notes).font(.subheadline)
                 }
+                if let modelAnswer = exchange.modelAnswer {
+                    DisclosureGroup("示范回答") {
+                        VStack(alignment: .leading, spacing: 6) {
+                            if exchange.modelAnswerSource == .generated {
+                                Text("模型生成")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                            }
+                            Text(modelAnswer).font(.subheadline).textSelection(.enabled)
+                        }
+                    }
+                }
                 if let answer = review.suggestedAnswer, !answer.isEmpty {
                     Text("改进示范（不应背诵）")
                         .font(.caption.weight(.semibold))
@@ -287,47 +345,79 @@ struct ExchangeCard: View {
     }
 
     private var playbackControls: some View {
-        HStack(spacing: 7) {
-            Button {
-                if audio.isPaused { audio.resumePlayback() }
-                else { audio.pausePlayback() }
-            } label: {
-                Image(systemName: audio.isPaused ? "play.circle" : "pause.circle")
+        VStack(spacing: 0) {
+            HStack(spacing: 4) {
+                Button {
+                    if audio.isPaused { audio.resumePlayback() }
+                    else { audio.pausePlayback() }
+                } label: {
+                    Image(systemName: audio.isPaused ? "play.circle" : "pause.circle")
+                        .font(.title2)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel(audio.isPaused ? "播放" : "暂停")
+                .buttonStyle(.borderless)
+
+                Button { audio.stopPlayback() } label: {
+                    Image(systemName: "stop.circle")
+                        .font(.title2)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("停止")
+                .buttonStyle(.borderless)
+                Spacer(minLength: 8)
+                Text("\(SpeechOutput.formattedTime(isEditingProgress ? editedProgress : audio.currentTime)) / \(SpeechOutput.formattedTime(audio.duration))")
+                    .font(.caption)
+                    .monospacedDigit()
             }
-            .accessibilityLabel(audio.isPaused ? "播放" : "暂停")
-            .buttonStyle(.borderless)
-
-            Button { audio.stopPlayback() } label: {
-                Image(systemName: "stop.circle")
-            }
-            .accessibilityLabel("停止")
-            .buttonStyle(.borderless)
-
-            Slider(value: progressValue,
-                   in: 0...audio.duration,
-                   onEditingChanged: updateProgressEditing)
-                .disabled(audio.duration <= 0)
-                .accessibilityLabel("回放进度")
-                .accessibilityValue(SpeechOutput.formattedTime(audio.currentTime))
-
-            Text("\(SpeechOutput.formattedTime(audio.currentTime)) / \(SpeechOutput.formattedTime(audio.duration))")
-                .font(.caption)
-                .monospacedDigit()
+            PlaybackProgressTrack(audio: audio,
+                                  isEditing: $isEditingProgress,
+                                  editedTime: $editedProgress)
         }
     }
+}
 
-    private var progressValue: Binding<TimeInterval> {
-        Binding(get: { isEditingProgress ? editedProgress : audio.currentTime },
-                set: { editedProgress = $0 })
-    }
+private struct PlaybackProgressTrack: View {
+    @ObservedObject var audio: SpeechOutput
+    @Binding var isEditing: Bool
+    @Binding var editedTime: TimeInterval
 
-    private func updateProgressEditing(_ editing: Bool) {
-        if editing {
-            editedProgress = audio.currentTime
-            isEditingProgress = true
-        } else {
-            audio.seek(to: editedProgress)
-            isEditingProgress = false
+    var body: some View {
+        GeometryReader { geometry in
+            let width = geometry.size.width
+            let time = isEditing ? editedTime : audio.currentTime
+            let fraction = audio.duration > 0 ? min(max(time / audio.duration, 0), 1) : 0
+            ZStack(alignment: .leading) {
+                Capsule().fill(.secondary.opacity(0.25)).frame(height: 4)
+                Capsule().fill(Color.accentColor).frame(width: width * fraction, height: 4)
+                Circle().fill(Color.accentColor).frame(width: 12, height: 12)
+                    .offset(x: min(max(width * fraction - 6, 0), max(width - 12, 0)))
+            }
+            .frame(height: 44)
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 0).onChanged { value in
+                isEditing = true
+                editedTime = audio.duration * min(max(value.location.x / max(width, 1), 0), 1)
+            }.onEnded { value in
+                editedTime = audio.duration * min(max(value.location.x / max(width, 1), 0), 1)
+                audio.seek(to: editedTime)
+                isEditing = false
+            })
+            .accessibilityElement()
+            .accessibilityLabel("回放进度")
+            .accessibilityValue(SpeechOutput.formattedTime(time))
+            .accessibilityAdjustableAction { direction in
+                let delta: TimeInterval = direction == .increment ? 5 : -5
+                let current = isEditing ? editedTime : audio.currentTime
+                let next = SpeechOutput.clampedTime(current + delta, duration: audio.duration)
+                editedTime = next
+                audio.seek(to: next)
+            }
         }
+        .frame(maxWidth: .infinity)
+        .frame(height: 44)
+        .accessibilityHidden(audio.duration <= 0)
     }
 }

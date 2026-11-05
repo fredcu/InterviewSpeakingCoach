@@ -16,9 +16,12 @@ final class AppSettings: ObservableObject {
     @Published var accessToken: String { didSet { KeychainSecret.store(accessToken) } }
     @Published var jobTitle: String { didSet { save("jobTitle", jobTitle) } }
     @Published var jobDescription: String { didSet { save("jobDescription", jobDescription) } }
+    @Published var jobDescriptionFilename: String { didSet { save("jobDescriptionFilename", jobDescriptionFilename) } }
     @Published var resumeNotes: String { didSet { save("resumeNotes", resumeNotes) } }
+    @Published var resumeNotesFilename: String { didSet { save("resumeNotesFilename", resumeNotesFilename) } }
     @Published var strictMode: Bool { didSet { save("strictMode", strictMode) } }
     @Published var speakQuestions: Bool { didSet { save("speakQuestions", speakQuestions) } }
+    @Published var showModelAnswer: Bool { didSet { save("showModelAnswer", showModelAnswer) } }
     @Published var allowNetworkSpeech: Bool { didSet { save("allowNetworkSpeech", allowNetworkSpeech) } }
     @Published var targetQuestions: Int { didSet { save("targetQuestions", targetQuestions) } }
 
@@ -29,9 +32,12 @@ final class AppSettings: ObservableObject {
         accessToken = KeychainSecret.read() ?? ""
         jobTitle = d.string(forKey: "jobTitle") ?? "IKEA Country Replenishment & Inventory Leader"
         jobDescription = d.string(forKey: "jobDescription") ?? ""
+        jobDescriptionFilename = d.string(forKey: "jobDescriptionFilename") ?? ""
         resumeNotes = d.string(forKey: "resumeNotes") ?? ""
+        resumeNotesFilename = d.string(forKey: "resumeNotesFilename") ?? ""
         strictMode = d.object(forKey: "strictMode") as? Bool ?? true
         speakQuestions = d.object(forKey: "speakQuestions") as? Bool ?? true
+        showModelAnswer = d.object(forKey: "showModelAnswer") as? Bool ?? false
         allowNetworkSpeech = d.object(forKey: "allowNetworkSpeech") as? Bool ?? false
         targetQuestions = d.object(forKey: "targetQuestions") as? Int ?? 6
     }

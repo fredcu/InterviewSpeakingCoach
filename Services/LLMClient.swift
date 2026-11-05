@@ -61,6 +61,17 @@ struct LLMClient {
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    func modelAnswer(question: String) async throws -> String {
+        let user = """
+        Write a natural spoken-English sample answer to this interview question:
+        \(question)
+
+        Write 120–180 words, in plain text with no markdown. Use only facts explicitly present in the candidate's resume and the job description. Do not invent numbers, responsibilities, or results. Make it sound natural when spoken aloud.
+        """
+        return try await complete(system: PromptLibrary.system(job: configuration), user: user)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     func evaluate(question: String,
                   transcript: String,
                   earlier: [InterviewExchange],
@@ -212,12 +223,14 @@ private struct ChatMessage: Encodable {
 }
 
 enum PromptLibrary {
+    static let sourceTextCharacterLimit = 9000
+
     static func system(job: LLMConfiguration) -> String {
         """
         You are a realistic, professional Australian hiring manager interviewing a candidate in English.
         Role: \(job.jobTitle)
-        Job description: \(job.jobDescription.prefix(9000))
-        Candidate verified resume notes: \(job.resumeNotes.prefix(9000))
+        Job description: \(job.jobDescription.prefix(sourceTextCharacterLimit))
+        Candidate verified resume notes: \(job.resumeNotes.prefix(sourceTextCharacterLimit))
         Conduct rigorous but fair face-to-face interview practice.
         Ask about ownership, impact, supply chain, inventory, replenishment, ERP UAT, and collaboration only when relevant.
         Do not assume the candidate did something without supporting facts. Never manufacture measurements or achievements.

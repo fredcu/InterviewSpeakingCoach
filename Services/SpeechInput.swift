@@ -4,7 +4,6 @@ import Combine
 import Speech
 
 // Uses Apple's Speech.framework; on-device recognition is requested when supported.
-// The audio recording is retained as a local CAF file for replay and future acoustic analysis.
 @MainActor
 final class SpeechInput: ObservableObject {
     @Published private(set) var transcript = ""
@@ -16,6 +15,7 @@ final class SpeechInput: ObservableObject {
     private var recognitionTask: SFSpeechRecognitionTask?
     private var startedAt: Date?
     private var audioURL: URL?
+    private var audioFileSink: AudioFileSink?
     private var finalMetrics: SpeechMetrics?
     private var recognitionFinished = false
     private var finalResultContinuation: CheckedContinuation<SpeechMetrics?, Never>?
@@ -59,7 +59,13 @@ final class SpeechInput: ObservableObject {
             throw SpeechInputError.invalidAudioFormat
         }
         let url = try SessionStore.newRecordingURL()
-        let audioFile = try AVAudioFile(forWriting: url, settings: format.settings)
+        let audioFile = try AVAudioFile(forWriting: url, settings: [
+            AVFormatIDKey: kAudioFormatMPEG4AAC,
+            AVSampleRateKey: format.sampleRate,
+            AVNumberOfChannelsKey: format.channelCount,
+            AVEncoderBitRateKey: 64_000
+        ])
+        let sink = AudioFileSink(file: audioFile)
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
         request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
@@ -95,7 +101,7 @@ final class SpeechInput: ObservableObject {
             request.append(buffer)
             // MVP: small synchronous write in the audio tap. Move writing to a serial audio
             // queue before introducing always-on/full-duplex recording.
-            try? audioFile.write(from: buffer)
+            sink.write(buffer)
         }
         do {
             engine.prepare()
@@ -103,12 +109,14 @@ final class SpeechInput: ObservableObject {
         } catch {
             input.removeTap(onBus: 0)
             request.endAudio()
+            sink.close()
             recognitionTask?.cancel()
             recognitionTask = nil
             throw error
         }
         self.engine = engine
         self.request = request
+        self.audioFileSink = sink
         self.startedAt = Date()
         self.audioURL = url
         isRecording = true
@@ -120,6 +128,8 @@ final class SpeechInput: ObservableObject {
             engine.stop()
             engine.inputNode.removeTap(onBus: 0)
         }
+        audioFileSink?.close()
+        audioFileSink = nil
         request?.endAudio()
         engine = nil
         request = nil
@@ -155,6 +165,14 @@ final class SpeechInput: ObservableObject {
         finalResultContinuation = nil
         continuation.resume(returning: finalMetrics)
     }
+}
+
+private final class AudioFileSink {
+    private var file: AVAudioFile?
+
+    init(file: AVAudioFile) { self.file = file }
+    func write(_ buffer: AVAudioPCMBuffer) { try? file?.write(from: buffer) }
+    func close() { file = nil }
 }
 
 enum SpeechInputError: LocalizedError {
