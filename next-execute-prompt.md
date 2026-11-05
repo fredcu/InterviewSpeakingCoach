@@ -6,7 +6,7 @@
 - **审核：** Claude 主会话（实现者不得自签通过）
 ## 本次要做的
 
-先读 `AGENTS.md` 和第 1 节通用规则，然后做 **SA-C**（第 2 节）。三个部分按 C1 → C2 → C3 的顺序做，写一份完成报告。
+先读 `AGENTS.md` 和第 1 节通用规则，然后做 **SA-C**（第 2 节）。三个部分按 C1 → C2（含 2.3a）→ C3 的顺序做，写一份完成报告。
 
 | 任务 | 内容 | 完成报告 |
 |---|---|---|
@@ -84,7 +84,7 @@
 
 **题库编辑**（设置页「岗位与模型」新增一节，进入 `QuestionBankView`）
 - 列表显示问题；可新增、编辑（问题用 `TextField`，示范用 `TextEditor`）、删除（iOS 左滑、macOS 右键）。
-- 导入 Markdown：用 `fileImporter` + `DocumentTextImporter`。格式是每个 `## ` 开头的行为一道问题，到下一个 `## ` 之前的文字是示范回答（去掉首尾空白）；第一个 `## ` 之前的内容忽略。问题文字相同（去首尾空白、不分大小写）的，覆盖原来的示范；其余追加。解析写成纯函数。
+- 导入 Markdown：用 `fileImporter` + `DocumentTextImporter`（先经过 2.3a 的统一处理）。格式是每个以 `## `（两个井号加一个空格，在行首）开头的行为一道问题，到下一个这样的行之前的文字是示范回答（去掉首尾空白）。第一个 `## ` 之前的内容（如 `# 标题`）忽略；`### ` 等更深的标题行不算新问题，属于示范正文。示范回答在界面上按纯文本显示，不渲染 Markdown。问题文字相同（去首尾空白、不分大小写）的，覆盖原来的示范；其余追加。解析写成纯函数。
 - 导入时用 `confirmationDialog` 选方式：「合并」（上面的规则）或「替换全部」（清空题库后只留文件里的题）。完成后用 alert 显示结果：合并显示「新增 N 题，更新 M 题」，替换显示「共 N 题」。
 - 导出 Markdown：用 `fileExporter`，文件名 `QuestionBank.md`，格式和导入完全一样（每题 `## 问题`、空一行、示范回答，题与题之间空一行），按列表顺序。生成文字写成纯函数。目的：Markdown 文件作为总稿，iPhone 和 Mac 两边的题库靠它保持一致。
 
@@ -110,6 +110,15 @@
 - 严格模式下不显示按钮，也不生成示范。
 - 复盘：`ExchangeCard` 里如果有 `modelAnswer`，用默认收起的 `DisclosureGroup("示范回答")` 显示，放在现有「改进示范」之前。
 
+### 2.3a 三类 Markdown 文件的统一处理（JD、简历、题库）
+
+现状：JD 和简历用 `DocumentTextImporter.read` 按 UTF-8 读出全文，原样替换对应文本框，再原样放进系统提示，各截取前 9000 个字符（`Services/LLMClient.swift:219-220`），超出的部分静默丢掉。三类文件要走同一套读取规则：
+
+- `DocumentTextImporter` 读 `.md` / `.txt` 后统一做两件事（写成纯函数）：去掉开头的 UTF-8 BOM；把 `\r\n` 和 `\r` 换成 `\n`。PDF 不变。
+- JD 和简历仍是自由格式的 Markdown，原样保存、原样发给模型，不解析结构。
+- 导入 JD 或简历时，如果统一处理后超过 9000 个字符，导入照常完成，再用 alert 提示「已导入。超过 9000 字符的部分不会发给模型。」。把 9000 提成一个命名常量，`PromptLibrary` 和这里共用。
+- 题库按 2.3 的格式解析。
+
 ### 2.4 C3：回放控件尺寸
 
 - 回放控件在加载后单独占一行，放在「秒 · WPM」那一行下面，进度条用满整行宽度。未加载时「回听」按钮位置不变。
@@ -122,7 +131,7 @@
 
 ### 2.5 允许改动的路径
 - `Models/InterviewModels.swift`
-- `Services/SessionStore.swift`、`Services/SpeechInput.swift`、`Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/SpeechOutput.swift`
+- `Services/SessionStore.swift`、`Services/DocumentTextImporter.swift`、`Services/SpeechInput.swift`、`Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/SpeechOutput.swift`
 - `ViewModels/InterviewCoach.swift`
 - `Views/InterviewView.swift`、`Views/HistoryView.swift`、`Views/SettingsView.swift`，新增 `Views/QuestionBankView.swift`
 - `Tests/`（可新增测试文件）
@@ -131,7 +140,8 @@
 ### 2.6 测试（`Tests/`）
 - 孤儿录音清理：被引用的不删；未引用但不到 24 小时的不删；未引用且超过 24 小时的删；修改时间缺失的不删。
 - `SessionStore.delete`：在临时目录里建一个会话和两段录音，删除后三个文件都不在；录音文件本来就不存在时不报错。（如果 `SessionStore` 的目录写死了，加一个可传入根目录的内部函数来测，不改对外行为。）
-- Markdown 导入解析：两道题；第一个 `## ` 之前的文字被忽略；空示范；和已有问题同名（大小写、空白不同）时覆盖；新题追加。
+- 文本统一处理：带 BOM 的文字去掉 BOM；`\r\n` 和 `\r` 都变成 `\n`。
+- Markdown 导入解析：两道题；第一个 `## ` 之前的文字被忽略；`### ` 行留在示范正文里；用 `\r\n` 换行的文件结果相同；空示范；和已有问题同名（大小写、空白不同）时覆盖；新题追加。
 - 导出再导入：导出的文字用"替换全部"导回，得到的问题和示范与原题库完全相同（含多段落示范、含 `#` 字符但不是行首 `## ` 的示范）。
 - 下一题选择：追问优先；没有追问取题库下一题；题库用完用模型的题；两者都没有用备用题；题库为空时和原行为一致。
 - `InterviewExchange`、`CoachReview` 的旧 JSON（没有新字段）仍能解码；新字段能来回编码。
