@@ -7,14 +7,16 @@
 ## 角色
 
 - **Fred**：定方向、试用、验收。
-- **实现**：Fred 派发的外部执行端（文档里不写模型名）。按 `docs/dev/` 下的开发文档写代码、自测、交接。
+- **实现**：Fred 派发的外部执行端（文档里不写模型名）。按 `next-execute-prompt.md` 写代码、自测、交接。
 - **审核与疑难修复**：Claude 主会话。不做普通实现。返工升级（全局规则）：外部执行端修 3 次仍失败 → Sonnet 子进程修 2 次 → Opus 子进程。主会话每轮都审。
 - 实现者不得给自己的实现签发通过。
 
 ## 文档
 
-- 当前任务：每轮开工先读根目录 `next-execute-prompt.md`，它指向 `docs/handoffs/<任务编号>-execute.md`，交接再指向 `docs/dev/` 下的开发文档。只做指定的那一个任务，不扩大范围。
-- 完成后写 `docs/handoffs/<任务编号>-completed.md`；审核写 `docs/handoffs/<任务编号>-review.md`；返工交接 `docs/handoffs/<任务编号>-fix<N>-execute.md`。
+- **唯一交接文档**：根目录 `next-execute-prompt.md`（Fred 2026-11-05）。给外部执行端的所有任务（新任务、返工）都写在这一个文件里：任务表 + 通用规则 + 每个任务一节完整规格。不另写执行交接或开发文档。只做 Fred 指定的那一个任务，不扩大范围。
+- 执行端不改 `next-execute-prompt.md`；完成后写 `docs/handoffs/<任务编号>-completed.md`。
+- 审核写 `docs/handoffs/<任务编号>-review.md`，并更新 `next-execute-prompt.md`：通过的任务删掉那一节、任务表标「已通过」；需返工的，把返工范围写进该任务那一节，标明返工第 N 次。
+- `docs/dev/SA-A_Speech_Metrics.md`、`docs/handoffs/SA-A-execute.md` 是改规则前的历史记录，以后不再这样拆分。
 
 ## 工作区
 
