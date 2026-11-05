@@ -13,13 +13,16 @@ App 现在用 Apple `SFSpeechRecognizer`（en-AU、本地识别）。2026-11-05 
 
 模型只能看到改过的文字稿，所以过去时、主谓一致这类错误会漏检。
 
+发音也有同样的问题：识别器靠上下文把发错的词"猜"回正确的词（例如把 "sink" 的发音识别成 "think"），文字稿里看不出发音错了。**纠正语法和发音偏差是这个 App 的目的之一（Fred 2026-11-05），识别器不能替用户改对。**
+
 ## 2. 目标
 
-**只做实验，不改 App。** 回答三个问题，给出有数据的推荐：
+**只做实验，不改 App。** 回答四个问题，给出有数据的推荐：
 
 1. 哪种本地识别方式最能保留原话里的语法错误？
-2. 它在 iPhone 上能不能用（模型大小、速度）？
-3. 不换识别器时，Apple 的低置信度能不能可靠地标出"被改过的地方"？
+2. 哪种方式最能暴露发音错误（不把发错的词猜回正确的词，或能标出来）？
+3. 它在 iPhone 上能不能用（模型大小、速度）？
+4. 不换识别器时，Apple 的低置信度能不能可靠地标出"被改过的地方"（语法和发音两类）？
 
 ## 3. 候选
 
@@ -32,6 +35,8 @@ App 现在用 Apple `SFSpeechRecognizer`（en-AU、本地识别）。2026-11-05 
 | W2 | WhisperKit `openai_whisper-small.en` | 中等 |
 | W3 | WhisperKit `openai_whisper-large-v3-v20240930_turbo` | Mac 上的上限参考 |
 | W1p–W3p | 同 W1–W3，加提示词 | 用 WhisperKit 的 prompt（`DecodingOptions` 里的提示 token，名称以所用版本源码为准），提示词：`Umm, so I go there and we has, uh, many problem. He don't know.`（示范"保留原话错误和口头禅"）|
+
+| P1 | 音素识别器（只测发音，第 4.3 节） | Hugging Face `facebook/wav2vec2-lv-60-espeak-cv-ft`（输出 IPA 音素，不经过词语言模型，不会"猜"成正确的词）。实验可用 Python（`transformers`、`torch`，装在 `~/Project-work/isc-SA-B/venv`）。期望音素用 `espeak-ng` 由**意图词**生成（`brew install espeak-ng`，如未安装），与识别出的音素对齐比较，标出发错的词。这是"用文字稿作参照"的自由回答发音检查思路，先验证是否可行；能否上 iPhone 另议 |
 
 WhisperKit：GitHub `argmaxinc/WhisperKit`，Swift Package，用最新的正式版本；模型从 Hugging Face `argmaxinc/whisperkit-coreml` 下载。开工前在仓库确认许可证（预期 MIT），写进报告。只下载上表 3 个模型，不下载其他。
 
@@ -63,9 +68,33 @@ WhisperKit：GitHub `argmaxinc/WhisperKit`，Swift Package，用最新的正式�
 - `Daniel (English (UK))`
 - `Flo (Chinese (China mainland))`（用中文声音读英文，模拟中文口音）
 
-### 4.3 Fred 的真实录音（可选）
+### 4.3 发音偏差句（共 8 句）
 
-如果 `~/Project-work/isc-SA-B/fred/` 下有音频文件（文件名为句子编号，例如 `03.m4a`），一并测试，单独成表。没有就跳过并在报告里写明。不要向 Fred 索要录音。
+用中文母语者常见的发音偏差，把错误读音**拼成另一个词**让 `say` 读出（文件里同时记下"意图句"和"实际读音句"）。意图句是用户想说的，实际读音句是合成时传给 `say` 的：
+
+| # | 意图句 | 实际读音句（传给 `say`） | 偏差 |
+|---|---|---|---|
+| P1 | `I think the forecast was wrong.` | `I sink the forecast was wrong.` | th → s |
+| P2 | `We have three warehouses.` | `We have tree warehouses.` | th → t |
+| P3 | `It was a very busy week.` | `It was a wery busy week.` | v → w |
+| P4 | `I reviewed the stock report.` | `I lewiewed the stock report.` | r → l |
+| P5 | `The truck arrived late.` | `The truck allived late.` | r → l |
+| P6 | `We checked the price.` | `We check the plice.` | 词尾 -ed 丢失 + r → l |
+| P7 | `I worked with the supplier.` | `I work with the supplier.` | 词尾 -ed 丢失 |
+| P8 | `The shelf was full.` | `The self was full.` | sh → s |
+
+用 4.2 的 4 种声音各合成一次，共 32 段。
+
+测量：
+- **发音偏差暴露率**：转写是否写出了实际读音对应的词（例：P1 转写含 "sink" 记为暴露；写成 "think" 记为被隐藏）。
+- 被隐藏时，覆盖该词的片段置信度是否 < 0.5（A1）或词概率是否偏低（WhisperKit 的词级概率，如可得）。
+- P1 候选：识别出的音素与意图词的期望音素对齐后，偏差位置是否被标出；同时统计对照句（第 12 句和每句里读对的词）的误报率。
+
+P6、P7 同时是语法问题（过去时丢失），两种统计都计入。
+
+### 4.4 Fred 的真实录音（可选）
+
+如果 `~/Project-work/isc-SA-B/fred/` 下有音频文件（文件名为句子编号，例如 `03.m4a`；发音句用 `P1.m4a`–`P8.m4a`，按意图句自然地读），一并测试，单独成表。没有就跳过并在报告里写明。不要向 Fred 索要录音。
 
 ## 5. 测量
 
@@ -97,13 +126,16 @@ WhisperKit：GitHub `argmaxinc/WhisperKit`，Swift Package，用最新的正式�
 1. 环境：机器、系统版本、Xcode、WhisperKit 版本与许可证、模型名与磁盘大小。
 2. 总表：候选 × 声音的错误保留率、WER、平均耗时。
 3. 按错误类型（过去时、主谓一致、比较级、介词、复数、其他）的保留率。
-4. 第 3 个问题的结论：命中率、误报率。
-5. 推荐：选哪个方案进 App，理由，iPhone 上的预期速度和体积；如果都不理想，直说。
-6. 附录：判分脚本的路径和运行命令、全部转写 CSV（或其路径 + `shasum -a 256`）。
+4. 发音偏差总表：候选 × 声音的暴露率；P1 的标出率和误报率；按偏差类型（th、v/w、r/l、词尾、sh）分列。
+5. 第 4 个问题的结论：语法和发音两类各自的命中率、误报率。
+6. 推荐：语法和发音分别选哪个方案进 App（可以是组合，例如"转写用 X，发音检查用 Y"），理由，iPhone 上的预期速度和体积；如果都不理想，直说。
+7. 附录：判分脚本的路径和运行命令、全部转写 CSV（或其路径 + `shasum -a 256`）。
+
+合成语音的发音偏差是"拼成另一个词"造出来的，比真人的偏差更明显。报告里要写明这个局限，结论以真人录音（4.4）为准。
 
 ## 8. 不做
 
 - 不改 App 的任何源文件、`project.yml`、工程。
 - 不把 WhisperKit 加进项目依赖。
 - 不装真机、不用模拟器。
-- 不下载第 3 节以外的模型。
+- 不下载第 3 节以外的模型和工具。

@@ -4,7 +4,7 @@
 - **审核：** Claude 主会话（实现者不得自签通过）
 - **开发文档：** `docs/dev/SA-B_Verbatim_ASR_Spike.md`
 - **基线：** `main`（开工时 `git log --oneline -1` 记入完成报告）
-- **授权：** Fred 派发本任务即同意下载 WhisperKit Swift 包和开发文档第 3 节列出的 3 个模型；不下载其他内容。
+- **授权：** Fred 派发本任务即同意下载开发文档第 3 节列出的内容：WhisperKit Swift 包和 3 个 Whisper 模型；P1 用的 `facebook/wav2vec2-lv-60-espeak-cv-ft` 模型、Python 包 `transformers` / `torch`（装在 `~/Project-work/isc-SA-B/venv`）、`brew install espeak-ng`。不下载其他内容。
 
 ## 1. 开工前
 
@@ -20,7 +20,7 @@
 
 ## 2. 执行
 
-按开发文档第 4–6 节：生成音频 → 搭实验程序 → 跑全部候选 → 判分 → 写研究报告。
+按开发文档第 4–6 节：生成音频（语法 48 段 + 发音 32 段） → 搭实验程序 → 跑全部候选 → 判分 → 写研究报告。
 
 - 某个候选跑不起来（例如 A3 资源下载失败、某模型在本机加载失败）：记录报错原文，跳过该候选继续，不要为它改系统设置。
 - 系统弹出语音识别授权框时，告诉 Fred 并等待，不要绕过。
