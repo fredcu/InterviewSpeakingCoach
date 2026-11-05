@@ -1,409 +1,715 @@
 // !$*UTF8*$!
 {
-    archiveVersion = 1;
-    classes = {};
-    objectVersion = 56;
-    objects = {
-        2D90765E46C23801C29E9EC8 /* Build/Mac/App/InterviewSpeakingCoachApp.swift */ = {isa = PBXBuildFile; fileRef = 27186AB8F6EAF167237F7804 /* InterviewSpeakingCoachApp.swift */; };
-        2AC3EA45B194BE4C872712AD /* Build/Mac/Models/InterviewModels.swift */ = {isa = PBXBuildFile; fileRef = FFA551ED43BAED9C23706614 /* InterviewModels.swift */; };
-        0238757D76E96CC9AB396BFB /* Build/Mac/Services/AppSettings.swift */ = {isa = PBXBuildFile; fileRef = 1C94E5D978ADB6676D700548 /* AppSettings.swift */; };
-        E53500FB6BB6DBE00F4A6716 /* Build/Mac/Services/DocumentTextImporter.swift */ = {isa = PBXBuildFile; fileRef = A3E1E99BD8DACAE6B2AD4CC6 /* DocumentTextImporter.swift */; };
-        1684A6312AC5CFFD8F63B5E7 /* Build/Mac/Services/LLMClient.swift */ = {isa = PBXBuildFile; fileRef = 0D3A0E92E7822448EB91612B /* LLMClient.swift */; };
-        FCBF276798C737B98016B820 /* Build/Mac/Services/SessionStore.swift */ = {isa = PBXBuildFile; fileRef = 5994808187C7BC2F7C4BE447 /* SessionStore.swift */; };
-        FC7A3CDCC4B9C03BD3C0FBFC /* Build/Mac/Services/SpeechInput.swift */ = {isa = PBXBuildFile; fileRef = 90D809B6FBB29A80EB45261A /* SpeechInput.swift */; };
-        63ADB36881C73D5346A5EAC0 /* Build/Mac/Services/SpeechOutput.swift */ = {isa = PBXBuildFile; fileRef = 58CD3F96CFA5339611C4086D /* SpeechOutput.swift */; };
-        81ABC8C41C45B126622A292F /* Build/Mac/ViewModels/InterviewCoach.swift */ = {isa = PBXBuildFile; fileRef = E7DD9EC2F9DD1A3C88F37BCC /* InterviewCoach.swift */; };
-        8A33F353C56DAC0341400849 /* Build/Mac/Views/HistoryView.swift */ = {isa = PBXBuildFile; fileRef = ADF2F9A10C605EC4864F443C /* HistoryView.swift */; };
-        FF5A6F6CDD447EEA83CE94BB /* Build/Mac/Views/InterviewView.swift */ = {isa = PBXBuildFile; fileRef = F9BF8694B9BB8BF092AEAD07 /* InterviewView.swift */; };
-        938D752FD788BEB29FEDAA53 /* Build/Mac/Views/RootView.swift */ = {isa = PBXBuildFile; fileRef = 58AD1BD1E7734A608FB04722 /* RootView.swift */; };
-        C093D7046B877B8CA1557676 /* Build/Mac/Views/SettingsView.swift */ = {isa = PBXBuildFile; fileRef = 51E7C96132881ABDE235ED91 /* SettingsView.swift */; };
-        2841FBE138EF23BB2BE2C99C /* Build/MacTests/Tests/PromptLibraryTests.swift */ = {isa = PBXBuildFile; fileRef = 2964DFC489B0BC936AF0B030 /* PromptLibraryTests.swift */; };
-        FBA83247A1DF5F5EEF7B394F /* Build/iOS/App/InterviewSpeakingCoachApp.swift */ = {isa = PBXBuildFile; fileRef = 27186AB8F6EAF167237F7804 /* InterviewSpeakingCoachApp.swift */; };
-        8F2CD0B1F09A838D28DD6F62 /* Build/iOS/Models/InterviewModels.swift */ = {isa = PBXBuildFile; fileRef = FFA551ED43BAED9C23706614 /* InterviewModels.swift */; };
-        0CACEC0CF46A05E18C1A006E /* Build/iOS/Services/AppSettings.swift */ = {isa = PBXBuildFile; fileRef = 1C94E5D978ADB6676D700548 /* AppSettings.swift */; };
-        64C2964D6E41F0574FB14305 /* Build/iOS/Services/DocumentTextImporter.swift */ = {isa = PBXBuildFile; fileRef = A3E1E99BD8DACAE6B2AD4CC6 /* DocumentTextImporter.swift */; };
-        A659FE41159F01AE3941C0B2 /* Build/iOS/Services/LLMClient.swift */ = {isa = PBXBuildFile; fileRef = 0D3A0E92E7822448EB91612B /* LLMClient.swift */; };
-        F169EF584A48B939A193E58B /* Build/iOS/Services/SessionStore.swift */ = {isa = PBXBuildFile; fileRef = 5994808187C7BC2F7C4BE447 /* SessionStore.swift */; };
-        B0AC57E72ED0462F99C8214A /* Build/iOS/Services/SpeechInput.swift */ = {isa = PBXBuildFile; fileRef = 90D809B6FBB29A80EB45261A /* SpeechInput.swift */; };
-        A10DC0F686062512F9D69290 /* Build/iOS/Services/SpeechOutput.swift */ = {isa = PBXBuildFile; fileRef = 58CD3F96CFA5339611C4086D /* SpeechOutput.swift */; };
-        1B02494837A225D36FFAD431 /* Build/iOS/ViewModels/InterviewCoach.swift */ = {isa = PBXBuildFile; fileRef = E7DD9EC2F9DD1A3C88F37BCC /* InterviewCoach.swift */; };
-        11DB795A962655DB12E2ACDC /* Build/iOS/Views/HistoryView.swift */ = {isa = PBXBuildFile; fileRef = ADF2F9A10C605EC4864F443C /* HistoryView.swift */; };
-        50E20053B53B7844D736A423 /* Build/iOS/Views/InterviewView.swift */ = {isa = PBXBuildFile; fileRef = F9BF8694B9BB8BF092AEAD07 /* InterviewView.swift */; };
-        7424EB3CEFF7762336A5234B /* Build/iOS/Views/RootView.swift */ = {isa = PBXBuildFile; fileRef = 58AD1BD1E7734A608FB04722 /* RootView.swift */; };
-        9596BAFE1A89EB34D95C6241 /* Build/iOS/Views/SettingsView.swift */ = {isa = PBXBuildFile; fileRef = 51E7C96132881ABDE235ED91 /* SettingsView.swift */; };
-        E40E4FBB77649F4316A8F12E /* Build/iOSTests/Tests/PromptLibraryTests.swift */ = {isa = PBXBuildFile; fileRef = 2964DFC489B0BC936AF0B030 /* PromptLibraryTests.swift */; };
-        48F4C2F23830442E496FCA66 /* Config/Mac/Debug */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "macosx";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoach";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoach";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.macos";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-            MACOSX_DEPLOYMENT_TARGET = "15.0";
-            GENERATE_INFOPLIST_FILE = NO;
-            INFOPLIST_FILE = "Support/macOS-Info.plist";
-            SWIFT_EMIT_LOC_STRINGS = YES;
-            CODE_SIGN_ENTITLEMENTS = "Support/macOS.entitlements";
-            ENABLE_APP_SANDBOX = YES;
-        }; name = Debug; };
-        A25D8313EC6B4707D4772381 /* Config/Mac/Release */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "macosx";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoach";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoach";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.macos";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-O";
-            MACOSX_DEPLOYMENT_TARGET = "15.0";
-            GENERATE_INFOPLIST_FILE = NO;
-            INFOPLIST_FILE = "Support/macOS-Info.plist";
-            SWIFT_EMIT_LOC_STRINGS = YES;
-            CODE_SIGN_ENTITLEMENTS = "Support/macOS.entitlements";
-            ENABLE_APP_SANDBOX = YES;
-        }; name = Release; };
-        DCF2B4160443F561E273836F /* Config/MacTests/Debug */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "macosx";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.macos.tests";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-            MACOSX_DEPLOYMENT_TARGET = "15.0";
-            GENERATE_INFOPLIST_FILE = YES;
-            TEST_TARGET_NAME = "InterviewSpeakingCoach-macOS";
-            TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/Contents/MacOS/InterviewSpeakingCoach";
-            BUNDLE_LOADER = "$(TEST_HOST)";
-        }; name = Debug; };
-        4C6044C76DC9520B82E5AA61 /* Config/MacTests/Release */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "macosx";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.macos.tests";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-O";
-            MACOSX_DEPLOYMENT_TARGET = "15.0";
-            GENERATE_INFOPLIST_FILE = YES;
-            TEST_TARGET_NAME = "InterviewSpeakingCoach-macOS";
-            TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/Contents/MacOS/InterviewSpeakingCoach";
-            BUNDLE_LOADER = "$(TEST_HOST)";
-        }; name = Release; };
-        73297046E63A1FAB81BAC779 /* Config/Project/Debug */ = {isa = XCBuildConfiguration; buildSettings = {
-            ALWAYS_SEARCH_USER_PATHS = NO;
-            CLANG_ENABLE_MODULES = YES;
-            SWIFT_VERSION = "5.0";
-            SWIFT_STRICT_CONCURRENCY = "minimal";
-            ENABLE_TESTABILITY = YES;
-            DEBUG_INFORMATION_FORMAT = "dwarf";
-            GCC_OPTIMIZATION_LEVEL = "0";
-            SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
-        }; name = Debug; };
-        2007A557999180B7BF6340FC /* Config/Project/Release */ = {isa = XCBuildConfiguration; buildSettings = {
-            ALWAYS_SEARCH_USER_PATHS = NO;
-            CLANG_ENABLE_MODULES = YES;
-            SWIFT_VERSION = "5.0";
-            SWIFT_STRICT_CONCURRENCY = "minimal";
-            ENABLE_TESTABILITY = NO;
-            DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-            GCC_OPTIMIZATION_LEVEL = "s";
-        }; name = Release; };
-        DF844C8ED978F2874A13AC10 /* Config/iOS/Debug */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "iphoneos";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoach";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoach";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.ios";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-            IPHONEOS_DEPLOYMENT_TARGET = "18.0";
-            GENERATE_INFOPLIST_FILE = NO;
-            INFOPLIST_FILE = "Support/iOS-Info.plist";
-            SWIFT_EMIT_LOC_STRINGS = YES;
-            TARGETED_DEVICE_FAMILY = "1,2";
-        }; name = Debug; };
-        8488E00310C57E0D28BEA151 /* Config/iOS/Release */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "iphoneos";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoach";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoach";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.ios";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-O";
-            IPHONEOS_DEPLOYMENT_TARGET = "18.0";
-            GENERATE_INFOPLIST_FILE = NO;
-            INFOPLIST_FILE = "Support/iOS-Info.plist";
-            SWIFT_EMIT_LOC_STRINGS = YES;
-            TARGETED_DEVICE_FAMILY = "1,2";
-        }; name = Release; };
-        7AB58B0571A81082B7FAB172 /* Config/iOSTests/Debug */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "iphoneos";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.ios.tests";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-            IPHONEOS_DEPLOYMENT_TARGET = "18.0";
-            GENERATE_INFOPLIST_FILE = YES;
-            TEST_TARGET_NAME = "InterviewSpeakingCoach-iOS";
-            TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/InterviewSpeakingCoach";
-            BUNDLE_LOADER = "$(TEST_HOST)";
-        }; name = Debug; };
-        F550269DD656CAD3A91A1D80 /* Config/iOSTests/Release */ = {isa = XCBuildConfiguration; buildSettings = {
-            SDKROOT = "iphoneos";
-            SWIFT_VERSION = "5.0";
-            PRODUCT_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_MODULE_NAME = "InterviewSpeakingCoachTests";
-            PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.interviewspeakingcoach.ios.tests";
-            CODE_SIGN_STYLE = "Automatic";
-            MARKETING_VERSION = "0.2.0";
-            CURRENT_PROJECT_VERSION = "1";
-            SWIFT_OPTIMIZATION_LEVEL = "-O";
-            IPHONEOS_DEPLOYMENT_TARGET = "18.0";
-            GENERATE_INFOPLIST_FILE = YES;
-            TEST_TARGET_NAME = "InterviewSpeakingCoach-iOS";
-            TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/InterviewSpeakingCoach";
-            BUNDLE_LOADER = "$(TEST_HOST)";
-        }; name = Release; };
-        07051DFBB0B2F489C2643C9A /* ConfigList/Mac */ = {isa = XCConfigurationList; buildConfigurations = (
-                48F4C2F23830442E496FCA66 /* Debug */,
-                A25D8313EC6B4707D4772381 /* Release */,
-            ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
-        8E69928B18E6DDFF94845959 /* ConfigList/MacTests */ = {isa = XCConfigurationList; buildConfigurations = (
-                DCF2B4160443F561E273836F /* Debug */,
-                4C6044C76DC9520B82E5AA61 /* Release */,
-            ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
-        930517D6430844C8212CFA8A /* ConfigList/Project */ = {isa = XCConfigurationList; buildConfigurations = (
-                73297046E63A1FAB81BAC779 /* Debug */,
-                2007A557999180B7BF6340FC /* Release */,
-            ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
-        B476C7A227536A073549257F /* ConfigList/iOS */ = {isa = XCConfigurationList; buildConfigurations = (
-                DF844C8ED978F2874A13AC10 /* Debug */,
-                8488E00310C57E0D28BEA151 /* Release */,
-            ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
-        94773298D1FF49643FFDE4CF /* ConfigList/iOSTests */ = {isa = XCConfigurationList; buildConfigurations = (
-                7AB58B0571A81082B7FAB172 /* Debug */,
-                F550269DD656CAD3A91A1D80 /* Release */,
-            ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
-        54F15583C17CB09F2CEDD024 /* Dependency/MacTests */ = {isa = PBXTargetDependency; target = BC0E201F2CDAD873DA6CC7E2 /* Mac */; targetProxy = 7CD964B34D560685CA8175DA /* MacTests */; };
-        9F24B1ED5BBDC7E666B63AE0 /* Dependency/iOSTests */ = {isa = PBXTargetDependency; target = 299DEB344C4F4D6A8F787F56 /* iOS */; targetProxy = AD60EC63EFA1E8E5A98080BB /* iOSTests */; };
-        27186AB8F6EAF167237F7804 /* File/App/InterviewSpeakingCoachApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewSpeakingCoachApp.swift; sourceTree = "<group>"; };
-        FFA551ED43BAED9C23706614 /* File/Models/InterviewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewModels.swift; sourceTree = "<group>"; };
-        1C94E5D978ADB6676D700548 /* File/Services/AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
-        A3E1E99BD8DACAE6B2AD4CC6 /* File/Services/DocumentTextImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentTextImporter.swift; sourceTree = "<group>"; };
-        0D3A0E92E7822448EB91612B /* File/Services/LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
-        5994808187C7BC2F7C4BE447 /* File/Services/SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
-        90D809B6FBB29A80EB45261A /* File/Services/SpeechInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechInput.swift; sourceTree = "<group>"; };
-        58CD3F96CFA5339611C4086D /* File/Services/SpeechOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechOutput.swift; sourceTree = "<group>"; };
-        F540F5735B7D03B7B80D7DDB /* File/Support/iOS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = iOS-Info.plist; sourceTree = "<group>"; };
-        204429D10186F816897FEE01 /* File/Support/macOS-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = macOS-Info.plist; sourceTree = "<group>"; };
-        25D3E35A50402796B05C1644 /* File/Support/macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = macOS.entitlements; sourceTree = "<group>"; };
-        2964DFC489B0BC936AF0B030 /* File/Tests/PromptLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptLibraryTests.swift; sourceTree = "<group>"; };
-        E7DD9EC2F9DD1A3C88F37BCC /* File/ViewModels/InterviewCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewCoach.swift; sourceTree = "<group>"; };
-        ADF2F9A10C605EC4864F443C /* File/Views/HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
-        F9BF8694B9BB8BF092AEAD07 /* File/Views/InterviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewView.swift; sourceTree = "<group>"; };
-        58AD1BD1E7734A608FB04722 /* File/Views/RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
-        51E7C96132881ABDE235ED91 /* File/Views/SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-        F0C0A181DD9379468988E4BD /* Frameworks/Mac */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        E66685664F0DB26961ADDA19 /* Frameworks/MacTests */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        FD26693FCF38853E1A38ADB9 /* Frameworks/iOS */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        A309520193EF793ED7A1169E /* Frameworks/iOSTests */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        70BEAB4E65DE524CE90CC9E2 /* Group/App */ = {isa = PBXGroup; children = (
-                27186AB8F6EAF167237F7804 /* InterviewSpeakingCoachApp.swift */,
-            ); path = App; sourceTree = "<group>"; };
-        41855F0E9E2CD9DAB4476E6E /* Group/Models */ = {isa = PBXGroup; children = (
-                FFA551ED43BAED9C23706614 /* InterviewModels.swift */,
-            ); path = Models; sourceTree = "<group>"; };
-        158C96260369AAE82326C15D /* Group/Products */ = {isa = PBXGroup; children = (
-                55B91BB31C3C5AA9FFF3E47B /* Mac */,
-                2AFC2DAC27A632659229FD90 /* iOS */,
-                2F258079E5ACB551575D1CAA /* MacTests */,
-                D50765206A2B49FB63AB9F41 /* iOSTests */,
-            ); name = Products; sourceTree = "<group>"; };
-        81130C7BDBEED7CDA2FD9832 /* Group/Root */ = {isa = PBXGroup; children = (
-                70BEAB4E65DE524CE90CC9E2 /* App */,
-                41855F0E9E2CD9DAB4476E6E /* Models */,
-                B1815A17CAF1CFD2803562DD /* Services */,
-                DCE6DF8C34A1BDE0CEE12F23 /* ViewModels */,
-                41C7DAEE3CB51E8E87E3E61D /* Views */,
-                A17C43798CBB6A8C885939D2 /* Tests */,
-                8E6A93D4AF6A3FBBCCDD5448 /* Support */,
-                158C96260369AAE82326C15D /* Products */,
-            ); sourceTree = "<group>"; };
-        B1815A17CAF1CFD2803562DD /* Group/Services */ = {isa = PBXGroup; children = (
-                1C94E5D978ADB6676D700548 /* AppSettings.swift */,
-                A3E1E99BD8DACAE6B2AD4CC6 /* DocumentTextImporter.swift */,
-                0D3A0E92E7822448EB91612B /* LLMClient.swift */,
-                5994808187C7BC2F7C4BE447 /* SessionStore.swift */,
-                90D809B6FBB29A80EB45261A /* SpeechInput.swift */,
-                58CD3F96CFA5339611C4086D /* SpeechOutput.swift */,
-            ); path = Services; sourceTree = "<group>"; };
-        8E6A93D4AF6A3FBBCCDD5448 /* Group/Support */ = {isa = PBXGroup; children = (
-                F540F5735B7D03B7B80D7DDB /* iOS-Info.plist */,
-                204429D10186F816897FEE01 /* macOS-Info.plist */,
-                25D3E35A50402796B05C1644 /* macOS.entitlements */,
-            ); path = Support; sourceTree = "<group>"; };
-        A17C43798CBB6A8C885939D2 /* Group/Tests */ = {isa = PBXGroup; children = (
-                2964DFC489B0BC936AF0B030 /* PromptLibraryTests.swift */,
-            ); path = Tests; sourceTree = "<group>"; };
-        DCE6DF8C34A1BDE0CEE12F23 /* Group/ViewModels */ = {isa = PBXGroup; children = (
-                E7DD9EC2F9DD1A3C88F37BCC /* InterviewCoach.swift */,
-            ); path = ViewModels; sourceTree = "<group>"; };
-        41C7DAEE3CB51E8E87E3E61D /* Group/Views */ = {isa = PBXGroup; children = (
-                ADF2F9A10C605EC4864F443C /* HistoryView.swift */,
-                F9BF8694B9BB8BF092AEAD07 /* InterviewView.swift */,
-                58AD1BD1E7734A608FB04722 /* RootView.swift */,
-                51E7C96132881ABDE235ED91 /* SettingsView.swift */,
-            ); path = Views; sourceTree = "<group>"; };
-        55B91BB31C3C5AA9FFF3E47B /* Product/Mac */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InterviewSpeakingCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
-        2F258079E5ACB551575D1CAA /* Product/MacTests */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InterviewSpeakingCoachTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-        2AFC2DAC27A632659229FD90 /* Product/iOS */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InterviewSpeakingCoach.app; sourceTree = BUILT_PRODUCTS_DIR; };
-        D50765206A2B49FB63AB9F41 /* Product/iOSTests */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InterviewSpeakingCoachTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-        45D58528C939BCDCBEBC4580 /* Project */ = {isa = PBXProject;
-    attributes = {
-        BuildIndependentTargetsInParallel = YES;
-        LastUpgradeCheck = 1600;
-        TargetAttributes = {
-            BC0E201F2CDAD873DA6CC7E2 = { CreatedOnToolsVersion = 16.0; };
-            299DEB344C4F4D6A8F787F56 = { CreatedOnToolsVersion = 16.0; };
-            04485D9327E8B256BB193990 = { CreatedOnToolsVersion = 16.0; };
-            56C449D30F117B63E33BB216 = { CreatedOnToolsVersion = 16.0; };
-        };
-    };
-    buildConfigurationList = 930517D6430844C8212CFA8A /* Project */;
-    compatibilityVersion = "Xcode 14.0";
-    developmentRegion = en;
-    hasScannedForEncodings = 0;
-    knownRegions = (en, Base);
-    mainGroup = 81130C7BDBEED7CDA2FD9832 /* Root */;
-    productRefGroup = 158C96260369AAE82326C15D /* Products */;
-    projectDirPath = "";
-    projectRoot = "";
-    targets = (
-                BC0E201F2CDAD873DA6CC7E2 /* Mac */,
-                299DEB344C4F4D6A8F787F56 /* iOS */,
-                04485D9327E8B256BB193990 /* MacTests */,
-                56C449D30F117B63E33BB216 /* iOSTests */,
-            );
-    };
-        7CD964B34D560685CA8175DA /* Proxy/MacTests */ = {isa = PBXContainerItemProxy; containerPortal = 45D58528C939BCDCBEBC4580 /* Project */; proxyType = 1; remoteGlobalIDString = BC0E201F2CDAD873DA6CC7E2; remoteInfo = "InterviewSpeakingCoach-macOS"; };
-        AD60EC63EFA1E8E5A98080BB /* Proxy/iOSTests */ = {isa = PBXContainerItemProxy; containerPortal = 45D58528C939BCDCBEBC4580 /* Project */; proxyType = 1; remoteGlobalIDString = 299DEB344C4F4D6A8F787F56; remoteInfo = "InterviewSpeakingCoach-iOS"; };
-        D180578A2D197D4B58247559 /* Resources/Mac */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        B7DEE12AF3A96A10780DFAEC /* Resources/MacTests */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        D59B5A0B0458DC237B4F8311 /* Resources/iOS */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        F68B5D85D2CE8BBE4CC09C52 /* Resources/iOSTests */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-        5001DAA639B8AD3CD17156AF /* Sources/Mac */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-                2D90765E46C23801C29E9EC8 /* InterviewSpeakingCoachApp.swift */,
-                2AC3EA45B194BE4C872712AD /* InterviewModels.swift */,
-                0238757D76E96CC9AB396BFB /* AppSettings.swift */,
-                E53500FB6BB6DBE00F4A6716 /* DocumentTextImporter.swift */,
-                1684A6312AC5CFFD8F63B5E7 /* LLMClient.swift */,
-                FCBF276798C737B98016B820 /* SessionStore.swift */,
-                FC7A3CDCC4B9C03BD3C0FBFC /* SpeechInput.swift */,
-                63ADB36881C73D5346A5EAC0 /* SpeechOutput.swift */,
-                81ABC8C41C45B126622A292F /* InterviewCoach.swift */,
-                8A33F353C56DAC0341400849 /* HistoryView.swift */,
-                FF5A6F6CDD447EEA83CE94BB /* InterviewView.swift */,
-                938D752FD788BEB29FEDAA53 /* RootView.swift */,
-                C093D7046B877B8CA1557676 /* SettingsView.swift */,
-            ); runOnlyForDeploymentPostprocessing = 0; };
-        D6D03CF5E6B61EBB98419F6A /* Sources/MacTests */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-                2841FBE138EF23BB2BE2C99C /* PromptLibraryTests.swift */,
-            ); runOnlyForDeploymentPostprocessing = 0; };
-        457AE10B626467181754E6C7 /* Sources/iOS */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-                FBA83247A1DF5F5EEF7B394F /* InterviewSpeakingCoachApp.swift */,
-                8F2CD0B1F09A838D28DD6F62 /* InterviewModels.swift */,
-                0CACEC0CF46A05E18C1A006E /* AppSettings.swift */,
-                64C2964D6E41F0574FB14305 /* DocumentTextImporter.swift */,
-                A659FE41159F01AE3941C0B2 /* LLMClient.swift */,
-                F169EF584A48B939A193E58B /* SessionStore.swift */,
-                B0AC57E72ED0462F99C8214A /* SpeechInput.swift */,
-                A10DC0F686062512F9D69290 /* SpeechOutput.swift */,
-                1B02494837A225D36FFAD431 /* InterviewCoach.swift */,
-                11DB795A962655DB12E2ACDC /* HistoryView.swift */,
-                50E20053B53B7844D736A423 /* InterviewView.swift */,
-                7424EB3CEFF7762336A5234B /* RootView.swift */,
-                9596BAFE1A89EB34D95C6241 /* SettingsView.swift */,
-            ); runOnlyForDeploymentPostprocessing = 0; };
-        1230763A9EECD340910BFE5C /* Sources/iOSTests */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
-                E40E4FBB77649F4316A8F12E /* PromptLibraryTests.swift */,
-            ); runOnlyForDeploymentPostprocessing = 0; };
-        BC0E201F2CDAD873DA6CC7E2 /* Target/Mac */ = {isa = PBXNativeTarget;
-    buildConfigurationList = 07051DFBB0B2F489C2643C9A /* Mac */;
-    buildPhases = (
-                5001DAA639B8AD3CD17156AF /* Mac */,
-                F0C0A181DD9379468988E4BD /* Mac */,
-                D180578A2D197D4B58247559 /* Mac */,
-            );
-    buildRules = ();
-    dependencies = ();
-    name = "InterviewSpeakingCoach-macOS";
-    productName = InterviewSpeakingCoach;
-    productReference = 55B91BB31C3C5AA9FFF3E47B /* Mac */;
-    productType = "com.apple.product-type.application";
-    };
-        04485D9327E8B256BB193990 /* Target/MacTests */ = {isa = PBXNativeTarget;
-    buildConfigurationList = 8E69928B18E6DDFF94845959 /* MacTests */;
-    buildPhases = (
-                D6D03CF5E6B61EBB98419F6A /* MacTests */,
-                E66685664F0DB26961ADDA19 /* MacTests */,
-                B7DEE12AF3A96A10780DFAEC /* MacTests */,
-            );
-    buildRules = ();
-    dependencies = (
-                54F15583C17CB09F2CEDD024 /* MacTests */,
-            );
-    name = "InterviewSpeakingCoachTests-macOS";
-    productName = InterviewSpeakingCoachTests;
-    productReference = 2F258079E5ACB551575D1CAA /* MacTests */;
-    productType = "com.apple.product-type.bundle.unit-test";
-    };
-        299DEB344C4F4D6A8F787F56 /* Target/iOS */ = {isa = PBXNativeTarget;
-    buildConfigurationList = B476C7A227536A073549257F /* iOS */;
-    buildPhases = (
-                457AE10B626467181754E6C7 /* iOS */,
-                FD26693FCF38853E1A38ADB9 /* iOS */,
-                D59B5A0B0458DC237B4F8311 /* iOS */,
-            );
-    buildRules = ();
-    dependencies = ();
-    name = "InterviewSpeakingCoach-iOS";
-    productName = InterviewSpeakingCoach;
-    productReference = 2AFC2DAC27A632659229FD90 /* iOS */;
-    productType = "com.apple.product-type.application";
-    };
-        56C449D30F117B63E33BB216 /* Target/iOSTests */ = {isa = PBXNativeTarget;
-    buildConfigurationList = 94773298D1FF49643FFDE4CF /* iOSTests */;
-    buildPhases = (
-                1230763A9EECD340910BFE5C /* iOSTests */,
-                A309520193EF793ED7A1169E /* iOSTests */,
-                F68B5D85D2CE8BBE4CC09C52 /* iOSTests */,
-            );
-    buildRules = ();
-    dependencies = (
-                9F24B1ED5BBDC7E666B63AE0 /* iOSTests */,
-            );
-    name = "InterviewSpeakingCoachTests-iOS";
-    productName = InterviewSpeakingCoachTests;
-    productReference = D50765206A2B49FB63AB9F41 /* iOSTests */;
-    productType = "com.apple.product-type.bundle.unit-test";
-    };
-    };
-    rootObject = 45D58528C939BCDCBEBC4580 /* Project */;
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		034C00CA0D917287C49FFB78 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD43E84EAD266384D56D5BFF /* SessionStore.swift */; };
+		06D5CDE08ABF833C3191268E /* SpeechInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BEF231028F97D384842445 /* SpeechInput.swift */; };
+		099D5C776BD0DD7257382EAE /* DocumentTextImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */; };
+		0D2E4FCA572AFE66FC142DE9 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A863FDA944B890ADC1EAD592 /* RootView.swift */; };
+		0EA07E379B5004B5758D04D8 /* InterviewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */; };
+		15A43BD8807EBFBC0DDFEFDD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 239C70AC6CD98705E21C6D3A /* Assets.xcassets */; };
+		1959F3070281CE6CAF578A9A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B5A95F029F4791DC0CCB16 /* AppSettings.swift */; };
+		1D512D7DE762114AA8706961 /* SpeechInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7BEF231028F97D384842445 /* SpeechInput.swift */; };
+		3B0288FEB4E4302588FB55CC /* SpeechOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E024ED9A17D904987C06A8F1 /* SpeechOutput.swift */; };
+		554710F073C8272227412663 /* PromptLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */; };
+		574FE183CEB54729CD41EBDB /* InterviewSpeakingCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */; };
+		58539858F019396E39F3EB14 /* InterviewCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */; };
+		5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */; };
+		5FBAF4B02245DE68035D566B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */; };
+		687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5CCDA407D52B89451E72F8 /* LLMClient.swift */; };
+		697A3982C22835A47776CCA1 /* PromptLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */; };
+		6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
+		707E95F484B98740B1410628 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD43E84EAD266384D56D5BFF /* SessionStore.swift */; };
+		75365E8C29CEFED2749E74A0 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */; };
+		8F73423E7E4EE80BED91F143 /* InterviewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */; };
+		9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
+		A75539EBD22D2383C017A862 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B5A95F029F4791DC0CCB16 /* AppSettings.swift */; };
+		B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A863FDA944B890ADC1EAD592 /* RootView.swift */; };
+		B9EA0CD19C9B11B9652F4529 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */; };
+		C11A219DDFF16A2E4BB8A063 /* DocumentTextImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */; };
+		C4FC6211FD57CED1D726B026 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */; };
+		D951E94E9B68A914D4225FAF /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5CCDA407D52B89451E72F8 /* LLMClient.swift */; };
+		DC977E1CE2BDB8356E2D6C48 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 239C70AC6CD98705E21C6D3A /* Assets.xcassets */; };
+		E5FBB3A928EBC8B4EAF2391E /* SpeechOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E024ED9A17D904987C06A8F1 /* SpeechOutput.swift */; };
+		FFED4E3CF257738F21D174D6 /* InterviewCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8DC2B0467C72AC31CD4200D6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D31EFCCBD5ABEAAFD464255 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F50B1C821FF87323EA6BD95F;
+			remoteInfo = "InterviewSpeakingCoach-macOS";
+		};
+		FD8621270139726C91FF0DE9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D31EFCCBD5ABEAAFD464255 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38242F3B870AB7F38885F21E;
+			remoteInfo = "InterviewSpeakingCoach-iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		05B5A95F029F4791DC0CCB16 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		06A3F3FB160A56D00125AF34 /* InterviewSpeakingCoach-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "InterviewSpeakingCoach-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewSpeakingCoachApp.swift; sourceTree = "<group>"; };
+		214AA0DAE65FD6C42BA7E05F /* InterviewSpeakingCoachTests-macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "InterviewSpeakingCoachTests-macOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		239C70AC6CD98705E21C6D3A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6855B420C464BC55C957FCC6 /* InterviewSpeakingCoachTests-iOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "InterviewSpeakingCoachTests-iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		692AACF9A5342AD123B047A6 /* InterviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewView.swift; sourceTree = "<group>"; };
+		7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptLibraryTests.swift; sourceTree = "<group>"; };
+		A863FDA944B890ADC1EAD592 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		AD43E84EAD266384D56D5BFF /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewCoach.swift; sourceTree = "<group>"; };
+		C5F3A8D9A6911CA34E4BAAE4 /* InterviewSpeakingCoach-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "InterviewSpeakingCoach-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA5CCDA407D52B89451E72F8 /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
+		E024ED9A17D904987C06A8F1 /* SpeechOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechOutput.swift; sourceTree = "<group>"; };
+		E7BEF231028F97D384842445 /* SpeechInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechInput.swift; sourceTree = "<group>"; };
+		EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewModels.swift; sourceTree = "<group>"; };
+		FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentTextImporter.swift; sourceTree = "<group>"; };
+		FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0F0C904CDE44EE7E53E41BD9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */,
+				692AACF9A5342AD123B047A6 /* InterviewView.swift */,
+				A863FDA944B890ADC1EAD592 /* RootView.swift */,
+				FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		717C1D889A042D4491C57C7A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				05B5A95F029F4791DC0CCB16 /* AppSettings.swift */,
+				FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */,
+				DA5CCDA407D52B89451E72F8 /* LLMClient.swift */,
+				AD43E84EAD266384D56D5BFF /* SessionStore.swift */,
+				E7BEF231028F97D384842445 /* SpeechInput.swift */,
+				E024ED9A17D904987C06A8F1 /* SpeechOutput.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7B2AAF3C0B88A5803F5E6BB4 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AE039BB344BD6E405FDCCCA9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D6A178B98DCD7CC5A65165F9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				239C70AC6CD98705E21C6D3A /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DF918EC9CEAFA4C6F5DDE441 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		E282E4AEE4EC5E79946EE8FC = {
+			isa = PBXGroup;
+			children = (
+				AE039BB344BD6E405FDCCCA9 /* App */,
+				7B2AAF3C0B88A5803F5E6BB4 /* Models */,
+				D6A178B98DCD7CC5A65165F9 /* Resources */,
+				717C1D889A042D4491C57C7A /* Services */,
+				F4CAB1E36438CD6FA093C41A /* Tests */,
+				DF918EC9CEAFA4C6F5DDE441 /* ViewModels */,
+				0F0C904CDE44EE7E53E41BD9 /* Views */,
+				FEE53F33127F6E0D34619D4F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F4CAB1E36438CD6FA093C41A /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		FEE53F33127F6E0D34619D4F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				06A3F3FB160A56D00125AF34 /* InterviewSpeakingCoach-iOS.app */,
+				C5F3A8D9A6911CA34E4BAAE4 /* InterviewSpeakingCoach-macOS.app */,
+				6855B420C464BC55C957FCC6 /* InterviewSpeakingCoachTests-iOS.xctest */,
+				214AA0DAE65FD6C42BA7E05F /* InterviewSpeakingCoachTests-macOS.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		30AAC5E1ADEDBBC773239E23 /* InterviewSpeakingCoachTests-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7AF8D8165EC97329F56A2709 /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoachTests-macOS" */;
+			buildPhases = (
+				CF3159A840E1E2AA31847BF7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1911C387DE849D26358B7F4D /* PBXTargetDependency */,
+			);
+			name = "InterviewSpeakingCoachTests-macOS";
+			packageProductDependencies = (
+			);
+			productName = "InterviewSpeakingCoachTests-macOS";
+			productReference = 214AA0DAE65FD6C42BA7E05F /* InterviewSpeakingCoachTests-macOS.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		38242F3B870AB7F38885F21E /* InterviewSpeakingCoach-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5D930BB7265776D93F6D82D9 /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoach-iOS" */;
+			buildPhases = (
+				3AA00BC6F2436F3F2E62A197 /* Sources */,
+				764CE94071E3BC3B9E6AF4AA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "InterviewSpeakingCoach-iOS";
+			packageProductDependencies = (
+			);
+			productName = "InterviewSpeakingCoach-iOS";
+			productReference = 06A3F3FB160A56D00125AF34 /* InterviewSpeakingCoach-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BCDDF08847864022608BFFF9 /* InterviewSpeakingCoachTests-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6188620430BBC80D6D5E19E6 /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoachTests-iOS" */;
+			buildPhases = (
+				49213908135D6C654F18CAAE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				093CD6048135B594BDBCF5F0 /* PBXTargetDependency */,
+			);
+			name = "InterviewSpeakingCoachTests-iOS";
+			packageProductDependencies = (
+			);
+			productName = "InterviewSpeakingCoachTests-iOS";
+			productReference = 6855B420C464BC55C957FCC6 /* InterviewSpeakingCoachTests-iOS.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F50B1C821FF87323EA6BD95F /* InterviewSpeakingCoach-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B381B589D47719965BFF12BD /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoach-macOS" */;
+			buildPhases = (
+				6A0BCD0254F42B15F9D81664 /* Sources */,
+				9A31E1ED775CC09EA7081152 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "InterviewSpeakingCoach-macOS";
+			packageProductDependencies = (
+			);
+			productName = "InterviewSpeakingCoach-macOS";
+			productReference = C5F3A8D9A6911CA34E4BAAE4 /* InterviewSpeakingCoach-macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4D31EFCCBD5ABEAAFD464255 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					30AAC5E1ADEDBBC773239E23 = {
+						DevelopmentTeam = GAFSTKL3RH;
+						ProvisioningStyle = Automatic;
+					};
+					38242F3B870AB7F38885F21E = {
+						DevelopmentTeam = GAFSTKL3RH;
+						ProvisioningStyle = Automatic;
+					};
+					BCDDF08847864022608BFFF9 = {
+						DevelopmentTeam = GAFSTKL3RH;
+						ProvisioningStyle = Automatic;
+					};
+					F50B1C821FF87323EA6BD95F = {
+						DevelopmentTeam = GAFSTKL3RH;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DB3D419CABA9814D7ABD96A2 /* Build configuration list for PBXProject "InterviewSpeakingCoach" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E282E4AEE4EC5E79946EE8FC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FEE53F33127F6E0D34619D4F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F50B1C821FF87323EA6BD95F /* InterviewSpeakingCoach-macOS */,
+				38242F3B870AB7F38885F21E /* InterviewSpeakingCoach-iOS */,
+				30AAC5E1ADEDBBC773239E23 /* InterviewSpeakingCoachTests-macOS */,
+				BCDDF08847864022608BFFF9 /* InterviewSpeakingCoachTests-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		764CE94071E3BC3B9E6AF4AA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15A43BD8807EBFBC0DDFEFDD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9A31E1ED775CC09EA7081152 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC977E1CE2BDB8356E2D6C48 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3AA00BC6F2436F3F2E62A197 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1959F3070281CE6CAF578A9A /* AppSettings.swift in Sources */,
+				C11A219DDFF16A2E4BB8A063 /* DocumentTextImporter.swift in Sources */,
+				B9EA0CD19C9B11B9652F4529 /* HistoryView.swift in Sources */,
+				FFED4E3CF257738F21D174D6 /* InterviewCoach.swift in Sources */,
+				8F73423E7E4EE80BED91F143 /* InterviewModels.swift in Sources */,
+				5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */,
+				9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */,
+				D951E94E9B68A914D4225FAF /* LLMClient.swift in Sources */,
+				0D2E4FCA572AFE66FC142DE9 /* RootView.swift in Sources */,
+				707E95F484B98740B1410628 /* SessionStore.swift in Sources */,
+				C4FC6211FD57CED1D726B026 /* SettingsView.swift in Sources */,
+				1D512D7DE762114AA8706961 /* SpeechInput.swift in Sources */,
+				E5FBB3A928EBC8B4EAF2391E /* SpeechOutput.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		49213908135D6C654F18CAAE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				697A3982C22835A47776CCA1 /* PromptLibraryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A0BCD0254F42B15F9D81664 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A75539EBD22D2383C017A862 /* AppSettings.swift in Sources */,
+				099D5C776BD0DD7257382EAE /* DocumentTextImporter.swift in Sources */,
+				75365E8C29CEFED2749E74A0 /* HistoryView.swift in Sources */,
+				58539858F019396E39F3EB14 /* InterviewCoach.swift in Sources */,
+				0EA07E379B5004B5758D04D8 /* InterviewModels.swift in Sources */,
+				574FE183CEB54729CD41EBDB /* InterviewSpeakingCoachApp.swift in Sources */,
+				6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */,
+				687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */,
+				B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */,
+				034C00CA0D917287C49FFB78 /* SessionStore.swift in Sources */,
+				5FBAF4B02245DE68035D566B /* SettingsView.swift in Sources */,
+				06D5CDE08ABF833C3191268E /* SpeechInput.swift in Sources */,
+				3B0288FEB4E4302588FB55CC /* SpeechOutput.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CF3159A840E1E2AA31847BF7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				554710F073C8272227412663 /* PromptLibraryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		093CD6048135B594BDBCF5F0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38242F3B870AB7F38885F21E /* InterviewSpeakingCoach-iOS */;
+			targetProxy = FD8621270139726C91FF0DE9 /* PBXContainerItemProxy */;
+		};
+		1911C387DE849D26358B7F4D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F50B1C821FF87323EA6BD95F /* InterviewSpeakingCoach-macOS */;
+			targetProxy = 8DC2B0467C72AC31CD4200D6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2740EFA6598B2A5B64B22017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.InterviewSpeakingCoachTests-iOS";
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoachTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/InterviewSpeakingCoach";
+			};
+			name = Debug;
+		};
+		3BB34B826EB920EAD7BE242D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Support/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = "Support/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.icuai.interviewspeakingcoach.macos;
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoach;
+				PRODUCT_NAME = InterviewSpeakingCoach;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5CF527943DC6C20DEF616B49 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.InterviewSpeakingCoachTests-macOS";
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoachTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/Contents/MacOS/InterviewSpeakingCoach";
+			};
+			name = Debug;
+		};
+		5F51CB709B9B25FDB2CC4A48 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GAFSTKL3RH;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		81AC4964977FB27D2ECD5C46 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Support/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.icuai.interviewspeakingcoach.ios;
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoach;
+				PRODUCT_NAME = InterviewSpeakingCoach;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9296F5F09D36836DA6CE0E44 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.InterviewSpeakingCoachTests-iOS";
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoachTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/InterviewSpeakingCoach";
+			};
+			name = Release;
+		};
+		96F4ACAF00A94876E958406B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "net.icuai.InterviewSpeakingCoachTests-macOS";
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoachTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/Contents/MacOS/InterviewSpeakingCoach";
+			};
+			name = Release;
+		};
+		B7F4200E0C1257F8ADB4F8E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Support/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = "Support/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.icuai.interviewspeakingcoach.macos;
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoach;
+				PRODUCT_NAME = InterviewSpeakingCoach;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BCC5A982ABD497050E25035E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GAFSTKL3RH;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E9F94D307C474638F33D365F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Support/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.icuai.interviewspeakingcoach.ios;
+				PRODUCT_MODULE_NAME = InterviewSpeakingCoach;
+				PRODUCT_NAME = InterviewSpeakingCoach;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5D930BB7265776D93F6D82D9 /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoach-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				81AC4964977FB27D2ECD5C46 /* Debug */,
+				E9F94D307C474638F33D365F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6188620430BBC80D6D5E19E6 /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoachTests-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2740EFA6598B2A5B64B22017 /* Debug */,
+				9296F5F09D36836DA6CE0E44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7AF8D8165EC97329F56A2709 /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoachTests-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5CF527943DC6C20DEF616B49 /* Debug */,
+				96F4ACAF00A94876E958406B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B381B589D47719965BFF12BD /* Build configuration list for PBXNativeTarget "InterviewSpeakingCoach-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7F4200E0C1257F8ADB4F8E5 /* Debug */,
+				3BB34B826EB920EAD7BE242D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DB3D419CABA9814D7ABD96A2 /* Build configuration list for PBXProject "InterviewSpeakingCoach" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F51CB709B9B25FDB2CC4A48 /* Debug */,
+				BCC5A982ABD497050E25035E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4D31EFCCBD5ABEAAFD464255 /* Project object */;
 }

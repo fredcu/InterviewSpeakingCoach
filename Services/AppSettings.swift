@@ -3,7 +3,8 @@ import Combine
 import Security
 
 #if os(iOS)
-private let recommendedServerURL = ""
+// Fred's Mac running LM Studio on the home LAN; change in Settings if its IP changes.
+private let recommendedServerURL = "http://192.168.1.249:1234/v1"
 #else
 private let recommendedServerURL = "http://127.0.0.1:1234/v1"
 #endif

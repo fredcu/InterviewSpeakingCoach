@@ -11,12 +11,13 @@ settings:
     CURRENT_PROJECT_VERSION: '1'
     SWIFT_EMIT_LOC_STRINGS: YES
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: ''
+    DEVELOPMENT_TEAM: GAFSTKL3RH
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 targets:
   InterviewSpeakingCoach-macOS:
     type: application
     platform: macOS
-    sources: [App, Models, Services, ViewModels, Views]
+    sources: [App, Models, Services, ViewModels, Views, Resources]
     settings:
       base:
         PRODUCT_NAME: InterviewSpeakingCoach
@@ -28,7 +29,7 @@ targets:
   InterviewSpeakingCoach-iOS:
     type: application
     platform: iOS
-    sources: [App, Models, Services, ViewModels, Views]
+    sources: [App, Models, Services, ViewModels, Views, Resources]
     settings:
       base:
         PRODUCT_NAME: InterviewSpeakingCoach
@@ -45,6 +46,9 @@ targets:
     settings:
       base:
         PRODUCT_MODULE_NAME: InterviewSpeakingCoachTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/Contents/MacOS/InterviewSpeakingCoach"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   InterviewSpeakingCoachTests-iOS:
     type: bundle.unit-test
     platform: iOS
@@ -54,6 +58,9 @@ targets:
     settings:
       base:
         PRODUCT_MODULE_NAME: InterviewSpeakingCoachTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/InterviewSpeakingCoach.app/InterviewSpeakingCoach"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   InterviewSpeakingCoach-macOS:
     build:
