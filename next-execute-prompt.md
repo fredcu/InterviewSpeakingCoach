@@ -15,6 +15,8 @@
 
 已通过：PB-1、SA-B、SA-C、RA-1、WK-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
+之后（不在本次）：FB-1、PR-1 审核通过后做音素评分（`docs/SPEECH_ASSESSMENT_PLAN.md` 阶段 C），规格由审核方届时写入本文件。本次不要做。
+
 1.1 节的「工作区无输出」检查只在开始 FB-1 时做；开始 PR-1 时，工作区里只应有 FB-1 的改动和它的完成报告。
 
 ---

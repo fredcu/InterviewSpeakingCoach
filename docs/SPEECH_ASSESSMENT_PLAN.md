@@ -50,7 +50,9 @@ Apple 识别器带语言模型，会把语法错误改掉。2026-11-05 实测（
 2. 分别用 Apple Speech 和 WhisperKit（Swift 包，Core ML，本地）转写，统计哪个保留错误更多。
 3. 只有 WhisperKit 明显更忠实，才提议加入依赖（模型下载和体积要 Fred 同意）。
 
-## 6. 阶段 C：跟读练习（Pronunciation Lab，音素级，待定）
+## 6. 阶段 C：跟读练习（Pronunciation Lab，音素级）
+
+Fred 2026-11-05 决定：发音练习页（PR-1，基于识别转写，非音素级）完成并审核通过后，开始做本阶段，先调研音素评分引擎，再接入 PR-1 的发音练习页。
 
 - 内容：Fred 工作经历里的高频句（例："I was responsible for inventory planning and replenishment."），听标准读音 → 跟读 → 逐词/音素反馈 → 重练。
 - 候选引擎：OpenPronounce（Python，据称 MIT），作为 Mac 本地服务运行，iPhone 经局域网调用，和 LM Studio 同一种用法。
