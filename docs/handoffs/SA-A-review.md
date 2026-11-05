@@ -16,19 +16,24 @@
 
 - `xcodebuild … -scheme InterviewSpeakingCoach-macOS … test`：15 个测试，0 失败。
 - `xcodebuild … -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' … build`：成功。唯一警告是界面方向支持（基线就有，不是本次引入）。
-- 尝试用命令行脚本把合成语音喂给 Apple Speech，确认 final 结果里有置信度和 metadata：命令行进程没有语音识别权限，被 TCC 终止（`__TCC_CRASHING_DUE_TO_PRIVACY_VIOLATION__`）。**未验证**，留给 Fred 试用。
+- Apple Speech 实测：命令行脚本没有语音识别权限，被 TCC 终止（`__TCC_CRASHING_DUE_TO_PRIVACY_VIOLATION__`）。改为打包成带 `NSSpeechRecognitionUsageDescription` 的小 App（`~/Project-work/isc-SA-A-review/SRCheck.app`），Fred 授权后，用和 App 相同的 `SFSpeechAudioBufferRecognitionRequest`（en-AU、本地识别、partial 开）识别合成语音 "So yesterday we has a supplier who was late many times. I talk to them and the stock become more better."，并用本次的 `SpeechMetrics.calculate` 计算：
+  - final 结果在 `endAudio()` 后 0.24 秒到达，3 秒上限足够。
+  - 每个片段都有置信度（0.19–0.97），metadata 有值（`speechDuration=5.7`、`averagePauseDuration=0.2535`）。`calculate` 输出正常，识别不清的词：`had a`（0.19）、`them in the`（0.48）。
+  - **识别器把语法错误改掉了**：转写为 "we had"、"I talked"，原话是 "we has"、"I talk"；"become more better" 保留。四处错误里两处被藏掉，模型看不到。被改的地方置信度正好最低（`had a` 0.19）。这证实了方案阶段 B 的必要性。
+  - 合成语音很标准，Fred 的真实录音结果会不同；麦克风路径仍待 Fred 试用。
 - 执行端的真实模型请求：返回 JSON 能被新 `CoachReview` 解码，`quote` 都是原文。模型漏了 "I talk"（应为 "I talked"），并把 "more better" 标成 `past_tense`（应为 `other`）。这是模型判断质量的问题，不是代码问题，先观察 Fred 的实际使用。
 
 ## 遗留（不阻塞）
 
 1. **一条格式不全的语法问题会让整份评分失败。** `GrammarIssue.quote`、`correction` 是必填字段。模型只要有一条漏了其中一个键，整个 `CoachReview` 解码失败，用户看到"无法解析模型返回的内容"，只能重试。建议：逐条解码，丢掉坏的条目，其余照常显示。
 2. **提示词里的数字没有格式化。** `confidence` 来自 `Float`，转成 `Double` 后会打印成 `0.7400000095367432` 这样的长数字；秒数也一样。不影响结果，但浪费 token、可读性差。建议：秒数保留 1 位小数，置信度保留 2 位。
-3. **（观察）旧识别任务的回调可能晚到。** 理论上，上一题 `cancel()` 后的报错回调如果在下一题 `start()` 之后才到，会把 `recognitionFinished` 置为 true，下一题停止时不等 final 就返回，那一题没有指标。两题之间要经过一次模型评估（至少几秒），实际几乎不会发生，不修，记录在案。
+3. **语速少算。** 实测中 Apple 的一个片段可能含多个词（`had a`、`them in the`），`calculate` 按片段数算 WPM：18 个片段算出 189，实际 21 个词约 221（metadata 的 `speakingRate` 也是 221）。建议：按片段内的空格拆词计数，或有 metadata 时直接用 `speakingRate`。
+4. **（观察）旧识别任务的回调可能晚到。** 理论上，上一题 `cancel()` 后的报错回调如果在下一题 `start()` 之后才到，会把 `recognitionFinished` 置为 true，下一题停止时不等 final 就返回，那一题没有指标。两题之间要经过一次模型评估（至少几秒），实际几乎不会发生，不修，记录在案。
 
 ## 未验证
 
-- 真机或 Mac 上实际录音：final 回调是否在 3 秒内到达，置信度和 metadata 是否有值，界面显示效果。验收：Fred 试用。
+- 麦克风实时录音路径和界面显示效果（识别本身已用合成语音验证）。验收：Fred 试用。
 
 ## 下一步
 
-审核方提交本次改动。遗留 1、2 并入下一个动到 `Models/InterviewModels.swift` 或 `Services/LLMClient.swift` 的任务。
+审核方提交本次改动。遗留 1–3 并入下一个动到 `Models/InterviewModels.swift`、`Services/LLMClient.swift` 或 `Services/SpeechMetrics.swift` 的任务。阶段 B（防止语法错误被识别器改掉）由实测证实有必要，建议 Fred 优先排。
