@@ -54,6 +54,8 @@ Apple 识别器带语言模型，会把语法错误改掉。2026-11-05 实测（
 
 Fred 2026-11-05 决定：发音练习页（PR-1，基于识别转写，非音素级）完成并审核通过后，开始做本阶段，先调研音素评分引擎，再接入 PR-1 的发音练习页。
 
+2026-11-06：PR-1 已通过。第一步 PH-1（离线实验，规格在 `next-execute-prompt.md` 第 2 节）：用 speechocean762 真人语料比较 4 种判法，按门槛决定是否做 PH-2（Mac 本地服务 + 接入发音练习页）。
+
 - 内容：Fred 工作经历里的高频句（例："I was responsible for inventory planning and replenishment."），听标准读音 → 跟读 → 逐词/音素反馈 → 重练。
 - 候选引擎：OpenPronounce（Python，据称 MIT），作为 Mac 本地服务运行，iPhone 经局域网调用，和 LM Studio 同一种用法。
 - 先做调研：核实仓库、许可证、接口、M 系列芯片上的速度和对中文母语口音的误判情况，再写设计。之前 GPT 方案中的项目信息（星数、许可证）尚未核实。
