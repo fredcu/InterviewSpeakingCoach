@@ -65,4 +65,5 @@ Flo 的 WER 在 0.87–1.03，几乎所有候选都识别不出内容（例：`W
 
 - 合成语音只能筛候选。A3（系统自带、0.06 秒/段、无额外体积）和 W3（保留最多但 1.5 GB）值得用真人录音再比；PH 方向可行但误报过半，先不进 App。
 - 下一步需要 Fred 的真人录音（`~/Project-work/isc-SA-B/fred/01.m4a`–`12.m4a`、`P1.m4a`–`P8.m4a`）。这个任务是否做、什么时候做，由 Fred 定，暂不写进 `next-execute-prompt.md`。
-- 实验目录 `~/Project-work/isc-SA-B/` 占用约 4.5 GB（模型 3.5 GB、venv 975 MB），按 3.10 节保留，由 Fred 决定是否删除。
+- 实验目录 `~/Project-work/isc-SA-B/`（4.4 GB）已按 Fred 要求于 2026-11-05 删除。研究文档里的 CSV 路径和复跑命令因此失效，只剩上面记下的哈希可供对照。`brew` 装的 `espeak-ng` 还在。
+- 后续方案调研见 `docs/research/SA-B-followup-solutions.md`。

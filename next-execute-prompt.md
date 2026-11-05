@@ -6,12 +6,13 @@
 - **审核：** Claude 主会话（实现者不得自签通过）
 ## 本次要做的
 
-**当前没有待做任务。** Fred 派发"执行 `next-execute-prompt.md`"时，执行端看到这一行就停下，回报"无任务"，不做任何改动。
+先读 `AGENTS.md` 和第 1 节通用规则，然后做 **SA-C**（第 2 节）。三个部分按 C1 → C2 → C3 的顺序做，写一份完成报告。
 
-| 任务 | 内容 | 状态 |
+| 任务 | 内容 | 完成报告 |
 |---|---|---|
-| PB-1 | 录音回放控制 + SA-A 遗留修正 | 已通过（`docs/handoffs/PB-1-review.md`） |
-| SA-B | 逐字转写实验 | 已通过（`docs/handoffs/SA-B-review.md`） |
+| SA-C | C1 训练历史删除与录音体积；C2 题库与示范回答；C3 回放控件尺寸 | `docs/handoffs/SA-C-completed.md` |
+
+已通过：PB-1（`docs/handoffs/PB-1-review.md`）、SA-B（`docs/handoffs/SA-B-review.md`）。
 
 ---
 
@@ -41,3 +42,110 @@
 - 不要改本文件；任务状态由审核方更新。
 - 给 Fred 的总结用中文；代码、命令、路径、错误信息保持原样。
 - 总结最后一行恰为 `完成时间：HH:MM`。写之前运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`。
+
+---
+
+## 2. 任务 SA-C
+
+### 2.1 背景（Fred 2026-11-05）
+
+1. 训练历史不能删除，录音越积越多。审核方查了 Fred 的 iPhone：7 段录音共 87 MB，却只有 2 场记录；最大的一段 47 MB。原因：
+   - `Services/SpeechInput.swift:62` 用输入设备的原生格式（`format.settings`，一般是 48 kHz Float32）写 `.caf`，未压缩，约 11 MB/分钟。
+   - 有几种情况录音会留下来，但没有任何记录引用它：识别为空后重录（`InterviewCoach.finishAnswer`）；评分失败后退出（`reset` 清掉 `pendingAnswer`）；第一题还没评完就退出（会话只在有回答后才保存）。
+2. 要有地方放事先准备好的示范回答。非严格模式下，答题前和答题中都能选择是否显示。现在的题目全是模型临场出的，示范没地方挂。Fred 定的方案：**题库 + 模型兜底**。主问题从题库出，显示准备好的示范；追问和题库用完后由模型出题，示范由模型临时生成。
+3. 回放控件（PB-1）的播放、暂停、停止按钮太小，进度条的拖动圆点太大。
+
+### 2.2 C1：删除训练历史，控制录音体积
+
+**删除**
+- `HistoryView` 每条记录可删除：iOS 用左滑（`.swipeActions`），macOS 用右键菜单（`.contextMenu`）。删除前弹确认（`confirmationDialog`），标题「删除这次训练？」，按钮「删除」（`role: .destructive`），并说明录音会一起删除。
+- `SessionStore` 新增 `delete(_ session:)`：先删该会话所有 `recordingFilename` 指向的文件，再删会话 JSON。文件已不存在不算错误；其他错误要抛出，界面用 alert 显示。
+- 删除后刷新列表。
+
+**清理孤儿录音**（孤儿录音：没有任何会话引用的录音文件）
+- 写一个纯函数：输入录音文件名和修改时间、所有会话引用的文件名集合、当前时间，输出要删的文件名。规则：没被引用，**而且**修改时间早于 24 小时前。设 24 小时门槛，是为了不删正在进行、还没保存的回答。
+- `HistoryView` 每次加载列表时执行一次清理。被引用的文件绝不能删；拿不到修改时间的文件不删。
+
+**新录音改成压缩格式**
+- `SpeechInput` 写文件改成 AAC：扩展名 `.m4a`，设置 `AVFormatIDKey: kAudioFormatMPEG4AAC`、`AVSampleRateKey` 和 `AVNumberOfChannelsKey` 沿用输入格式、`AVEncoderBitRateKey: 64000`。`SessionStore.newRecordingURL()` 同步改扩展名。
+- 识别仍然直接用麦克风缓冲区，不受文件格式影响。
+- 旧的 `.caf` 照常能回放，不做转换。
+- 确认停止录音后文件已经写完、关闭（`AVAudioFile` 已释放），回放不会读到半截文件。
+
+**显示占用**
+- 历史列表底部一行：`录音共 X MB`（`ByteCountFormatter`），统计 `Recordings` 目录下的全部文件。
+
+### 2.3 C2：题库与示范回答
+
+**数据**
+- 新模型 `QuestionBankItem: Codable, Identifiable, Equatable { id: UUID; question: String; modelAnswer: String }`。
+- 存成 `Documents/InterviewSpeakingCoach/QuestionBank.json`，读写放在 `SessionStore` 或同文件里的一个小 `enum`，写法和会话一样（原子写入）。
+- `InterviewExchange` 新增可选字段 `modelAnswer: String?`、`modelAnswerSource: ModelAnswerSource?`（`bank` / `generated`）、`modelAnswerShown: Bool?`。旧 JSON 必须仍能解码。
+
+**题库编辑**（设置页「岗位与模型」新增一节，进入 `QuestionBankView`）
+- 列表显示问题；可新增、编辑（问题用 `TextField`，示范用 `TextEditor`）、删除（iOS 左滑、macOS 右键）。
+- 导入 Markdown：用 `fileImporter` + `DocumentTextImporter`。格式是每个 `## ` 开头的行为一道问题，到下一个 `## ` 之前的文字是示范回答（去掉首尾空白）；第一个 `## ` 之前的内容忽略。问题文字相同（去首尾空白、不分大小写）的，覆盖原来的示范；其余追加。导入后用 alert 显示「新增 N 题，更新 M 题」。解析写成纯函数。
+
+**出题**（题库非空时，严格和非严格模式都用；题库为空时行为和现在完全一样）
+- 每场开始时把题库打乱，作为本场的主问题顺序；本场内不重复。
+- 第一题：取题库第一题，不再调 `firstQuestion()`。
+- 评完一题后：
+  - 模型返回 `isFollowUp == true` 且 `nextQuestion` 非空 → 用模型的追问；
+  - 否则题库还有题 → 取题库下一题；
+  - 否则 → 用模型的 `nextQuestion`，没有就用现有的本地备用题。
+- 把"下一题从哪来"写成纯函数并测试。
+- 不改 `evaluate` 的提示词和评分逻辑。
+
+**示范的显示**（只在非严格模式）
+- 问题卡片（`questionPanel`）里，在「重听面试官提问」旁边加一个切换按钮 `Label("示范回答", systemImage: "text.book.closed")`。打开时，问题下方展开示范；状态存在 `AppSettings.showModelAnswer`，换题后保持，Fred 关掉为止。
+- **答题前和录音中都能开关、都能看。** 示范区高度上限约 220 pt，超出时在内部滚动，保证下方的录音按钮和转写面板仍在屏幕内。
+- 来源：
+  - 当前题来自题库 → 直接显示题库的示范；
+  - 追问或模型出的题 → 第一次打开时调用新的 `LLMClient.modelAnswer(question:)` 生成，显示加载状态；失败时在示范区显示错误和「重试」。同一道题只生成一次（缓存在 `InterviewCoach`）。示范开关一直开着时，换到模型出的题就自动生成。
+  - 模型生成的示范，在示范区顶部标「模型生成」。这条标注要保留，因为它说明这段不是 Fred 准备的、没有核对过。
+- `modelAnswer(question:)` 用现有系统提示（岗位、简历）。要求：自然口语英语，120–180 词，只用简历和岗位里已有的事实，不编数字、职责或结果（和 `suggestedAnswer` 的约束一致）；纯文本，不要 markdown。`temperature`、超时沿用现有设置。
+- 保存回答时，把当时的示范文字、来源、是否显示过写进 `InterviewExchange`。
+- 严格模式下不显示按钮，也不生成示范。
+- 复盘：`ExchangeCard` 里如果有 `modelAnswer`，用默认收起的 `DisclosureGroup("示范回答")` 显示，放在现有「改进示范」之前。
+
+### 2.4 C3：回放控件尺寸
+
+- 回放控件在加载后单独占一行，放在「秒 · WPM」那一行下面，进度条用满整行宽度。未加载时「回听」按钮位置不变。
+- 播放/暂停、停止按钮：图标 `.font(.title2)`，点击区域至少 44×44 pt（`.frame(minWidth: 44, minHeight: 44)` + `.contentShape(Rectangle())`）。
+- 进度条：系统 `Slider` 的圆点改不小，换成自绘的细进度条，写在 `Views/InterviewView.swift` 里：
+  - 轨道高 4 pt，已播放部分用强调色；圆点直径 12 pt；整行点击区域高 44 pt；
+  - 点击或拖动都能跳转，拖动中用本地值显示、松手时调 `seek`（保留 PB-1 的防抢回行为）；拖动时右侧时间跟着手指走；
+  - 无障碍：`accessibilityLabel("回放进度")`，`accessibilityValue` 读当前时间，`accessibilityAdjustableAction` 每次前后 5 秒。
+- 时间格式和等宽数字照旧。
+
+### 2.5 允许改动的路径
+- `Models/InterviewModels.swift`
+- `Services/SessionStore.swift`、`Services/SpeechInput.swift`、`Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/SpeechOutput.swift`
+- `ViewModels/InterviewCoach.swift`
+- `Views/InterviewView.swift`、`Views/HistoryView.swift`、`Views/SettingsView.swift`，新增 `Views/QuestionBankView.swift`
+- `Tests/`（可新增测试文件）
+- 新增文件后运行 `xcodegen generate`；`project.pbxproj` 只允许由它改动。不改 `project.yml`、`Support/`、`Resources/`。
+
+### 2.6 测试（`Tests/`）
+- 孤儿录音清理：被引用的不删；未引用但不到 24 小时的不删；未引用且超过 24 小时的删；修改时间缺失的不删。
+- `SessionStore.delete`：在临时目录里建一个会话和两段录音，删除后三个文件都不在；录音文件本来就不存在时不报错。（如果 `SessionStore` 的目录写死了，加一个可传入根目录的内部函数来测，不改对外行为。）
+- Markdown 导入解析：两道题；第一个 `## ` 之前的文字被忽略；空示范；和已有问题同名（大小写、空白不同）时覆盖；新题追加。
+- 下一题选择：追问优先；没有追问取题库下一题；题库用完用模型的题；两者都没有用备用题；题库为空时和原行为一致。
+- `InterviewExchange`、`CoachReview` 的旧 JSON（没有新字段）仍能解码；新字段能来回编码。
+- 现有 19 个测试保持通过。
+
+### 2.7 验证（全部要跑，结果写进完成报告）
+```
+cd /Users/fredcu/Project/InterviewSpeakingCoach
+xcodegen generate
+xcodebuild -project InterviewSpeakingCoach.xcodeproj -scheme InterviewSpeakingCoach-macOS -derivedDataPath ~/Project-work/isc-SA-C/dd.noindex test
+xcodebuild -project InterviewSpeakingCoach.xcodeproj -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -derivedDataPath ~/Project-work/isc-SA-C/dd.noindex build
+```
+- macOS 测试写明测试数和失败数；iOS 只编译。
+- 模拟器截图（复用 `Test - iPhone 18 Pro Max`，`3A6C7AAC-6E98-4124-8916-ADDA5437A7AA`，不新建、不 erase）：装 App 后，先在题库里加一道示范较长的题，切到非严格模式，截两张图：答题前示范展开、录音中示范展开（模拟器没有麦克风输入也可以，只看布局）。截图存到 `~/Project-work/isc-SA-C/`，报告写路径。用完 `xcrun simctl terminate 3A6C7AAC-6E98-4124-8916-ADDA5437A7AA net.icuai.interviewspeakingcoach.ios`。
+- 回放控件和删除功能需要已有录音，模拟器上做不到就写"未验证"，由 Fred 在 iPhone 上试。
+- 报告逐条写出：删除、孤儿清理、AAC 写入、出题顺序、示范显示和生成、回放控件分别在哪段代码（文件:行）。
+
+### 2.8 不做
+- 不转换已有的 `.caf`；不加"一键清空"；不做按岗位分组的题库。
+- 不改评分提示词、识别配置；不做 SA-B 后续的识别实验（已搁置）。
