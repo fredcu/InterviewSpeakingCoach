@@ -17,6 +17,7 @@ final class SpeechInput: ObservableObject {
     private var audioURL: URL?
     private var audioFileSink: AudioFileSink?
     private var finalMetrics: SpeechMetrics?
+    private var finalWords: [SpeechMetricWord] = []
     private var recognitionFinished = false
     private var finalResultContinuation: CheckedContinuation<SpeechMetrics?, Never>?
     private var finalResultTimeout: Task<Void, Never>?
@@ -42,6 +43,7 @@ final class SpeechInput: ObservableObject {
 
         transcript = ""
         finalMetrics = nil
+        finalWords = []
         recognitionFinished = false
         recognitionTask?.cancel()
         recognitionTask = nil
@@ -78,7 +80,8 @@ final class SpeechInput: ObservableObject {
                 SpeechMetricWord(word: $0.substring,
                                  timestamp: $0.timestamp,
                                  duration: $0.duration,
-                                 confidence: Double($0.confidence))
+                                 confidence: Double($0.confidence),
+                                 alternatives: $0.alternativeSubstrings)
             } : nil
             let metadata = isFinal ? result?.speechRecognitionMetadata : nil
             let speechDuration = metadata?.speechDuration
@@ -90,6 +93,7 @@ final class SpeechInput: ObservableObject {
                     self.finalMetrics = SpeechMetrics.calculate(words: words,
                                                                 speechDuration: speechDuration,
                                                                 averagePauseDuration: averagePauseDuration)
+                    self.finalWords = words
                     self.finishRecognitionWait()
                 } else if failed {
                     self.finishRecognitionWait()
@@ -151,7 +155,8 @@ final class SpeechInput: ObservableObject {
         let result = RecordedAnswer(transcript: transcript,
                                     recordingFilename: audioURL?.lastPathComponent,
                                     durationSeconds: max(0, duration),
-                                    metrics: metrics)
+                                    metrics: metrics,
+                                    words: finalWords)
         startedAt = nil
         audioURL = nil
         return result

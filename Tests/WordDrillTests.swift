@@ -1,0 +1,102 @@
+import XCTest
+@testable import InterviewSpeakingCoach
+
+final class WordDrillTests: XCTestCase {
+    func testWordAlignmentOutcomes() {
+        assert("think", "think", "think", .clear, heardAs: nil)
+        assert("Think.", "think", "think", .clear, heardAs: nil)
+        assert("think", "sink", "think", .missed, heardAs: "sink")
+        assert("I think so", "I sink so", "think", .missed, heardAs: "sink")
+        assert("I really think so", "I sink so", "think", .missed, heardAs: "sink")
+        assert("think about it", "sink about it", "think", .missed, heardAs: "sink")
+        assert("I think", "I sink", "think", .missed, heardAs: "sink")
+        assert("I think so", "I so", "think", .missed, heardAs: nil)
+        assert("I think so", "", "think", .missed, heardAs: nil)
+        assert("I think about it", "I think a bout it", "think", .clear, heardAs: nil)
+    }
+
+    func testConfidenceAndAlternatives() {
+        let uncertain = WordDrill.evaluate(word: "think",
+                                           targetText: "think",
+                                           transcript: "think",
+                                           words: [.init(word: "think", timestamp: 0, duration: 0.4, confidence: 0.3, alternatives: ["sink"])])
+        XCTAssertEqual(uncertain.result, .unclear)
+        XCTAssertEqual(uncertain.confidence, 0.3)
+        XCTAssertEqual(uncertain.alternatives, ["sink"])
+
+        let unavailable = WordDrill.evaluate(word: "think",
+                                             targetText: "think",
+                                             transcript: "think",
+                                             words: [.init(word: "think", timestamp: 0, duration: 0.4, confidence: 0)])
+        XCTAssertEqual(unavailable.result, .clear)
+        XCTAssertNil(unavailable.confidence)
+    }
+
+    func testTargetMissingIsAUsageMiss() {
+        XCTAssertEqual(WordDrill.evaluate(word: "think", targetText: "answer", transcript: "answer", words: []).result, .missed)
+    }
+
+    func testWordCardPromptIncludesRequiredRulesAndContext() {
+        let prompt = LLMClient.wordCardPrompt(word: "supplier", context: "I worked with suppliers.")
+        for text in ["supplier", "I worked with suppliers.", "Australian English (en-AU)", "stressIndex", "8–16 words", "Do not assess or comment on the user's pronunciation"] {
+            XCTAssertTrue(prompt.contains(text))
+        }
+    }
+
+    func testWordDrillPromptIncludesEveryInputAndLimit() {
+        let card = WordCard(ipa: "/θɪŋk/", syllables: ["think"], stressIndex: 0, tip: "词尾轻收", pitfall: "吞掉 k", examples: [])
+        let prompt = LLMClient.wordDrillFeedbackPrompt(word: "think",
+                                                       card: card,
+                                                       targetText: "I think so",
+                                                       transcript: "I sink so",
+                                                       result: .missed,
+                                                       heardAs: "sink",
+                                                       confidence: 0.3,
+                                                       alternatives: ["sink", "thing"],
+                                                       recentResults: [.clear, .missed, .missed, .missed])
+        for text in ["think", "I think so", "I sink so", "missed", "sink", "0.30", "thing", "clear, missed, missed, missed", "「标准音」「慢速」「对比」"] {
+            XCTAssertTrue(prompt.contains(text))
+        }
+        XCTAssertTrue(prompt.contains("你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。"))
+        XCTAssertTrue(prompt.contains("建议先听几遍标准音和对比，再录。"))
+        XCTAssertFalse(prompt.contains("如果最近五次"))
+
+        let withoutSuggestion = LLMClient.wordDrillFeedbackPrompt(word: "think", card: nil,
+                                                                  targetText: "think", transcript: "sink",
+                                                                  result: .missed, heardAs: "sink", confidence: nil,
+                                                                  alternatives: [], recentResults: [.clear, .missed, .clear, .missed, .clear])
+        XCTAssertTrue(withoutSuggestion.contains("最近五次结果：clear, missed, clear, missed, clear"))
+        XCTAssertFalse(withoutSuggestion.contains("建议先听几遍标准音和对比，再录"))
+    }
+
+    func testWordCardParsingAndValidation() throws {
+        let valid = #"{"ipa":"/səˈplaɪər/","syllables":["sup","pli","er"],"stressIndex":1,"tip":"注意重音","pitfall":"吞掉词尾","examples":["I worked with a supplier to improve planning in my last role.","This sentence does not include the target word.","I worked with a supplier to improve stock planning across busy teams."]}"#
+        let card = try LLMClient.parseWordCard("```json\n\(valid)\n```", for: "supplier")
+        XCTAssertEqual(card.syllables, ["sup", "pli", "er"])
+        XCTAssertEqual(card.stressIndex, 1)
+        XCTAssertEqual(card.examples.count, 2)
+
+        let mismatch = WordCard(ipa: "/x/", syllables: ["wrong"], stressIndex: 0, tip: String(repeating: "提示", count: 45), pitfall: nil, examples: ["No target here."])
+        let checked = try XCTUnwrap(WordCard.validated(mismatch, for: "supplier"))
+        XCTAssertEqual(checked.syllables, [])
+        XCTAssertEqual(checked.stressIndex, 0)
+        XCTAssertEqual(checked.tip.count, 80)
+        XCTAssertEqual(checked.examples, [])
+
+        let badStress = WordCard(ipa: "/x/", syllables: ["supplier"], stressIndex: 2, tip: "", pitfall: nil, examples: [])
+        XCTAssertEqual(WordCard.validated(badStress, for: "supplier")?.syllables, [])
+        XCTAssertThrowsError(try LLMClient.parseWordCard(#"{"ipa":"","syllables":[],"stressIndex":0,"tip":"","examples":[]}"#, for: "supplier"))
+    }
+
+    private func assert(_ target: String,
+                        _ transcript: String,
+                        _ word: String,
+                        _ result: DrillResult,
+                        heardAs: String?,
+                        file: StaticString = #filePath,
+                        line: UInt = #line) {
+        let outcome = WordDrill.evaluate(word: word, targetText: target, transcript: transcript, words: [])
+        XCTAssertEqual(outcome.result, result, file: file, line: line)
+        XCTAssertEqual(outcome.heardAs, heardAs, file: file, line: line)
+    }
+}

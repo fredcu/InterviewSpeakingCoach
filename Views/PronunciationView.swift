@@ -3,9 +3,34 @@ import SwiftUI
 struct PronunciationView: View {
     @ObservedObject var coach: PronunciationCoach
     @ObservedObject var interviewCoach: InterviewCoach
+    @ObservedObject var wordDrillCoach: WordDrillCoach
+    @Binding var selectedSection: Int
     @State private var playbackError: String?
+    @State private var addedSentenceAttempts: Set<UUID> = []
 
     var body: some View {
+        VStack(spacing: 0) {
+            Picker("发音练习", selection: $selectedSection) {
+                Text("单词").tag(0)
+                Text("句子").tag(1)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+
+            if selectedSection == 0 {
+                WordDrillView(coach: wordDrillCoach)
+            } else {
+                sentenceContent
+            }
+        }
+        .navigationTitle("发音练习")
+        .onAppear { coach.refreshSentenceIfNeeded() }
+        .onChange(of: selectedSection) { _, _ in coach.audio.stopSpeaking() }
+        .onDisappear { coach.audio.stopSpeaking() }
+    }
+
+    private var sentenceContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text(coach.sentence.text)
@@ -80,9 +105,6 @@ struct PronunciationView: View {
             .frame(maxWidth: 850)
             .frame(maxWidth: .infinity)
         }
-        .navigationTitle("发音练习")
-        .onAppear { coach.refreshSentenceIfNeeded() }
-        .onDisappear { coach.audio.stopSpeaking() }
     }
 
     private func attemptCard(_ attempt: PronunciationAttempt, number: Int) -> some View {
@@ -94,8 +116,19 @@ struct PronunciationView: View {
             Text("目标词对比")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text(comparisonText(for: attempt))
+            Text(pronunciationComparisonText(for: attempt.wordMatches))
                 .textSelection(.enabled)
+
+            if !attempt.mismatchedWords.isEmpty {
+                Button("练习没对上的词") {
+                    wordDrillCoach.addSentenceWords(attempt.mismatchedWords,
+                                                    sentence: attempt.target,
+                                                    question: coach.sentence.sourceQuestion)
+                    addedSentenceAttempts.insert(attempt.id)
+                }
+                .buttonStyle(.borderless)
+                .disabled(addedSentenceAttempts.contains(attempt.id))
+            }
 
             HStack(spacing: 10) {
                 Text(attempt.metrics.map { "\($0.wordsPerMinute) WPM" } ?? "WPM 不可用")
@@ -143,16 +176,6 @@ struct PronunciationView: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
     }
 
-    private func comparisonText(for attempt: PronunciationAttempt) -> AttributedString {
-        var result = AttributedString()
-        for (index, match) in attempt.wordMatches.enumerated() {
-            var word = AttributedString(match.word + (index == attempt.wordMatches.count - 1 ? "" : " "))
-            if !match.matches { word.foregroundColor = .orange }
-            result += word
-        }
-        return result
-    }
-
     private func unclearWordsText(for attempt: PronunciationAttempt) -> String {
         guard let metrics = attempt.metrics else { return "识别不清不可用" }
         if metrics.lowConfidenceWords.isEmpty {
@@ -163,4 +186,14 @@ struct PronunciationView: View {
         }.joined(separator: "、")
         return "识别不清：\(words)"
     }
+}
+
+func pronunciationComparisonText(for matches: [PronunciationWordMatch]) -> AttributedString {
+    var result = AttributedString()
+    for (index, match) in matches.enumerated() {
+        var word = AttributedString(match.word + (index == matches.count - 1 ? "" : " "))
+        if !match.matches { word.foregroundColor = .orange }
+        result += word
+    }
+    return result
 }

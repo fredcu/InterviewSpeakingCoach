@@ -225,6 +225,7 @@ struct RecordedAnswer {
     var recordingFilename: String?
     var durationSeconds: Double
     var metrics: SpeechMetrics? = nil
+    var words: [SpeechMetricWord] = []
     var modelAnswer: String? = nil
     var modelAnswerSource: ModelAnswerSource? = nil
     var modelAnswerShown: Bool? = nil

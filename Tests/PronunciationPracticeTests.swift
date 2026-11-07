@@ -149,6 +149,12 @@ final class MicrophoneOwnershipTests: XCTestCase {
             coach.releaseMicrophone(for: .pronunciation)
             XCTAssertEqual(coach.microphoneOwner, .interview)
             coach.releaseMicrophone(for: .interview)
+            XCTAssertTrue(coach.acquireMicrophone(for: .pronunciation))
+            XCTAssertFalse(coach.acquireMicrophone(for: .wordDrill))
+            coach.releaseMicrophone(for: .pronunciation)
+            XCTAssertTrue(coach.acquireMicrophone(for: .wordDrill))
+            XCTAssertFalse(coach.acquireMicrophone(for: .interview))
+            coach.releaseMicrophone(for: .wordDrill)
             XCTAssertNil(coach.microphoneOwner)
         }
     }

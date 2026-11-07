@@ -77,15 +77,21 @@ enum PronunciationPractice {
 
     static func compare(target: String, transcript: String) -> [PronunciationWordMatch] {
         let targetWords = tokens(in: target)
-        let spokenWords = tokens(in: transcript)
+        let aligned = alignedTranscriptIndices(targetWords: targetWords.map(\.normalized),
+                                               spokenWords: tokens(in: transcript).map(\.normalized))
+        return targetWords.enumerated().map { index, word in
+            PronunciationWordMatch(word: word.original, matches: aligned[index] != nil)
+        }
+    }
+
+    static func alignedTranscriptIndices(targetWords: [String], spokenWords: [String]) -> [Int?] {
         let rows = targetWords.count + 1
         let columns = spokenWords.count + 1
         var lengths = Array(repeating: Array(repeating: 0, count: columns), count: rows)
-
         if !targetWords.isEmpty && !spokenWords.isEmpty {
             for row in 1..<rows {
                 for column in 1..<columns {
-                    if targetWords[row - 1].normalized == spokenWords[column - 1].normalized {
+                    if targetWords[row - 1] == spokenWords[column - 1] {
                         lengths[row][column] = lengths[row - 1][column - 1] + 1
                     } else {
                         lengths[row][column] = max(lengths[row - 1][column], lengths[row][column - 1])
@@ -94,12 +100,12 @@ enum PronunciationPractice {
             }
         }
 
-        var matched = Array(repeating: false, count: targetWords.count)
+        var matches = Array<Int?>(repeating: nil, count: targetWords.count)
         var row = targetWords.count
         var column = spokenWords.count
         while row > 0 && column > 0 {
-            if targetWords[row - 1].normalized == spokenWords[column - 1].normalized {
-                matched[row - 1] = true
+            if targetWords[row - 1] == spokenWords[column - 1] {
+                matches[row - 1] = column - 1
                 row -= 1
                 column -= 1
             } else if lengths[row - 1][column] >= lengths[row][column - 1] {
@@ -108,12 +114,7 @@ enum PronunciationPractice {
                 column -= 1
             }
         }
-
-        var result: [PronunciationWordMatch] = []
-        for index in targetWords.indices {
-            result.append(PronunciationWordMatch(word: targetWords[index].original, matches: matched[index]))
-        }
-        return result
+        return matches
     }
 
     private static func isAbbreviation(at index: String.Index, in text: String) -> Bool {
@@ -122,7 +123,7 @@ enum PronunciationPractice {
         return token == "mr" || token == "dr" || token.hasSuffix("e.g") || token.hasSuffix("i.e")
     }
 
-    private static func tokens(in text: String) -> [(original: String, normalized: String)] {
+    static func tokens(in text: String) -> [(original: String, normalized: String)] {
         var result: [(original: String, normalized: String)] = []
         for part in text.split(whereSeparator: \.isWhitespace) {
             let original = String(part)

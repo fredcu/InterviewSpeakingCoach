@@ -3,7 +3,9 @@ import SwiftUI
 struct WeakPointsView: View {
     let sessions: [InterviewSession]
     @ObservedObject var coach: InterviewCoach
+    @ObservedObject var wordDrillCoach: WordDrillCoach
     let onPracticeQuestion: (String) -> Void
+    let onPracticeWord: (String, WordOrigin?) -> Void
     @AppStorage("weakPointRange") private var selectedRange = WeakPointRange.last30Days.rawValue
 
     private var range: WeakPointRange { WeakPointRange(rawValue: selectedRange) ?? .last30Days }
@@ -46,6 +48,11 @@ struct WeakPointsView: View {
                                 Text(item.word)
                                 Spacer()
                                 Text("\(item.count) 次").foregroundStyle(.secondary)
+                                Button(wordDrillCoach.hasWord(item.word) ? "继续练" : "练习") {
+                                    let origin = wordDrillCoach.list.latestOrigin(for: item.word, in: sessions)
+                                    onPracticeWord(item.word, origin)
+                                }
+                                .buttonStyle(.borderless)
                             }
                         }
                     }

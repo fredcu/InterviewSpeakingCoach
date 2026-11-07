@@ -5,6 +5,7 @@ struct SpeechMetricWord: Equatable, Sendable {
     let timestamp: Double
     let duration: Double
     let confidence: Double
+    var alternatives: [String] = []
 }
 
 struct LongPause: Codable, Equatable, Sendable {
@@ -16,6 +17,7 @@ struct LowConfidenceWord: Codable, Equatable, Sendable {
     let word: String
     let confidence: Double
     let timestamp: Double
+    var duration: Double? = nil
 }
 
 struct SpeechMetrics: Codable, Equatable, Sendable {
@@ -48,7 +50,8 @@ struct SpeechMetrics: Codable, Equatable, Sendable {
             word.confidence < lowConfidenceThreshold
                 ? LowConfidenceWord(word: word.word,
                                    confidence: word.confidence,
-                                   timestamp: word.timestamp)
+                                   timestamp: word.timestamp,
+                                   duration: word.duration)
                 : nil
         }
 

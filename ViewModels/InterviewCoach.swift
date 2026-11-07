@@ -4,6 +4,7 @@ import Combine
 enum MicrophoneOwner: Equatable {
     case interview
     case pronunciation
+    case wordDrill
 }
 
 @MainActor

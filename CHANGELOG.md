@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Renamed the app to Interview & Speaking Coach and added the new question-and-answer icon.
+- Added a word pronunciation drill with saved practice history, recognition results, and audio comparison.
 
 ## 0.2.0 — Native source project
 

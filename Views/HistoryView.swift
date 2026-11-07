@@ -2,7 +2,9 @@ import SwiftUI
 
 struct HistoryView: View {
     @ObservedObject var coach: InterviewCoach
+    @ObservedObject var wordDrillCoach: WordDrillCoach
     let onPracticeQuestion: (String) -> Void
+    let onPracticeWord: (String, WordOrigin?) -> Void
     @State private var items: [InterviewSession] = []
     @State private var selectedForDeletion: InterviewSession?
     @State private var confirmingDeletion = false
@@ -15,7 +17,11 @@ struct HistoryView: View {
                                        description: Text("完成一轮面试后，录音和反馈会保存在本机。"))
             } else {
                 NavigationLink {
-                    WeakPointsView(sessions: items, coach: coach, onPracticeQuestion: onPracticeQuestion)
+                    WeakPointsView(sessions: items,
+                                   coach: coach,
+                                   wordDrillCoach: wordDrillCoach,
+                                   onPracticeQuestion: onPracticeQuestion,
+                                   onPracticeWord: onPracticeWord)
                 } label: {
                     Label("弱项汇总", systemImage: "chart.bar.doc.horizontal")
                 }
@@ -116,11 +122,14 @@ private struct SessionDetailView: View {
                 let prefixes = InterviewAnswerNumbering.prefixes(for: session.exchanges)
                 ForEach(Array(session.exchanges.indices.reversed()), id: \.self) { index in
                     let exchange = session.exchanges[index]
-                    ExchangeCard(titlePrefix: prefixes[index], exchange: exchange, audio: player) {
-                        guard let filename = exchange.recordingFilename else { return }
-                        do { try player.playRecorded(filename) }
-                        catch { errorMessage = error.localizedDescription }
-                    }
+                    ExchangeCard(titlePrefix: prefixes[index],
+                                 exchange: exchange,
+                                 audio: player,
+                                 replay: {
+                                     guard let filename = exchange.recordingFilename else { return }
+                                     do { try player.playRecorded(filename) }
+                                     catch { errorMessage = error.localizedDescription }
+                                 })
                 }
             }
             .padding(18)

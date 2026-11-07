@@ -18,7 +18,7 @@ final class SpeechMetricsTests: XCTestCase {
         ], speechDuration: 1, averagePauseDuration: 0.2)
 
         XCTAssertEqual(metrics?.lowConfidenceWords, [
-            LowConfidenceWord(word: "supplier", confidence: 0.31, timestamp: 0)
+            LowConfidenceWord(word: "supplier", confidence: 0.31, timestamp: 0, duration: 0.4)
         ])
         XCTAssertEqual(metrics?.averagePauseSeconds, 0.2)
     }
@@ -108,6 +108,11 @@ final class SpeechAssessmentDecodingTests: XCTestCase {
         XCTAssertNil(review.grammarIssues)
     }
 
+    func testLowConfidenceWordDecodesWithoutNewDuration() throws {
+        let word = try JSONDecoder().decode(LowConfidenceWord.self, from: Data(#"{"word":"supplier","confidence":0.3,"timestamp":1.2}"#.utf8))
+        XCTAssertNil(word.duration)
+    }
+
     func testUnknownGrammarIssueTypeDecodesAsOther() throws {
         let review = try JSONDecoder().decode(CoachReview.self, from: Data(#"""
         {"grammarIssues":[{"quote":"an issue","correction":"a fix","type":"future_type"}]}
@@ -157,5 +162,19 @@ final class PlaybackValueTests: XCTestCase {
     func testPlaybackSeekClamping() {
         XCTAssertEqual(SpeechOutput.clampedTime(-1, duration: 10), 0)
         XCTAssertEqual(SpeechOutput.clampedTime(12, duration: 10), 10)
+    }
+
+    func testPlaybackSegmentClamping() {
+        XCTAssertEqual(SpeechOutput.clampedSegment(from: -1, to: 15, duration: 10), 0...10)
+        XCTAssertNil(SpeechOutput.clampedSegment(from: 8, to: 7, duration: 10))
+    }
+
+    func testAustralianVoiceSelectionPrefersQualityAndLanguage() {
+        let candidates = [SpeechVoiceCandidate(language: "en-AU", quality: 1),
+                          SpeechVoiceCandidate(language: "en-US", quality: 3),
+                          SpeechVoiceCandidate(language: "en-AU", quality: 2),
+                          SpeechVoiceCandidate(language: "en-AU", quality: 3)]
+        XCTAssertEqual(SpeechOutput.bestAustralianVoiceIndex(from: candidates), 3)
+        XCTAssertNil(SpeechOutput.bestAustralianVoiceIndex(from: [SpeechVoiceCandidate(language: "en-US", quality: 3)]))
     }
 }

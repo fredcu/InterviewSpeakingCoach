@@ -84,6 +84,97 @@ struct LLMClient {
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    func wordCard(word: String, context: String?) async throws -> WordCard {
+        let raw = try await complete(system: PromptLibrary.system(job: configuration),
+                                     user: Self.wordCardPrompt(word: word, context: context))
+        return try Self.parseWordCard(raw, for: word)
+    }
+
+    func wordDrillFeedback(word: String,
+                           card: WordCard?,
+                           targetText: String,
+                           transcript: String,
+                           result: DrillResult,
+                           heardAs: String?,
+                           confidence: Double?,
+                           alternatives: [String],
+                           recentResults: [DrillResult]) async throws -> String {
+        guard result != .clear else { return "" }
+        return try await complete(system: PromptLibrary.system(job: configuration),
+                                  user: Self.wordDrillFeedbackPrompt(word: word,
+                                                                     card: card,
+                                                                     targetText: targetText,
+                                                                     transcript: transcript,
+                                                                     result: result,
+                                                                     heardAs: heardAs,
+                                                                     confidence: confidence,
+                                                                     alternatives: alternatives,
+                                                                     recentResults: recentResults))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    static func wordCardPrompt(word: String, context: String?) -> String {
+        let source = context?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let contextText = source.flatMap { $0.isEmpty ? nil : $0 } ?? "（空）"
+        return """
+        Create one cached study card for the English word: \(word)
+        Context sentence (may be empty; use only to tailor examples): \(contextText)
+
+        Follow these rules:
+        - Output only one JSON object with exactly these fields: "ipa", "syllables", "stressIndex", "tip", "pitfall", "examples".
+        - Give the IPA for Australian English (en-AU).
+        - Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.
+        - Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.
+        - Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.
+        - Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.
+        - Do not assess or comment on the user's pronunciation.
+        """
+    }
+
+    static func parseWordCard(_ response: String, for word: String) throws -> WordCard {
+        guard let object = PromptLibrary.extractJSONObject(response),
+              let data = object.data(using: .utf8),
+              let card = try? JSONDecoder().decode(WordCard.self, from: data),
+              let checked = WordCard.validated(card, for: word) else {
+            throw LLMError.malformedResponse
+        }
+        return checked
+    }
+
+    static func wordDrillFeedbackPrompt(word: String,
+                                        card: WordCard?,
+                                        targetText: String,
+                                        transcript: String,
+                                        result: DrillResult,
+                                        heardAs: String?,
+                                        confidence: Double?,
+                                        alternatives: [String],
+                                        recentResults: [DrillResult]) -> String {
+        let cardText = card.map {
+            "IPA: \($0.ipa); syllables: \($0.syllables.joined(separator: "·")); stressIndex: \($0.stressIndex); tip: \($0.tip); pitfall: \($0.pitfall ?? "无")"
+        } ?? "无"
+        let confidenceText = confidence.map { String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0) } ?? "不可用"
+        let missedSuggestion = recentResults.filter { $0 == .missed }.count >= 3
+            ? "建议先听几遍标准音和对比，再录。\n"
+            : ""
+        return """
+        目标词：\(word)
+        词卡：\(cardText)
+        目标文本：\(targetText)
+        语音识别转写：\(transcript.isEmpty ? "（空）" : transcript)
+        识别结果：\(result.rawValue)
+        识别器听成：\(heardAs ?? "无")
+        置信度：\(confidenceText)
+        识别器备选：\(alternatives.isEmpty ? "无" : alternatives.joined(separator: ", "))
+        最近五次结果：\(recentResults.isEmpty ? "无" : recentResults.map(\.rawValue).joined(separator: ", "))
+
+        只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。
+        你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。
+        \(missedSuggestion)
+        只输出中文纯文本，不用 Markdown。
+        """
+    }
+
     static func pronunciationFeedbackPrompt(target: String,
                                             transcript: String,
                                             mismatchedWords: [String],

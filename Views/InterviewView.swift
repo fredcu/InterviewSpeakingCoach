@@ -3,6 +3,7 @@ import SwiftUI
 struct InterviewView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
+    var onPracticeUnclearWords: ((InterviewExchange) -> Void)? = nil
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingPicker = false
     @State private var bank: [QuestionBankItem] = []
@@ -277,7 +278,8 @@ struct InterviewView: View {
                     ExchangeCard(titlePrefix: prefixes[index],
                                  exchange: exchange,
                                  audio: coach.audio,
-                                 replay: { coach.replay(exchange) })
+                                 replay: { coach.replay(exchange) },
+                                 onPracticeUnclearWords: { onPracticeUnclearWords?(exchange) })
                 }
             }
         }
@@ -313,6 +315,13 @@ struct ExchangeCard: View {
     let exchange: InterviewExchange
     @ObservedObject var audio: SpeechOutput
     let replay: () -> Void
+    var onPracticeUnclearWords: (() -> Void)? = nil
+
+    private var hasPracticeableWords: Bool {
+        exchange.metrics?.lowConfidenceWords.contains {
+            PracticeWordList.validationError(for: $0.word) == nil && !PracticeWordList.isFunctionWord($0.word)
+        } == true
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -353,10 +362,17 @@ struct ExchangeCard: View {
                 if let metrics = exchange.metrics,
                    metrics.averageConfidence > 0,
                    !metrics.lowConfidenceWords.isEmpty {
-                    Text("识别不清：" + metrics.lowConfidenceWords.map {
-                        "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
-                    }.joined(separator: "、"))
-                        .font(.subheadline)
+                    HStack {
+                        Text("识别不清：" + metrics.lowConfidenceWords.map {
+                            "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
+                        }.joined(separator: "、"))
+                            .font(.subheadline)
+                        Spacer(minLength: 4)
+                        if hasPracticeableWords, let onPracticeUnclearWords {
+                            Button("练习这些词", action: onPracticeUnclearWords)
+                                .buttonStyle(.borderless)
+                        }
+                    }
                 }
                 if let metrics = exchange.metrics, !metrics.longPauses.isEmpty {
                     Text("长停顿：\(metrics.longPauses.count) 次")
