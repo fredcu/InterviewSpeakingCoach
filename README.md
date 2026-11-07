@@ -1,4 +1,4 @@
-# Interview Speaking Coach — Native SwiftUI MVP v0.2
+# Interview & Speaking Coach — Native SwiftUI MVP v0.2
 
 **macOS + iPhone 双平台 Xcode 源代码工程（可继续开发）**，用于真实英语面试口语练习；非浏览器 App，也不依赖旧 Streamlit 版运行。
 

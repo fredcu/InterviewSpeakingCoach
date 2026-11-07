@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Renamed the app to Interview & Speaking Coach and added the new question-and-answer icon.
+
 ## 0.2.0 — Native source project
 
 - Rebuilt UI in shared SwiftUI for macOS and iOS with two runnable Xcode targets.
