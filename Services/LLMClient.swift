@@ -85,9 +85,24 @@ struct LLMClient {
     }
 
     func wordCard(word: String, context: String?) async throws -> WordCard {
-        let raw = try await complete(system: PromptLibrary.system(job: configuration),
-                                     user: Self.wordCardPrompt(word: word, context: context))
-        return try Self.parseWordCard(raw, for: word)
+        let system = PromptLibrary.system(job: configuration)
+        let user = Self.wordCardPrompt(word: word, context: context)
+        return try await Self.wordCard(word: word) {
+            try await complete(system: system, user: user)
+        }
+    }
+
+    static func wordCard(word: String, request: () async throws -> String) async throws -> WordCard {
+        for attempt in 0..<2 {
+            do {
+                return try parseWordCard(await request(), for: word)
+            } catch LLMError.malformedResponse where attempt == 0 {
+                continue
+            } catch LLMError.emptyResponse where attempt == 0 {
+                continue
+            }
+        }
+        throw LLMError.malformedResponse
     }
 
     func wordDrillFeedback(word: String,
@@ -122,6 +137,7 @@ struct LLMClient {
 
         Follow these rules:
         - Output only one JSON object with exactly these fields: "ipa", "syllables", "stressIndex", "tip", "pitfall", "examples".
+        - "syllables" must be an array of strings, e.g. ["re","plen","ish","ment"]; "stressIndex" is an integer.
         - Give the IPA for Australian English (en-AU).
         - Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.
         - Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.

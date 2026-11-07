@@ -38,7 +38,7 @@ final class WordDrillTests: XCTestCase {
 
     func testWordCardPromptIncludesRequiredRulesAndContext() {
         let prompt = LLMClient.wordCardPrompt(word: "supplier", context: "I worked with suppliers.")
-        for text in ["supplier", "I worked with suppliers.", "Australian English (en-AU)", "stressIndex", "8–16 words", "Do not assess or comment on the user's pronunciation"] {
+        for text in ["supplier", "I worked with suppliers.", "Australian English (en-AU)", "stressIndex", "\"syllables\" must be an array of strings", "8–16 words", "Do not assess or comment on the user's pronunciation"] {
             XCTAssertTrue(prompt.contains(text))
         }
     }
@@ -86,6 +86,108 @@ final class WordDrillTests: XCTestCase {
         let badStress = WordCard(ipa: "/x/", syllables: ["supplier"], stressIndex: 2, tip: "", pitfall: nil, examples: [])
         XCTAssertEqual(WordCard.validated(badStress, for: "supplier")?.syllables, [])
         XCTAssertThrowsError(try LLMClient.parseWordCard(#"{"ipa":"","syllables":[],"stressIndex":0,"tip":"","examples":[]}"#, for: "supplier"))
+    }
+
+    func testWordCardParsesTheLoggedHealthResponse() throws {
+        let response = """
+        ```json
+        {
+          "ipa": "/helθ/",
+          "syllables": "health",
+          "stressIndex": 0,
+          "tip": "注意结尾的 /θ/ 音，舌尖要轻轻抵住上齿背，并吹气。",
+          "pitfall": "避免发成 'hell' 或 'helt'。",
+          "examples": [
+            "We need to maintain optimal stock health to ensure high product availability.",
+            "Monitoring inventory health is crucial for our supply chain performance."
+          ]
+        }
+        ```
+        """
+        let card = try LLMClient.parseWordCard(response, for: "health")
+        XCTAssertEqual(card.ipa, "/helθ/")
+        XCTAssertEqual(card.syllables, ["health"])
+        XCTAssertEqual(card.stressIndex, 0)
+        XCTAssertNotNil(card.pitfall)
+        XCTAssertEqual(card.examples.count, 2)
+    }
+
+    func testWordCardAcceptsArraySyllablesStringStressAndMissingPitfall() throws {
+        let response = #"{"ipa":"/ɹɪˈplenɪʃmənt/","syllables":["re","plen","ish","ment"],"stressIndex":"1","tip":"注意重音","examples":"I improved replenishment planning in my last role."}"#
+        let card = try LLMClient.parseWordCard(response, for: "replenishment")
+        XCTAssertEqual(card.syllables, ["re", "plen", "ish", "ment"])
+        XCTAssertEqual(card.stressIndex, 1)
+        XCTAssertNil(card.pitfall)
+        XCTAssertEqual(card.examples, ["I improved replenishment planning in my last role."])
+    }
+
+    func testWordCardDefaultsOptionalFieldsAndKeepsEncodingFormat() throws {
+        let card = try LLMClient.parseWordCard(#"{"ipa":"/helθ/","syllables":"health"}"#, for: "health")
+        XCTAssertEqual(card.stressIndex, 0)
+        XCTAssertEqual(card.tip, "")
+        XCTAssertNil(card.pitfall)
+        XCTAssertEqual(card.examples, [])
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(card)) as? [String: Any])
+        XCTAssertTrue(object["syllables"] is [String])
+        XCTAssertEqual(object["stressIndex"] as? Int, 0)
+    }
+
+    func testWordCardSyllableStringSplitsOnSupportedSeparators() throws {
+        for (value, expected) in [("re·plen·ish·ment", ["re", "plen", "ish", "ment"]),
+                                  ("re-plen-ish-ment", ["re", "plen", "ish", "ment"]),
+                                  ("re/plen/ish/ment", ["re", "plen", "ish", "ment"]),
+                                  ("re plen ish ment", ["re", "plen", "ish", "ment"])] {
+            let json = #"{"ipa":"/x/","syllables":"\#(value)","tip":""}"#
+            XCTAssertEqual(try LLMClient.parseWordCard(json, for: "replenishment").syllables, expected)
+        }
+    }
+
+    func testWordCardRequiresIPA() {
+        XCTAssertThrowsError(try LLMClient.parseWordCard(#"{"syllables":"health"}"#, for: "health"))
+    }
+
+    func testWordCardRetriesMalformedOrEmptyResponseExactlyOnce() async throws {
+        let valid = #"{"ipa":"/helθ/","syllables":"health"}"#
+        for malformed in [false, true] {
+            var calls = 0
+            let card = try await LLMClient.wordCard(word: "health") {
+                calls += 1
+                if calls == 1 {
+                    if malformed { throw LLMError.malformedResponse }
+                    throw LLMError.emptyResponse
+                }
+                return valid
+            }
+            XCTAssertEqual(calls, 2)
+            XCTAssertEqual(card.syllables, ["health"])
+        }
+
+        var calls = 0
+        do {
+            _ = try await LLMClient.wordCard(word: "health") {
+                calls += 1
+                if calls == 1 { throw LLMError.emptyResponse }
+                throw LLMError.malformedResponse
+            }
+            XCTFail("Expected the second malformed response to fail")
+        } catch LLMError.malformedResponse {
+            XCTAssertEqual(calls, 2)
+        }
+    }
+
+    func testWordCardDoesNotRetryOtherErrors() async {
+        var calls = 0
+        do {
+            _ = try await LLMClient.wordCard(word: "health") {
+                calls += 1
+                throw LLMError.serverError("unavailable")
+            }
+            XCTFail("Expected server error")
+        } catch LLMError.serverError {
+            XCTAssertEqual(calls, 1)
+        } catch {
+            XCTFail("Unexpected error: \(error)")
+        }
     }
 
     private func assert(_ target: String,

@@ -29,6 +29,53 @@ struct WordCard: Codable, Equatable {
     var pitfall: String?
     var examples: [String]
 
+    init(ipa: String, syllables: [String], stressIndex: Int, tip: String, pitfall: String?, examples: [String]) {
+        self.ipa = ipa
+        self.syllables = syllables
+        self.stressIndex = stressIndex
+        self.tip = tip
+        self.pitfall = pitfall
+        self.examples = examples
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case ipa, syllables, stressIndex, tip, pitfall, examples
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        ipa = try values.decode(String.self, forKey: .ipa)
+
+        if let value = try? values.decode([String].self, forKey: .syllables) {
+            syllables = value
+        } else if let value = try? values.decode(String.self, forKey: .syllables) {
+            let hasSeparator = value.contains { $0.isWhitespace || $0 == "·" || $0 == "-" || $0 == "/" }
+            syllables = hasSeparator
+                ? value.split { $0.isWhitespace || $0 == "·" || $0 == "-" || $0 == "/" }.map(String.init)
+                : [value]
+        } else {
+            syllables = []
+        }
+
+        if let value = try? values.decode(Int.self, forKey: .stressIndex) {
+            stressIndex = value
+        } else if let value = try? values.decode(String.self, forKey: .stressIndex), let index = Int(value) {
+            stressIndex = index
+        } else {
+            stressIndex = 0
+        }
+
+        tip = (try? values.decode(String.self, forKey: .tip)) ?? ""
+        pitfall = try values.decodeIfPresent(String.self, forKey: .pitfall)
+        if let value = try? values.decode([String].self, forKey: .examples) {
+            examples = value
+        } else if let value = try? values.decode(String.self, forKey: .examples) {
+            examples = [value]
+        } else {
+            examples = []
+        }
+    }
+
     static func validated(_ card: WordCard, for word: String) -> WordCard? {
         let ipa = card.ipa.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !ipa.isEmpty, ipa.count <= 60 else { return nil }

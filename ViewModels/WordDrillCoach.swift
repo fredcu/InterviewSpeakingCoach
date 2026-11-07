@@ -34,7 +34,12 @@ final class WordDrillCoach: ObservableObject {
     var audio: SpeechOutput { interviewCoach.audio }
     var microphoneOwner: MicrophoneOwner? { interviewCoach.microphoneOwner }
 
-    init(settings: AppSettings, interviewCoach: InterviewCoach, root: URL = PracticeWordStore.documentsDirectory()) {
+    init(settings: AppSettings,
+         interviewCoach: InterviewCoach,
+         root: URL = PracticeWordStore.documentsDirectory(),
+         sessionRoot: URL? = nil,
+         defaults: UserDefaults = .standard,
+         now: Date = Date()) {
         self.settings = settings
         self.interviewCoach = interviewCoach
         self.root = root
@@ -46,6 +51,21 @@ final class WordDrillCoach: ObservableObject {
             list = PracticeWordList()
             storageError = error.localizedDescription
         }
+        let sessions = sessionRoot.map { SessionStore.loadAll(in: $0) } ?? SessionStore.loadAll()
+        backfillInterviewWords(sessions: sessions, defaults: defaults, now: now)
+    }
+
+    private func backfillInterviewWords(sessions: [InterviewSession], defaults: UserDefaults, now: Date) {
+        let key = "wordDrillBackfillDone"
+        guard !defaults.bool(forKey: key),
+              let since = WeakPointRange.last30Days.since(now: now) else { return }
+        for session in sessions where session.startedAt >= since {
+            for exchange in session.exchanges {
+                addInterviewWords(from: exchange)
+            }
+        }
+        guard storageError == nil else { return }
+        defaults.set(true, forKey: key)
     }
 
     var dueCount: Int { list.words.filter { $0.isDue }.count }

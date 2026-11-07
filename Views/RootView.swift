@@ -62,6 +62,12 @@ struct RootView: View {
         #if os(macOS)
         .frame(minWidth: 760, minHeight: 600)
         #endif
+        .onChange(of: coach.session?.exchanges.last?.id) { oldID, newID in
+            guard oldID != newID,
+                  let exchange = coach.session?.exchanges.last,
+                  exchange.metrics != nil else { return }
+            _ = wordDrillCoach.addInterviewWords(from: exchange)
+        }
     }
 
     private func openWordDrill(_ key: String) {
