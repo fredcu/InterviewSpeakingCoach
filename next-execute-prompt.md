@@ -206,6 +206,8 @@ iOS 模拟器不支持 MLX（没有可用的 Metal GPU 路径），所以不要�
 
 ## 5. 审核方备注（执行端不用管）
 - **OD-1 预案（OD-0 阶段 B 出结果后再写规格）**，Fred 2026-11-09 要求：设置里有候选模型列表供选择，也允许用户导入 Hugging Face 的模型。
+  - **规则 1，模型不打包进 App**（Fred 2026-11-09）：安装包只含代码，不含任何模型权重。端侧功能默认关闭，用户在列表里选中模型并点「下载」才下载。下载前显示大小，检查剩余存储和设备内存，不够就不让下；蜂窝网络下载前要确认。模型放 Application Support，不进备份，用户可随时删除。
+  - **规则 2，只用 MLX 格式**（Fred 2026-11-09）：端侧模型一律是 MLX 版，通过 `mlx-swift-lm` 加载，来源是 Hugging Face（`mlx-community` 等）。不支持 GGUF / llama.cpp，不引入第二套推理库。唯一例外是 Apple Foundation Models：系统自带、不下载，只在系统支持时作为备选出现。
   - 列表：代码里一份静态目录，只放通过合格线的模型（repo id、显示名、下载大小、最低内存）；下载、进度、删除、选用。
   - 导入：输入 `owner/repo`，先请求 `https://huggingface.co/api/models/<id>` 看文件清单和大小。必须是 MLX 格式（`config.json`、`*.safetensors`、tokenizer 文件齐全）；`model_type` 要在所链接的 `mlx-swift-lm` 版本支持范围内；需要登录的受限仓库不支持；总大小超过内存门槛直接拒绝（iOS 因内存超限被系统杀掉无法捕获，所以必须在下载前拦）。只允许 `huggingface.co` 的 https，下载后按 HF 给出的 sha256 校验。
   - 导入的模型启用前先跑一遍 OD-0 的自动检查（三类各几条），不过关就不启用。导入的模型也只服务轻量任务。
