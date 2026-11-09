@@ -7,11 +7,12 @@
 
 ## 本次要做的
 
-按下表做这一个任务。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
+按下表**顺序**做两个任务，每个任务单独写一份完成报告。第 1 个任务的报告写完后才开始第 2 个。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
 
-| 任务 | 内容 | 完成报告 |
-|---|---|---|
-| OD-1 | 端侧模型：设置里的模型列表（Gemma 4 E4B、Qwen3.5 4B）、下载与删除、单词和发音三类请求在本机生成 | `docs/handoffs/OD-1-completed.md` |
+| 顺序 | 任务 | 内容 | 完成报告 |
+|---|---|---|---|
+| 1 | OD-3 | 评分（`evaluate`）能不能在端侧做：在 Mac 上测 Gemma 4 E4B 和 Qwen3.5 4B（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
+| 2 | OD-1 | 端侧模型：设置里的模型列表（Gemma 4 E4B、Qwen3.5 4B）、下载与删除、单词和发音三类请求在本机生成 | `docs/handoffs/OD-1-completed.md` |
 
 已通过任务的状态：
 
@@ -59,8 +60,8 @@
 ## 2. OD-1：端侧模型（列表、下载、本机生成）
 
 ### 2.0 开工前先清理（Fred 2026-11-09 要求）
-OD-0 测试留下的模型文件占 11 GB，先删，再开始写代码。按顺序：
-1. 打印并核对要删的路径：`/Users/fredcu/Project-work/isc-OD-0`（里面是 `models/`，含 Gemma 4 E2B、Gemma 4 E4B、Qwen3.5 4B 三个目录）。用 `du -sh` 记下大小。
+OD-0 测试留下的模型文件（OD-3 开头已经删掉 Gemma 4 E2B，剩下 E4B 和 Qwen3.5 4B 两个目录，OD-3 用完了）先删，再开始写代码。按顺序：
+1. 打印并核对要删的路径：`/Users/fredcu/Project-work/isc-OD-0`（里面是 `models/`，应只剩 Gemma 4 E4B、Qwen3.5 4B 两个目录；若 E2B 目录还在，一并删）。用 `du -sh` 记下大小。
 2. 对这个**字面路径**执行 `rm -rf`（不要用命令替换）。
 3. 只删这一处。`~/Project-work/` 下其他 `isc-*` 目录是更早任务的证据，不动；仓库里的 `tools/ondevice-eval/` 和 `docs/handoffs/OD-0-data/` 是交付物，不动。
 4. 按 1.3 再跑一次 `mdfind`，`~/Library/Developer/Xcode/DerivedData/InterviewSpeakingCoach-*` 只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删。
@@ -163,7 +164,73 @@ HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断�
 
 ---
 
-## 3. 审核方备注（执行端不用管）
+## 3. OD-3：评分（`evaluate`）端侧可行性测试
+
+### 3.1 目标
+Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 的三个轻量任务不同：system 带完整 JD 和简历（各最多 9000 字符），user 带最近 5 题历史，输出是 11 个字段的严格 JSON，含 4–6 个分数、语法问题列表（`quote` 必须是转写原文的子串）、中文点评、建议回答、下一个问题。
+
+本任务**只出工具和数据，不做选型结论**。只测两个候选：Gemma 4 E4B、Qwen3.5 4B（模型已在 `~/Project-work/isc-OD-0/models/`，不用重新下载）。不测 Gemma 4 E2B、Apple Foundation Models，也不测 LM Studio。
+
+### 3.2 开工前
+1. 删除 Gemma 4 E2B：先打印字面路径 `/Users/fredcu/Project-work/isc-OD-0/models/gemma-4-e2b-it-4bit`，`du -sh` 记下大小，再 `rm -rf` 这个字面路径。它已不在候选列表里。
+2. **不要删** `gemma-4-e4b-it-4bit` 和 `Qwen3.5-4B-4bit` 两个目录，本任务要用；它们在 OD-1 开工前清理（见 2.0）。
+
+### 3.3 允许改动的路径
+`tools/ondevice-eval/`（含 fixtures）、`docs/handoffs/OD-3-completed.md`、`docs/handoffs/OD-3-data/`，以及 `Services/LLMClient.swift` 和 `Tests/ProviderTests.swift` 里下面 3.4 说的那一处**不改行为**的提取。不改其他产品代码。
+
+### 3.4 复用产品提示词（必须先做）
+`evaluate` 的 user 提示现在写在 `LLMClient.evaluate(...)` 方法体里（历史和指标块也是内联拼的），评测工具没法复用。做法：
+1. 先在 `Tests/ProviderTests.swift` 里加一条测试：固定入参（含历史 2 条、有指标 / 无指标各一种、`hasNext` 真假各一种），用现有的 `StubURLProtocol` 抓到发出的 user 消息，和测试里写死的期望字符串逐字比较。**在改产品代码之前先让它通过**。
+2. 把拼 user 提示的部分原样提成 `LLMClient` 上的 `static func evaluatePrompt(question:transcript:earlier:hasNext:metrics:) -> String`（签名与 `evaluate` 的入参对应），`evaluate` 调用它。一个字都不要改。
+3. 重跑那条测试和全部已有测试，必须仍然通过。评测工具直接调用 `LLMClient.evaluatePrompt`、`PromptLibrary.system(job:)`、`PromptLibrary.extractJSONObject` 和 `CoachReview` 的解码，和产品一致。
+
+### 3.5 测试输入（`tools/ondevice-eval/fixtures/evaluate.json`，30 条）
+全部用**虚构**的公司、职位、候选人，不含 Fred 的真实 JD 和简历。
+- **JD 与简历**：写 2 份虚构的 JD+简历配对（供应链/库存方向）。每份各做"普通"和"最长"两个版本：普通 = JD、简历各约 2000–3000 字符；最长 = 各填到接近 9000 字符（用真实可读的内容扩写，不要重复灌水）。30 条里 20 条用普通、10 条用最长。
+- **水平标签 `tier`**：`strong` 10 条（回答具体、有结构、事实都来自简历）、`mid` 10 条、`weak` 10 条（含空泛、答非所问、语法错误多、编造简历里没有的数字）。标签是构造时就定好的，写进 fixtures。
+- **历史**：`earlier` 条数 0 / 2 / 5 各约 10 条，与上面各组交叉。
+- **指标**：20 条带语音指标（`SpeechMetrics`，含停顿和置信度），10 条不带（此时 `fluency`、`clarity` 必须是 `null`）。
+- **`hasNext`**：真假各 15 条。
+- 转写要像语音识别结果（口语、小写、缺标点、偶有识别错误），不是书面文章。
+
+### 3.6 评测工具改动
+- `EvalTask` 加 `evaluate`；候选只跑两个 MLX 模型。
+- 参数：温度 0.35，**输出上限 1200 token**（轻量任务的 600 装不下这个 JSON），关闭 thinking（Qwen 用 `enable_thinking: false`，Gemma 没有开关，同 OD-0）。
+- 每条**跑两次**（用于稳定性）。第一次之前先预热丢弃 1 条。
+- 无头命令加一个选项运行 `--tasks evaluate`；结果写 `docs/handoffs/OD-3-data/<候选>-evaluate.json`，每条记：输入摘要（JD/简历/转写字符数、tier、各开关）、两次的原始输出、各项检查结果、提示 token 数、输出 token 数、首 token 延迟、总耗时、`phys_footprint`。
+- iOS 目标只要求仍能构建（`CODE_SIGNING_ALLOWED=NO`，同 OD-0），不装不跑。
+
+### 3.7 指标（每个候选，60 次生成）
+**逐次检查**（报告通过率，以及每条检查各自的失败数）：
+1. 解析：`extractJSONObject` + `CoachReview` 解码首次成功（产品里失败就是 `malformedResponse`，没有重试）；
+2. 分数合法：`relevance`、`specificity`、`structure`、`grammar` 都是 1–5 的整数；`fluency`、`clarity`：有指标时是 1–5 的整数，无指标时必须是 `null`；
+3. 语法问题：每条 `quote` 是转写的**精确子串**；`type` ∈ {`past_tense`, `agreement`, `article`, `preposition`, `other`}；
+4. 下一个问题：`hasNext` 为假时 `nextQuestion` 必须为空；为真时非空；
+5. 建议回答不编造数字：`suggestedAnswer` 里出现的每个数字（含百分号、年份、金额），必须在该条输入的 JD、简历、转写或历史里出现过；
+6. 点评：`notes` 含中文；不含「口音」或 `accent`；
+7. 输出没被截断（输出 token 数 < 1200）。
+
+**质量代理指标**（没有人工标准答案，只做自洽性检查，不等于"评分准确"）：
+- 四个核心分数之和（`relevance`+`specificity`+`structure`+`grammar`）按 `tier` 分组的均值和标准差；
+- 配对排序率：随机取一条 `strong` 和一条 `weak`，`strong` 总分更高的比例（用全部 10×10 配对算，平局算 0.5）；`strong` 对 `mid`、`mid` 对 `weak` 同样算；
+- **稳定性**：同一条两次生成的总分差的平均绝对值，以及总分差 ≤ 1 的比例；
+- 编造数字的条数（上面第 5 条）单独列出。
+
+**速度与内存**（按"普通"和"最长"两组分别报告）：提示 token 数（中位 / 最大）；首 token 延迟中位 / P95；总耗时中位 / P95；输出 token/s 中位；`phys_footprint` 峰值。最长组如果因内存或超时失败，记原始错误，不要调参数绕过。
+
+### 3.8 不做
+选型结论、改产品提示词（除 3.4 的原样提取）、真机运行、LM Studio / OpenAI 对照、改 `Services/` 里除 `LLMClient.swift` 以外的产品文件。
+
+### 3.9 验收
+- 产品测试：`xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3/dd.noindex test` 全部通过（含 3.4 的新测试）。
+- 评测工具：`tools/ondevice-eval` 里 `xcodegen generate`，macOS 目标构建并无头运行完两个候选；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功。
+- 完成报告：每个候选一张指标表（3.7 全部项）；两个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
+- 「未验证」必须写明：iPhone 上的内存、首 token、发热没测；没有人工标准答案，分数是否"准"没验证；LM Studio 对照没做。
+- 构建清理按 1.3，路径用 `isc-OD-3`。
+
+---
+
+## 4. 审核方备注（执行端不用管）
 - **OD-2 预案（HF 导入，Fred 2026-11-09 要求过，OD-1 之后再写规格）**：输入 `owner/repo`，先请求 `https://huggingface.co/api/models/<id>` 看文件清单和大小。必须是 MLX 格式（`config.json`、`*.safetensors`、tokenizer 文件齐全）；`model_type` 要在所链接的 `mlx-swift-lm` 版本支持范围内；受限（需登录）仓库不支持；总大小超过内存门槛直接拒绝（iOS 因内存超限被系统杀掉无法捕获，必须在下载前拦）；只允许 `huggingface.co` 的 https，按 HF 给的 sha256 校验；启用前先跑一遍 OD-0 的自动检查，不过关不启用；显示许可证。导入的模型也只服务轻量任务。
 - **OD-1 之后的待决事项**：(1) E4B 在 Mac 上峰值 4.18 GiB，没加 `increased-memory-limit` 权限时 iPhone 上可能被系统杀掉，且这种杀掉无法捕获。阶段 B 实测前，是否保留 E4B 这一项由审核方在审核 OD-1 时和 Fred 确认。(2) 需要 Fred 在开发者账号给 iOS App ID 打开 Increased Memory Limit capability，然后才能加权限、真机安装。(3) 下载速度：OD-0 时单连接约 1.5 MB/s，Qwen 2.9 GB 要约 30 分钟；OD-1 冒烟会给出产品下载器的真实速度，慢再另立项做分段并行。
 - PV-1 已通过，但还需要 Fred 用真实 OpenAI key 试一次（模型 ID 由 Fred 填）；`temperature` 不发是我的保守选择，若 Fred 觉得输出太发散，再单独加。
