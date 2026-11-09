@@ -1,0 +1,597 @@
+{
+  "candidate" : "gemma-4-e2b-it-4bit",
+  "coldLoadSeconds" : 1.0676480531692505,
+  "displayName" : "Gemma 4 E2B (MLX 4-bit)",
+  "generatedAt" : "2026-11-09T09:12:43Z",
+  "kind" : "mlx",
+  "repoID" : "mlx-community\/gemma-4-e2b-it-4bit",
+  "revision" : "238767527555cb75a05732a84dff5d6ba0dd6809",
+  "samples" : [
+    {
+      "completionTokens" : 32,
+      "fixtureID" : 1,
+      "output" : "可能你没有完全发出来。请尝试用「标准音」再试一次。可以尝试用「慢速」或「对比」来练习。",
+      "physFootprintBytes" : 2889371296,
+      "promptTokens" : 276,
+      "speed" : 29.344068083238255,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.0905100107192993,
+      "ttftSeconds" : 0.23509001731872559,
+      "userPrompt" : "目标词：replenishment\n词卡：IPA: \/rɪˈplɛnɪʃmənt\/; syllables: re·plen·ish·ment; stressIndex: 1; tip: 重音在第二音节; pitfall: 别吞掉最后一个音节\n目标文本：replenishment\n语音识别转写：replenishmen\n识别结果：unclear\n识别器听成：replenishmen\n置信度：0.20\n识别器备选：replenishments, replenishment\n最近五次结果：无\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 37,
+      "fixtureID" : 2,
+      "output" : "可能识别器没有听懂 \"supplier\" 这个词。请尝试用「标准音」再试一次。可以尝试使用「慢速」或「对比」来练习。",
+      "physFootprintBytes" : 2888142496,
+      "promptTokens" : 215,
+      "speed" : 29.740135800338642,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.2441099882125854,
+      "ttftSeconds" : 0.18525707721710205,
+      "userPrompt" : "目标词：supplier\n词卡：无\n目标文本：supplier\n语音识别转写：supplie\n识别结果：missed\n识别器听成：supplie\n置信度：0.21\n识别器备选：无\n最近五次结果：clear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 33,
+      "fixtureID" : 3,
+      "output" : "可能在发音时，请注意重读的第一个音节 \"ac\"；您可以尝试使用「标准音」或「慢速」来练习。",
+      "physFootprintBytes" : 2890600096,
+      "promptTokens" : 252,
+      "speed" : 24.19993634081738,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.3636399507522583,
+      "ttftSeconds" : 0.19960999488830566,
+      "userPrompt" : "目标词：accuracy\n词卡：IPA: \/ˈækjərəsi\/; syllables: ac·cu·ra·cy; stressIndex: 0; tip: 第一个音节重读; pitfall: 无\n目标文本：accuracy\n语音识别转写：accurac\n识别结果：unclear\n识别器听成：accurac\n置信度：0.22\n识别器备选：无\n最近五次结果：missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 32,
+      "fixtureID" : 4,
+      "output" : "可能发音不清楚，请尝试听几遍“throughput”的标准音。你可以尝试使用“标准音”或“慢速”来练习。",
+      "physFootprintBytes" : 2890993312,
+      "promptTokens" : 237,
+      "speed" : 24.978905290529386,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.281080961227417,
+      "ttftSeconds" : 0.20922601222991943,
+      "userPrompt" : "目标词：throughput\n词卡：无\n目标文本：throughput\n语音识别转写：throughpu\n识别结果：missed\n识别器听成：throughpu\n置信度：0.23\n识别器备选：throughputs, throughput\n最近五次结果：missed, missed, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 50,
+      "fixtureID" : 5,
+      "output" : "可能需要注意 \"stocktake\" 的发音。建议尝试使用「标准音」或「慢速」来练习。可以尝试将单词拆开，比如 \"stock\" 和 \"take\"，并使用「对比」来区分它们。",
+      "physFootprintBytes" : 2890895008,
+      "promptTokens" : 219,
+      "speed" : 31.726330385887966,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.5759780406951904,
+      "ttftSeconds" : 0.20566201210021973,
+      "userPrompt" : "目标词：stocktake\n词卡：无\n目标文本：stocktake\n语音识别转写：（空）\n识别结果：unclear\n识别器听成：无\n置信度：0.24\n识别器备选：无\n最近五次结果：unclear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 33,
+      "fixtureID" : 6,
+      "output" : "可能需要注意 \"allocation\" 的发音。尝试用「标准音」再试一次。可以尝试用「慢速」来分解每个音节。",
+      "physFootprintBytes" : 2888961696,
+      "promptTokens" : 215,
+      "speed" : 31.62470405825751,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.0434880256652832,
+      "ttftSeconds" : 0.1965259313583374,
+      "userPrompt" : "目标词：allocation\n词卡：无\n目标文本：allocation\n语音识别转写：allocatio\n识别结果：missed\n识别器听成：allocatio\n置信度：不可用\n识别器备选：无\n最近五次结果：clear, unclear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 43,
+      "fixtureID" : 7,
+      "output" : "可能你没有完全发出来。请尝试用「标准音」或「慢速」再试一次。你可以先听几遍「replenishment」和「replenishmen」的对比。",
+      "physFootprintBytes" : 2889584288,
+      "promptTokens" : 299,
+      "speed" : 28.640527421878748,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.5013689994812012,
+      "ttftSeconds" : 0.23034203052520752,
+      "userPrompt" : "目标词：replenishment\n词卡：IPA: \/rɪˈplɛnɪʃmənt\/; syllables: re·plen·ish·ment; stressIndex: 1; tip: 重音在第二音节; pitfall: 别吞掉最后一个音节\n目标文本：replenishment\n语音识别转写：replenishmen\n识别结果：unclear\n识别器听成：replenishmen\n置信度：0.26\n识别器备选：replenishments, replenishment\n最近五次结果：missed, clear, missed, clear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 34,
+      "fixtureID" : 8,
+      "output" : "可能发音不清楚。请尝试用「标准音」再试一次。可以尝试用「慢速」或「对比」的方式来练习这个词。",
+      "physFootprintBytes" : 2888404640,
+      "promptTokens" : 215,
+      "speed" : 28.14103676761075,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.2081999778747559,
+      "ttftSeconds" : 0.2010819911956787,
+      "userPrompt" : "目标词：supplier\n词卡：无\n目标文本：supplier\n语音识别转写：supplie\n识别结果：missed\n识别器听成：supplie\n置信度：0.27\n识别器备选：无\n最近五次结果：无\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 34,
+      "fixtureID" : 9,
+      "output" : "可能需要注意重读音节 \"ac\" 的清晰度。建议尝试使用「标准音」或「慢速」来练习 \"accuracy\" 这个词。",
+      "physFootprintBytes" : 2891124384,
+      "promptTokens" : 251,
+      "speed" : 31.056807040391657,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.0947680473327637,
+      "ttftSeconds" : 0.1949160099029541,
+      "userPrompt" : "目标词：accuracy\n词卡：IPA: \/ˈækjərəsi\/; syllables: ac·cu·ra·cy; stressIndex: 0; tip: 第一个音节重读; pitfall: 无\n目标文本：accuracy\n语音识别转写：accurac\n识别结果：unclear\n识别器听成：accurac\n置信度：0.28\n识别器备选：无\n最近五次结果：clear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 40,
+      "fixtureID" : 10,
+      "output" : "可能需要注意 \"throughput\" 的发音。建议尝试用「标准音」或「慢速」来练习。可以尝试用「对比」的方式，与相似的词进行区分。",
+      "physFootprintBytes" : 2892631712,
+      "promptTokens" : 218,
+      "speed" : 31.55353108844175,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.2676869630813599,
+      "ttftSeconds" : 0.19292199611663818,
+      "userPrompt" : "目标词：throughput\n词卡：无\n目标文本：throughput\n语音识别转写：（空）\n识别结果：missed\n识别器听成：无\n置信度：0.29\n识别器备选：throughputs, throughput\n最近五次结果：missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 38,
+      "fixtureID" : 11,
+      "output" : "可能发音不清楚，请尝试听几遍“stocktake”的“标准音”和“对比”发音。建议使用“慢速”模式再试一遍。",
+      "physFootprintBytes" : 2891222688,
+      "promptTokens" : 236,
+      "speed" : 26.71486655561142,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.4224289655685425,
+      "ttftSeconds" : 0.1944119930267334,
+      "userPrompt" : "目标词：stocktake\n词卡：无\n目标文本：stocktake\n语音识别转写：stocktak\n识别结果：unclear\n识别器听成：stocktak\n置信度：0.30\n识别器备选：无\n最近五次结果：missed, missed, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 41,
+      "fixtureID" : 12,
+      "output" : "可能您需要注意 'a' 和 'o' 的发音。请尝试用「标准音」再试一次。您可以尝试用「慢速」或「对比」的方式来练习。",
+      "physFootprintBytes" : 2892172960,
+      "promptTokens" : 216,
+      "speed" : 27.184976170171932,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.5081859827041626,
+      "ttftSeconds" : 0.1957249641418457,
+      "userPrompt" : "目标词：allocation\n词卡：无\n目标文本：allocation\n语音识别转写：allocatio\n识别结果：missed\n识别器听成：allocatio\n置信度：不可用\n识别器备选：无\n最近五次结果：unclear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 30,
+      "fixtureID" : 13,
+      "output" : "可能你没有完全发出来。请尝试用「标准音」再试一次。可以试试「slow」或「对比」来练习。",
+      "physFootprintBytes" : 2889617056,
+      "promptTokens" : 278,
+      "speed" : 27.607354977273634,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.0866669416427612,
+      "ttftSeconds" : 0.2641509771347046,
+      "userPrompt" : "目标词：replenishment\n词卡：IPA: \/rɪˈplɛnɪʃmənt\/; syllables: re·plen·ish·ment; stressIndex: 1; tip: 重音在第二音节; pitfall: 别吞掉最后一个音节\n目标文本：replenishment\n语音识别转写：replenishmen\n识别结果：unclear\n识别器听成：replenishmen\n置信度：0.32\n识别器备选：replenishments, replenishment\n最近五次结果：clear, unclear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 37,
+      "fixtureID" : 14,
+      "output" : "可能你发音有点像 \"supplie\"。请尝试用「标准音」再试一次。你可以试着用「慢速」或「对比」的方式来练习。",
+      "physFootprintBytes" : 2891222688,
+      "promptTokens" : 238,
+      "speed" : 31.464323331297066,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.1759350299835205,
+      "ttftSeconds" : 0.19453096389770508,
+      "userPrompt" : "目标词：supplier\n词卡：无\n目标文本：supplier\n语音识别转写：supplie\n识别结果：missed\n识别器听成：supplie\n置信度：0.33\n识别器备选：无\n最近五次结果：missed, clear, missed, clear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 34,
+      "fixtureID" : 15,
+      "output" : "可能发音不清晰，请尝试用「标准音」再试一次。可以尝试使用「慢速」或「对比」的方式来练习这个词。",
+      "physFootprintBytes" : 2891026080,
+      "promptTokens" : 250,
+      "speed" : 28.910755793120497,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.1760329008102417,
+      "ttftSeconds" : 0.19707095623016357,
+      "userPrompt" : "目标词：accuracy\n词卡：IPA: \/ˈækjərəsi\/; syllables: ac·cu·ra·cy; stressIndex: 0; tip: 第一个音节重读; pitfall: 无\n目标文本：accuracy\n语音识别转写：（空）\n识别结果：unclear\n识别器听成：无\n置信度：0.34\n识别器备选：无\n最近五次结果：无\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 44,
+      "fixtureID" : 16,
+      "output" : "可能识别器没有完全捕捉到 \"throughput\" 的发音。建议尝试用「标准音」或「慢速」来练习。可以尝试用「对比」的方式，与清晰的发音进行对比。",
+      "physFootprintBytes" : 2889977504,
+      "promptTokens" : 218,
+      "speed" : 28.835290327278138,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.5259079933166504,
+      "ttftSeconds" : 0.1929110288619995,
+      "userPrompt" : "目标词：throughput\n词卡：无\n目标文本：throughput\n语音识别转写：throughpu\n识别结果：missed\n识别器听成：throughpu\n置信度：0.35\n识别器备选：throughputs, throughput\n最近五次结果：clear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 42,
+      "fixtureID" : 17,
+      "output" : "可能识别器没有完全捕捉到这个词的发音。建议尝试使用「标准音」或「慢速」来练习这个词。可以尝试用「stocktake」这个词来对比练习。",
+      "physFootprintBytes" : 2892844704,
+      "promptTokens" : 218,
+      "speed" : 32.55220840714031,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.2902350425720215,
+      "ttftSeconds" : 0.20741403102874756,
+      "userPrompt" : "目标词：stocktake\n词卡：无\n目标文本：stocktake\n语音识别转写：stocktak\n识别结果：unclear\n识别器听成：stocktak\n置信度：0.36\n识别器备选：无\n最近五次结果：missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 42,
+      "fixtureID" : 18,
+      "output" : "可能发音不清晰，请尝试听几遍“allocation”的标准音。你可以试着用「标准音」或「慢速」来练习，或者用「对比」来区分其中的音。",
+      "physFootprintBytes" : 2888912544,
+      "promptTokens" : 232,
+      "speed" : 29.60323220984325,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.4187639951705933,
+      "ttftSeconds" : 0.1930769681930542,
+      "userPrompt" : "目标词：allocation\n词卡：无\n目标文本：allocation\n语音识别转写：allocatio\n识别结果：missed\n识别器听成：allocatio\n置信度：不可用\n识别器备选：无\n最近五次结果：missed, missed, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 39,
+      "fixtureID" : 19,
+      "output" : "可能需要注意单词的重音，它在第二音节 \"plenish\" 上。建议尝试用「标准音」或「慢速」来练习，可以试试看。",
+      "physFootprintBytes" : 2889125536,
+      "promptTokens" : 279,
+      "speed" : 25.15823782367163,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.5501880645751953,
+      "ttftSeconds" : 0.2425379753112793,
+      "userPrompt" : "目标词：replenishment\n词卡：IPA: \/rɪˈplɛnɪʃmənt\/; syllables: re·plen·ish·ment; stressIndex: 1; tip: 重音在第二音节; pitfall: 别吞掉最后一个音节\n目标文本：replenishment\n语音识别转写：replenishmen\n识别结果：unclear\n识别器听成：replenishmen\n置信度：0.38\n识别器备选：replenishments, replenishment\n最近五次结果：unclear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 29,
+      "fixtureID" : 20,
+      "output" : "可能发音不清楚，请尝试用「标准音」再试一次。您可以尝试用「慢速」来练习这个词。",
+      "physFootprintBytes" : 2888371872,
+      "promptTokens" : 216,
+      "speed" : 23.325698271419988,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.2432639598846436,
+      "ttftSeconds" : 0.220863938331604,
+      "userPrompt" : "目标词：supplier\n词卡：无\n目标文本：supplier\n语音识别转写：（空）\n识别结果：missed\n识别器听成：无\n置信度：0.39\n识别器备选：无\n最近五次结果：clear, unclear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 42,
+      "fixtureID" : 21,
+      "output" : "可能你发音不清楚了。请尝试听几遍“accuracy”的“a”和“c”的组合。你可以试着用「标准音」或「慢速」来练习。",
+      "physFootprintBytes" : 2888535712,
+      "promptTokens" : 274,
+      "speed" : 30.943009937605737,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.357334017753601,
+      "ttftSeconds" : 0.24184703826904297,
+      "userPrompt" : "目标词：accuracy\n词卡：IPA: \/ˈækjərəsi\/; syllables: ac·cu·ra·cy; stressIndex: 0; tip: 第一个音节重读; pitfall: 无\n目标文本：accuracy\n语音识别转写：accurac\n识别结果：unclear\n识别器听成：accurac\n置信度：0.40\n识别器备选：无\n最近五次结果：missed, clear, missed, clear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 41,
+      "fixtureID" : 22,
+      "output" : "可能识别器没有完全捕捉到 \"throughput\" 的发音。建议您尝试用「标准音」再试一次。可以尝试使用「慢速」或「对比」的方式来练习。",
+      "physFootprintBytes" : 2892041888,
+      "promptTokens" : 218,
+      "speed" : 32.308827412697724,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.2690030336380005,
+      "ttftSeconds" : 0.18811404705047607,
+      "userPrompt" : "目标词：throughput\n词卡：无\n目标文本：throughput\n语音识别转写：throughpu\n识别结果：missed\n识别器听成：throughpu\n置信度：0.41\n识别器备选：throughputs, throughput\n最近五次结果：无\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 48,
+      "fixtureID" : 23,
+      "output" : "可能识别器没有完全听清 \"stocktake\" 这个词。建议您尝试使用「标准音」或「慢速」来发音。您可以尝试用「对比」的方式，将它分解成几个部分再试。",
+      "physFootprintBytes" : 2890649248,
+      "promptTokens" : 217,
+      "speed" : 29.826038054953255,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.6093320846557617,
+      "ttftSeconds" : 0.19874703884124756,
+      "userPrompt" : "目标词：stocktake\n词卡：无\n目标文本：stocktake\n语音识别转写：stocktak\n识别结果：unclear\n识别器听成：stocktak\n置信度：0.42\n识别器备选：无\n最近五次结果：clear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 34,
+      "fixtureID" : 24,
+      "output" : "可能发音不清楚。请尝试用「标准音」再试一次。可以尝试用「慢速」或「对比」的方式来练习这个词。",
+      "physFootprintBytes" : 2887012000,
+      "promptTokens" : 214,
+      "speed" : 31.3389489678,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.0849119424819946,
+      "ttftSeconds" : 0.20933794975280762,
+      "userPrompt" : "目标词：allocation\n词卡：无\n目标文本：allocation\n语音识别转写：allocatio\n识别结果：missed\n识别器听成：allocatio\n置信度：不可用\n识别器备选：无\n最近五次结果：missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 51,
+      "fixtureID" : 25,
+      "output" : "可能您在发音时没有完全发出来。建议您尝试使用「标准音」或「慢速」来练习这个词。您可以先听几遍「replenishment」的标准发音，再试着模仿和录音。",
+      "physFootprintBytes" : 2889158304,
+      "promptTokens" : 290,
+      "speed" : 30.868176735043832,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.6521869897842407,
+      "ttftSeconds" : 0.2390040159225464,
+      "userPrompt" : "目标词：replenishment\n词卡：IPA: \/rɪˈplɛnɪʃmənt\/; syllables: re·plen·ish·ment; stressIndex: 1; tip: 重音在第二音节; pitfall: 别吞掉最后一个音节\n目标文本：replenishment\n语音识别转写：（空）\n识别结果：unclear\n识别器听成：无\n置信度：0.44\n识别器备选：replenishments, replenishment\n最近五次结果：missed, missed, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 48,
+      "fixtureID" : 26,
+      "output" : "可能识别器没有完全捕捉到 \"supplier\" 的发音。建议您尝试使用「标准音」或「慢速」来练习这个词。可以尝试用「对比」的方式，与一些常见的词汇进行区分。",
+      "physFootprintBytes" : 2889387680,
+      "promptTokens" : 218,
+      "speed" : 30.869280498075142,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.5549439191818237,
+      "ttftSeconds" : 0.19899094104766846,
+      "userPrompt" : "目标词：supplier\n词卡：无\n目标文本：supplier\n语音识别转写：supplie\n识别结果：missed\n识别器听成：supplie\n置信度：0.45\n识别器备选：无\n最近五次结果：unclear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 31,
+      "fixtureID" : 27,
+      "output" : "可能需要注意重读音节 \"ac\" 的清晰度。您可以尝试使用「标准音」或「慢速」来练习这个词。",
+      "physFootprintBytes" : 2890698400,
+      "promptTokens" : 253,
+      "speed" : 23.346853334824868,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "引用输入英文词"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 1.327802062034607,
+      "ttftSeconds" : 0.21638309955596924,
+      "userPrompt" : "目标词：accuracy\n词卡：IPA: \/ˈækjərəsi\/; syllables: ac·cu·ra·cy; stressIndex: 0; tip: 第一个音节重读; pitfall: 无\n目标文本：accuracy\n语音识别转写：accurac\n识别结果：unclear\n识别器听成：accurac\n置信度：0.46\n识别器备选：无\n最近五次结果：clear, unclear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 35,
+      "fixtureID" : 28,
+      "output" : "可能发音不清楚，请尝试听几遍“throughput”的标准音。你可以尝试使用“标准音”、“慢速”或“对比”模式来练习。",
+      "physFootprintBytes" : 2889256608,
+      "promptTokens" : 241,
+      "speed" : 26.322083172220353,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.3296819925308228,
+      "ttftSeconds" : 0.21664202213287354,
+      "userPrompt" : "目标词：throughput\n词卡：无\n目标文本：throughput\n语音识别转写：throughpu\n识别结果：missed\n识别器听成：throughpu\n置信度：0.47\n识别器备选：throughputs, throughput\n最近五次结果：missed, clear, missed, clear, missed\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n建议先听几遍标准音和对比，再录。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 42,
+      "fixtureID" : 29,
+      "output" : "可能识别器没有完全捕捉到 \"stocktake\" 的发音。建议您尝试用「标准音」再试一次。可以尝试使用「慢速」或「对比」的方式来练习。",
+      "physFootprintBytes" : 2892205728,
+      "promptTokens" : 217,
+      "speed" : 33.12088591215013,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.2680820226669312,
+      "ttftSeconds" : 0.19804596900939941,
+      "userPrompt" : "目标词：stocktake\n词卡：无\n目标文本：stocktake\n语音识别转写：stocktak\n识别结果：unclear\n识别器听成：stocktak\n置信度：0.48\n识别器备选：无\n最近五次结果：无\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    },
+    {
+      "completionTokens" : 35,
+      "fixtureID" : 30,
+      "output" : "可能发音不清晰，请尝试使用「标准音」来练习这个词。您可以尝试「allocation」这个词，并用「慢速」重复几次。",
+      "physFootprintBytes" : 2888994464,
+      "promptTokens" : 212,
+      "speed" : 28.646799768328798,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 1.2217769622802734,
+      "ttftSeconds" : 0.1886129379272461,
+      "userPrompt" : "目标词：allocation\n词卡：无\n目标文本：allocation\n语音识别转写：（空）\n识别结果：missed\n识别器听成：无\n置信度：不可用\n识别器备选：无\n最近五次结果：clear\n\n只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。\n你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。\n\n只输出中文纯文本，不用 Markdown。"
+    }
+  ],
+  "summary" : {
+    "failedChecks" : {
+      "引用输入英文词" : 10
+    },
+    "peakFootprintBytes" : 2892844704,
+    "sampleCount" : 30,
+    "speedMedian" : 29.473650146540752,
+    "speedUnit" : "tokens\/s",
+    "textCheckPassRate" : 0.6666666666666666,
+    "totalMedianSeconds" : 1.2856580018997192,
+    "totalP95Seconds" : 1.5943227648735045,
+    "ttftMedianSeconds" : 0.19930046796798706,
+    "ttftP95Seconds" : 0.24222705364227295
+  },
+  "task" : "wordDrillFeedback",
+  "warmupSeconds" : 0.8428620100021362
+}

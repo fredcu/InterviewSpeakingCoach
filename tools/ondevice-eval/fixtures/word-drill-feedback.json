@@ -1,0 +1,604 @@
+[
+  {
+    "id": 1,
+    "word": "replenishment",
+    "card": {
+      "ipa": "/rɪˈplɛnɪʃmənt/",
+      "syllables": [
+        "re",
+        "plen",
+        "ish",
+        "ment"
+      ],
+      "stressIndex": 1,
+      "tip": "重音在第二音节",
+      "pitfall": "别吞掉最后一个音节",
+      "examples": [
+        "We review the replenishment plan weekly."
+      ]
+    },
+    "targetText": "replenishment",
+    "transcript": "replenishmen",
+    "result": "unclear",
+    "heardAs": "replenishmen",
+    "confidence": 0.2,
+    "alternatives": [
+      "replenishments",
+      "replenishment"
+    ],
+    "recentResults": []
+  },
+  {
+    "id": 2,
+    "word": "supplier",
+    "card": null,
+    "targetText": "supplier",
+    "transcript": "supplie",
+    "result": "missed",
+    "heardAs": "supplie",
+    "confidence": 0.21,
+    "alternatives": [],
+    "recentResults": [
+      "clear"
+    ]
+  },
+  {
+    "id": 3,
+    "word": "accuracy",
+    "card": {
+      "ipa": "/ˈækjərəsi/",
+      "syllables": [
+        "ac",
+        "cu",
+        "ra",
+        "cy"
+      ],
+      "stressIndex": 0,
+      "tip": "第一个音节重读",
+      "pitfall": null,
+      "examples": []
+    },
+    "targetText": "accuracy",
+    "transcript": "accurac",
+    "result": "unclear",
+    "heardAs": "accurac",
+    "confidence": 0.22,
+    "alternatives": [],
+    "recentResults": [
+      "missed"
+    ]
+  },
+  {
+    "id": 4,
+    "word": "throughput",
+    "card": null,
+    "targetText": "throughput",
+    "transcript": "throughpu",
+    "result": "missed",
+    "heardAs": "throughpu",
+    "confidence": 0.23,
+    "alternatives": [
+      "throughputs",
+      "throughput"
+    ],
+    "recentResults": [
+      "missed",
+      "missed",
+      "missed"
+    ]
+  },
+  {
+    "id": 5,
+    "word": "stocktake",
+    "card": null,
+    "targetText": "stocktake",
+    "transcript": "",
+    "result": "unclear",
+    "heardAs": null,
+    "confidence": 0.24,
+    "alternatives": [],
+    "recentResults": [
+      "unclear",
+      "missed"
+    ]
+  },
+  {
+    "id": 6,
+    "word": "allocation",
+    "card": null,
+    "targetText": "allocation",
+    "transcript": "allocatio",
+    "result": "missed",
+    "heardAs": "allocatio",
+    "confidence": null,
+    "alternatives": [],
+    "recentResults": [
+      "clear",
+      "unclear"
+    ]
+  },
+  {
+    "id": 7,
+    "word": "replenishment",
+    "card": {
+      "ipa": "/rɪˈplɛnɪʃmənt/",
+      "syllables": [
+        "re",
+        "plen",
+        "ish",
+        "ment"
+      ],
+      "stressIndex": 1,
+      "tip": "重音在第二音节",
+      "pitfall": "别吞掉最后一个音节",
+      "examples": [
+        "We review the replenishment plan weekly."
+      ]
+    },
+    "targetText": "replenishment",
+    "transcript": "replenishmen",
+    "result": "unclear",
+    "heardAs": "replenishmen",
+    "confidence": 0.26,
+    "alternatives": [
+      "replenishments",
+      "replenishment"
+    ],
+    "recentResults": [
+      "missed",
+      "clear",
+      "missed",
+      "clear",
+      "missed"
+    ]
+  },
+  {
+    "id": 8,
+    "word": "supplier",
+    "card": null,
+    "targetText": "supplier",
+    "transcript": "supplie",
+    "result": "missed",
+    "heardAs": "supplie",
+    "confidence": 0.27,
+    "alternatives": [],
+    "recentResults": []
+  },
+  {
+    "id": 9,
+    "word": "accuracy",
+    "card": {
+      "ipa": "/ˈækjərəsi/",
+      "syllables": [
+        "ac",
+        "cu",
+        "ra",
+        "cy"
+      ],
+      "stressIndex": 0,
+      "tip": "第一个音节重读",
+      "pitfall": null,
+      "examples": []
+    },
+    "targetText": "accuracy",
+    "transcript": "accurac",
+    "result": "unclear",
+    "heardAs": "accurac",
+    "confidence": 0.28,
+    "alternatives": [],
+    "recentResults": [
+      "clear"
+    ]
+  },
+  {
+    "id": 10,
+    "word": "throughput",
+    "card": null,
+    "targetText": "throughput",
+    "transcript": "",
+    "result": "missed",
+    "heardAs": null,
+    "confidence": 0.29,
+    "alternatives": [
+      "throughputs",
+      "throughput"
+    ],
+    "recentResults": [
+      "missed"
+    ]
+  },
+  {
+    "id": 11,
+    "word": "stocktake",
+    "card": null,
+    "targetText": "stocktake",
+    "transcript": "stocktak",
+    "result": "unclear",
+    "heardAs": "stocktak",
+    "confidence": 0.3,
+    "alternatives": [],
+    "recentResults": [
+      "missed",
+      "missed",
+      "missed"
+    ]
+  },
+  {
+    "id": 12,
+    "word": "allocation",
+    "card": null,
+    "targetText": "allocation",
+    "transcript": "allocatio",
+    "result": "missed",
+    "heardAs": "allocatio",
+    "confidence": null,
+    "alternatives": [],
+    "recentResults": [
+      "unclear",
+      "missed"
+    ]
+  },
+  {
+    "id": 13,
+    "word": "replenishment",
+    "card": {
+      "ipa": "/rɪˈplɛnɪʃmənt/",
+      "syllables": [
+        "re",
+        "plen",
+        "ish",
+        "ment"
+      ],
+      "stressIndex": 1,
+      "tip": "重音在第二音节",
+      "pitfall": "别吞掉最后一个音节",
+      "examples": [
+        "We review the replenishment plan weekly."
+      ]
+    },
+    "targetText": "replenishment",
+    "transcript": "replenishmen",
+    "result": "unclear",
+    "heardAs": "replenishmen",
+    "confidence": 0.32,
+    "alternatives": [
+      "replenishments",
+      "replenishment"
+    ],
+    "recentResults": [
+      "clear",
+      "unclear"
+    ]
+  },
+  {
+    "id": 14,
+    "word": "supplier",
+    "card": null,
+    "targetText": "supplier",
+    "transcript": "supplie",
+    "result": "missed",
+    "heardAs": "supplie",
+    "confidence": 0.33,
+    "alternatives": [],
+    "recentResults": [
+      "missed",
+      "clear",
+      "missed",
+      "clear",
+      "missed"
+    ]
+  },
+  {
+    "id": 15,
+    "word": "accuracy",
+    "card": {
+      "ipa": "/ˈækjərəsi/",
+      "syllables": [
+        "ac",
+        "cu",
+        "ra",
+        "cy"
+      ],
+      "stressIndex": 0,
+      "tip": "第一个音节重读",
+      "pitfall": null,
+      "examples": []
+    },
+    "targetText": "accuracy",
+    "transcript": "",
+    "result": "unclear",
+    "heardAs": null,
+    "confidence": 0.34,
+    "alternatives": [],
+    "recentResults": []
+  },
+  {
+    "id": 16,
+    "word": "throughput",
+    "card": null,
+    "targetText": "throughput",
+    "transcript": "throughpu",
+    "result": "missed",
+    "heardAs": "throughpu",
+    "confidence": 0.35,
+    "alternatives": [
+      "throughputs",
+      "throughput"
+    ],
+    "recentResults": [
+      "clear"
+    ]
+  },
+  {
+    "id": 17,
+    "word": "stocktake",
+    "card": null,
+    "targetText": "stocktake",
+    "transcript": "stocktak",
+    "result": "unclear",
+    "heardAs": "stocktak",
+    "confidence": 0.36,
+    "alternatives": [],
+    "recentResults": [
+      "missed"
+    ]
+  },
+  {
+    "id": 18,
+    "word": "allocation",
+    "card": null,
+    "targetText": "allocation",
+    "transcript": "allocatio",
+    "result": "missed",
+    "heardAs": "allocatio",
+    "confidence": null,
+    "alternatives": [],
+    "recentResults": [
+      "missed",
+      "missed",
+      "missed"
+    ]
+  },
+  {
+    "id": 19,
+    "word": "replenishment",
+    "card": {
+      "ipa": "/rɪˈplɛnɪʃmənt/",
+      "syllables": [
+        "re",
+        "plen",
+        "ish",
+        "ment"
+      ],
+      "stressIndex": 1,
+      "tip": "重音在第二音节",
+      "pitfall": "别吞掉最后一个音节",
+      "examples": [
+        "We review the replenishment plan weekly."
+      ]
+    },
+    "targetText": "replenishment",
+    "transcript": "replenishmen",
+    "result": "unclear",
+    "heardAs": "replenishmen",
+    "confidence": 0.38,
+    "alternatives": [
+      "replenishments",
+      "replenishment"
+    ],
+    "recentResults": [
+      "unclear",
+      "missed"
+    ]
+  },
+  {
+    "id": 20,
+    "word": "supplier",
+    "card": null,
+    "targetText": "supplier",
+    "transcript": "",
+    "result": "missed",
+    "heardAs": null,
+    "confidence": 0.39,
+    "alternatives": [],
+    "recentResults": [
+      "clear",
+      "unclear"
+    ]
+  },
+  {
+    "id": 21,
+    "word": "accuracy",
+    "card": {
+      "ipa": "/ˈækjərəsi/",
+      "syllables": [
+        "ac",
+        "cu",
+        "ra",
+        "cy"
+      ],
+      "stressIndex": 0,
+      "tip": "第一个音节重读",
+      "pitfall": null,
+      "examples": []
+    },
+    "targetText": "accuracy",
+    "transcript": "accurac",
+    "result": "unclear",
+    "heardAs": "accurac",
+    "confidence": 0.4,
+    "alternatives": [],
+    "recentResults": [
+      "missed",
+      "clear",
+      "missed",
+      "clear",
+      "missed"
+    ]
+  },
+  {
+    "id": 22,
+    "word": "throughput",
+    "card": null,
+    "targetText": "throughput",
+    "transcript": "throughpu",
+    "result": "missed",
+    "heardAs": "throughpu",
+    "confidence": 0.41,
+    "alternatives": [
+      "throughputs",
+      "throughput"
+    ],
+    "recentResults": []
+  },
+  {
+    "id": 23,
+    "word": "stocktake",
+    "card": null,
+    "targetText": "stocktake",
+    "transcript": "stocktak",
+    "result": "unclear",
+    "heardAs": "stocktak",
+    "confidence": 0.42,
+    "alternatives": [],
+    "recentResults": [
+      "clear"
+    ]
+  },
+  {
+    "id": 24,
+    "word": "allocation",
+    "card": null,
+    "targetText": "allocation",
+    "transcript": "allocatio",
+    "result": "missed",
+    "heardAs": "allocatio",
+    "confidence": null,
+    "alternatives": [],
+    "recentResults": [
+      "missed"
+    ]
+  },
+  {
+    "id": 25,
+    "word": "replenishment",
+    "card": {
+      "ipa": "/rɪˈplɛnɪʃmənt/",
+      "syllables": [
+        "re",
+        "plen",
+        "ish",
+        "ment"
+      ],
+      "stressIndex": 1,
+      "tip": "重音在第二音节",
+      "pitfall": "别吞掉最后一个音节",
+      "examples": [
+        "We review the replenishment plan weekly."
+      ]
+    },
+    "targetText": "replenishment",
+    "transcript": "",
+    "result": "unclear",
+    "heardAs": null,
+    "confidence": 0.44,
+    "alternatives": [
+      "replenishments",
+      "replenishment"
+    ],
+    "recentResults": [
+      "missed",
+      "missed",
+      "missed"
+    ]
+  },
+  {
+    "id": 26,
+    "word": "supplier",
+    "card": null,
+    "targetText": "supplier",
+    "transcript": "supplie",
+    "result": "missed",
+    "heardAs": "supplie",
+    "confidence": 0.45,
+    "alternatives": [],
+    "recentResults": [
+      "unclear",
+      "missed"
+    ]
+  },
+  {
+    "id": 27,
+    "word": "accuracy",
+    "card": {
+      "ipa": "/ˈækjərəsi/",
+      "syllables": [
+        "ac",
+        "cu",
+        "ra",
+        "cy"
+      ],
+      "stressIndex": 0,
+      "tip": "第一个音节重读",
+      "pitfall": null,
+      "examples": []
+    },
+    "targetText": "accuracy",
+    "transcript": "accurac",
+    "result": "unclear",
+    "heardAs": "accurac",
+    "confidence": 0.46,
+    "alternatives": [],
+    "recentResults": [
+      "clear",
+      "unclear"
+    ]
+  },
+  {
+    "id": 28,
+    "word": "throughput",
+    "card": null,
+    "targetText": "throughput",
+    "transcript": "throughpu",
+    "result": "missed",
+    "heardAs": "throughpu",
+    "confidence": 0.47,
+    "alternatives": [
+      "throughputs",
+      "throughput"
+    ],
+    "recentResults": [
+      "missed",
+      "clear",
+      "missed",
+      "clear",
+      "missed"
+    ]
+  },
+  {
+    "id": 29,
+    "word": "stocktake",
+    "card": null,
+    "targetText": "stocktake",
+    "transcript": "stocktak",
+    "result": "unclear",
+    "heardAs": "stocktak",
+    "confidence": 0.48,
+    "alternatives": [],
+    "recentResults": []
+  },
+  {
+    "id": 30,
+    "word": "allocation",
+    "card": null,
+    "targetText": "allocation",
+    "transcript": "",
+    "result": "missed",
+    "heardAs": null,
+    "confidence": null,
+    "alternatives": [],
+    "recentResults": [
+      "clear"
+    ]
+  }
+]

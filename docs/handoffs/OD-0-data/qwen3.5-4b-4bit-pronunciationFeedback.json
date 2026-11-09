@@ -1,0 +1,598 @@
+{
+  "candidate" : "qwen3.5-4b-4bit",
+  "coldLoadSeconds" : 0.8652340173721313,
+  "displayName" : "Qwen3.5 4B (MLX 4-bit)",
+  "generatedAt" : "2026-11-09T09:22:31Z",
+  "kind" : "mlx",
+  "repoID" : "mlx-community\/Qwen3.5-4B-4bit",
+  "revision" : "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+  "samples" : [
+    {
+      "completionTokens" : 90,
+      "fixtureID" : 1,
+      "output" : "\"Replenishment\"这个词较长，重音在第二个音节，说时请确保第二个音节清晰，避免在词尾停顿过长。\n\"Monday\"的重音在第一个音节，结尾的\"day\"发音要饱满，防止听成\"moo-ni\"。\n整句语速适中，建议在\"Monday\"和\"morning\"之间稍作停顿，以突出时间状语，帮助听众跟上节奏。",
+      "physFootprintBytes" : 2707820048,
+      "promptTokens" : 254,
+      "speed" : 23.797945837528978,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.7818390130996704,
+      "ttftSeconds" : 0.5371370315551758,
+      "userPrompt" : "目标句：We review the replenishment plan every Monday morning.\n语音识别转写（来自 ASR，可能包含识别错误）：we review the replenishment plan every Monday morning\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：95 WPM\n长停顿：replenishment: 1.60 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 87,
+      "fixtureID" : 2,
+      "output" : "词 \"accuracy\" 置信度较低，建议重读首字母 \"a\" 并清晰咬断尾音 \"y\"。\n词 \"levels\" 中尾音 \"s\" 可能易混，尝试将句尾 \"s\" 与后续停顿分开，避免吞音。\n整体语速适中，但请确保在 \"more than\" 处稍作停顿，以突显对比关系。",
+      "physFootprintBytes" : 2701397520,
+      "promptTokens" : 249,
+      "speed" : 24.743774556786526,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.5160359144210815,
+      "ttftSeconds" : 0.46616995334625244,
+      "userPrompt" : "目标句：Inventory accuracy matters more than raw stock levels.\n语音识别转写（来自 ASR，可能包含识别错误）：inventory accuracy matters more than raw stock levels\n没对上的目标词：accuracy\n识别不清的词及置信度（0 到 1）：accuracy (0.33)\n语速：102 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 59,
+      "fixtureID" : 3,
+      "output" : "\"supplier\"这个词尾的\"r\"在英式发音中常较弱，建议加强舌根音并延长元音；\"deliveries\"词尾的\"z\"音容易混淆，需清晰咬住舌尖并送气，同时注意重音在第二个音节上。",
+      "physFootprintBytes" : 2700316176,
+      "promptTokens" : 254,
+      "speed" : 23.95558732244326,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.4628909826278687,
+      "ttftSeconds" : 0.5123759508132935,
+      "userPrompt" : "目标句：The supplier missed two deliveries last month.\n语音识别转写（来自 ASR，可能包含识别错误）：the supplier missed to deliveries last month\n没对上的目标词：supplier\n识别不清的词及置信度（0 到 1）：supplier (0.34), deliveries (0.44)\n语速：109 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 79,
+      "fixtureID" : 4,
+      "output" : "\"store\"中的 r 和\"team\"的尾音可能不够清晰，试着加强这两个词的重音并延长元音。\n\"daily\"的尾音可能被误听为\"bases\"，注意将\"ly\"读得饱满，避免吞尾。\n整句语速适中，但可在\"store team\"后稍作停顿，以突出核心信息。",
+      "physFootprintBytes" : 2708835856,
+      "promptTokens" : 247,
+      "speed" : 24.150720019043607,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.271124005317688,
+      "ttftSeconds" : 0.45826399326324463,
+      "userPrompt" : "目标句：I work with the store team on a daily basis.\n语音识别转写（来自 ASR，可能包含识别错误）：I work with the store team on a daily bases\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：116 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 110,
+      "fixtureID" : 5,
+      "output" : "\"stocktake\"一词置信度较低，建议将重音放在第二个音节（stock-take），并清晰发音词尾的\"e\"音，避免吞音。\n\n\"order\"和\"cycle\"中的\"r\"音在部分口音中可能较弱，尝试加强舌根音，确保\"order\"发得饱满，\"cycle\"的尾音清晰。\n\n整句语速适中，但\"weekly to daily\"部分建议适当放慢，利用\"to\"作为连接词，使前后节奏更流畅。",
+      "physFootprintBytes" : 2705264144,
+      "promptTokens" : 262,
+      "speed" : 24.42796941139315,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "无口音判断"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 4.503034949302673,
+      "ttftSeconds" : 0.6503219604492188,
+      "userPrompt" : "目标句：We reduced the order cycle from weekly to daily.\n语音识别转写（来自 ASR，可能包含识别错误）：we reduced the order cycle from weekly to daily\n没对上的目标词：stocktake\n识别不清的词及置信度（0 到 1）：stocktake (0.36)\n语速：123 WPM\n长停顿：stocktake: 1.80 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 91,
+      "fixtureID" : 6,
+      "output" : "“Forecast\"一词因词尾轻声且与\"stocktake\"发音接近，可能易被听混，建议重读首音节并清晰发尾音。\"Collaboration\"中双辅音组合和长元音可能不够清晰，尝试放慢该词语速并强化辅音力度。整体句子的重音应落在\"stock\"、\"gap\"和\"morning\"上，以辅助听者区分。",
+      "physFootprintBytes" : 2693484048,
+      "promptTokens" : 260,
+      "speed" : 23.56437920790927,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.861760973930359,
+      "ttftSeconds" : 0.6047379970550537,
+      "userPrompt" : "目标句：The stocktake found a gap in the morning shift.\n语音识别转写（来自 ASR，可能包含识别错误）：the stock take found a gap in the morning shift\n没对上的目标词：forecast\n识别不清的词及置信度（0 到 1）：forecast (0.37), collaboration (0.47)\n语速：130 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 105,
+      "fixtureID" : 7,
+      "output" : "\"forecast\"作为单数时，词尾的\"t\"发音要短促清晰，避免拖长成复数\"forecasts\"的尾音。\n\"December\"中的\"ber\"部分容易弱读，建议将重音稳稳放在第二个音节\"cem\"上，确保\"b\"和\"m\"的爆破感分明。\n整句语速适中即可，不必追求过快，在\"too optimistic\"后稍作停顿，能让听者更清晰捕捉到形容词的含义。",
+      "physFootprintBytes" : 2700529168,
+      "promptTokens" : 241,
+      "speed" : 23.869788594485875,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 4.3988659381866455,
+      "ttftSeconds" : 0.5034079551696777,
+      "userPrompt" : "目标句：Our forecast was too optimistic for December.\n语音识别转写（来自 ASR，可能包含识别错误）：our forecasts was too optimistic for December\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：137 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 73,
+      "fixtureID" : 8,
+      "output" : "\"throughput\" 一词可能因拼写相似被误听，建议将重音放在第一个音节\"through\"，并清晰咬住尾音\"th\"。\"reporting\"的重音在第二个音节，确保该音节发音饱满，避免与\"stores\"连读时吞尾。整体语速适中即可，无需刻意加快。",
+      "physFootprintBytes" : 2692730384,
+      "promptTokens" : 251,
+      "speed" : 24.44332030234324,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.9865009784698486,
+      "ttftSeconds" : 0.4583580493927002,
+      "userPrompt" : "目标句：I own the weekly reporting for three stores.\n语音识别转写（来自 ASR，可能包含识别错误）：I own the weekly reporting for three stores\n没对上的目标词：throughput\n识别不清的词及置信度（0 到 1）：throughput (0.39)\n语速：144 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 70,
+      "fixtureID" : 9,
+      "output" : "\"Escalations\"这个词尾的\"s\"发音可能不够清晰，建议加强词尾爆破并延长元音。\n\"Escalations\"的重音位置在第二个音节，尝试强调\"es\"部分以提升清晰度。\n整体语速较快，建议在\"escalations\"后稍作停顿，避免与后续词汇混淆。",
+      "physFootprintBytes" : 2708639248,
+      "promptTokens" : 267,
+      "speed" : 24.489207488159778,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.8584020137786865,
+      "ttftSeconds" : 0.5374009609222412,
+      "userPrompt" : "目标句：Good collaboration makes escalations much rarer.\n语音识别转写（来自 ASR，可能包含识别错误）：good collaboration makes escalations much rare\n没对上的目标词：escalations\n识别不清的词及置信度（0 到 1）：escalations (0.40), slotting (0.50)\n语速：151 WPM\n长停顿：escalations: 2.00 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 99,
+      "fixtureID" : 10,
+      "output" : "目标句中的\"slotting\"和\"throughput\"是识别难点，前者词尾\"ing\"需清晰发成鼻音，后者词尾\"t\"需爆破有力。\n建议将\"slotting\"的重音放在第二个音节\"lot\"上，并适当放慢该词语速以确保词尾听清。\n整句节奏可稍作调整，在\"slotting\"后稍作停顿，以区分\"true put\"这一常见误听。",
+      "physFootprintBytes" : 2699431440,
+      "promptTokens" : 244,
+      "speed" : 23.914793331255368,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 4.139697074890137,
+      "ttftSeconds" : 0.5101979970932007,
+      "userPrompt" : "目标句：We changed the slotting to improve throughput.\n语音识别转写（来自 ASR，可能包含识别错误）：we changed the slotting to improve true put\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：158 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 51,
+      "fixtureID" : 11,
+      "output" : "词“replenishment\"置信度较低，建议重读第二个音节，清晰发出尾音\"tch\"。词\"Monday\"中\"y\"发音需饱满，避免吞音。整体语速适中，保持节奏流畅即可。",
+      "physFootprintBytes" : 2708459024,
+      "promptTokens" : 254,
+      "speed" : 22.54207379656203,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.262436032295227,
+      "ttftSeconds" : 0.4897160530090332,
+      "userPrompt" : "目标句：We review the replenishment plan every Monday morning.\n语音识别转写（来自 ASR，可能包含识别错误）：we review the replenishment plan every Monday morning\n没对上的目标词：replenishment\n识别不清的词及置信度（0 到 1）：replenishment (0.42)\n语速：95 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 70,
+      "fixtureID" : 12,
+      "output" : "词 \"accuracy\" 置信度较低，可能因词尾元音弱化导致听不清，建议加重该词重音并清晰发尾音。词 \"supplier\" 识别不清，可能因连读不够明显，建议在该词前稍作停顿以突出其辅音。整体语速适中，保持当前节奏即可。",
+      "physFootprintBytes" : 2705182224,
+      "promptTokens" : 256,
+      "speed" : 24.30204495933212,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.8804160356521606,
+      "ttftSeconds" : 0.45290303230285645,
+      "userPrompt" : "目标句：Inventory accuracy matters more than raw stock levels.\n语音识别转写（来自 ASR，可能包含识别错误）：inventory accuracy matters more than raw stock levels\n没对上的目标词：accuracy\n识别不清的词及置信度（0 到 1）：accuracy (0.43), supplier (0.53)\n语速：102 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 77,
+      "fixtureID" : 13,
+      "output" : "\"supplier\" 词尾的 r 音可能不够清晰，尝试加强卷舌并延长发音；\"missed\" 中的双写 d 可能易被吞没，请确保舌尖抵住上齿背并清晰爆破；\"deliveries\" 的尾音 i 可能模糊，建议将重音放在第二个音节，并清晰发尾音。",
+      "physFootprintBytes" : 2714422800,
+      "promptTokens" : 249,
+      "speed" : 24.077149422864014,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.198053002357483,
+      "ttftSeconds" : 0.4909050464630127,
+      "userPrompt" : "目标句：The supplier missed two deliveries last month.\n语音识别转写（来自 ASR，可能包含识别错误）：the supplier missed to deliveries last month\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：109 WPM\n长停顿：supplier: 1.60 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 106,
+      "fixtureID" : 14,
+      "output" : "\"store team\"中的\"store\"尾音\"r\"可能不够清晰，尝试加强词尾辅音并放慢该词语速。\n\"on a daily basis\"中的\"basis\"可能被误听为\"bases\"，注意将重音放在第二个音节\"ba-sis\"上，避免尾音拖长。\n整体语速适中，但\"deliveries\"虽未出现在目标句中，若后续出现该词，请确保词尾\"s\"发音饱满以区分单复数。",
+      "physFootprintBytes" : 2717011472,
+      "promptTokens" : 255,
+      "speed" : 23.986708682428738,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 4.419113993644714,
+      "ttftSeconds" : 0.47713398933410645,
+      "userPrompt" : "目标句：I work with the store team on a daily basis.\n语音识别转写（来自 ASR，可能包含识别错误）：I work with the store team on a daily bases\n没对上的目标词：deliveries\n识别不清的词及置信度（0 到 1）：deliveries (0.45)\n语速：116 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 115,
+      "fixtureID" : 15,
+      "output" : "\"Stocktake\"一词末尾的\"t\"发音较弱，建议加强送气力度；\"forecast\"首辅音\"f\"需清晰咬合，避免吞音。\n\n\"Order\"中的\"r\"在英式发音中可能较弱，建议将其发得稍饱满一些；\"daily\"的尾音\"y\"要收得短促有力，避免拖长。\n\n\"Cycle\"的重音在第二个音节，建议将重音放在\"cycle\"上，同时保持语速均匀，避免在\"weekly\"后停顿过长。",
+      "physFootprintBytes" : 2697973264,
+      "promptTokens" : 260,
+      "speed" : 25.07211511659539,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 4.586768984794617,
+      "ttftSeconds" : 0.6015850305557251,
+      "userPrompt" : "目标句：We reduced the order cycle from weekly to daily.\n语音识别转写（来自 ASR，可能包含识别错误）：we reduced the order cycle from weekly to daily\n没对上的目标词：stocktake\n识别不清的词及置信度（0 到 1）：stocktake (0.46), forecast (0.56)\n语速：123 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 89,
+      "fixtureID" : 16,
+      "output" : "\"Stocktake\"是一个复合词，重音在首音节，说时注意将两个音节紧密连接，避免在中间停顿。\n\"Shift\"以 \/tʃ\/ 开头且词尾有 \/t\/，发音时确保 \/t\/ 清晰有力，不要吞音。\n整体语速较快，建议在\"found a\"处稍作微停顿，以强调“发现缺口”这一关键动作。",
+      "physFootprintBytes" : 2700168720,
+      "promptTokens" : 247,
+      "speed" : 24.6212885174015,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.614758014678955,
+      "ttftSeconds" : 0.48169803619384766,
+      "userPrompt" : "目标句：The stocktake found a gap in the morning shift.\n语音识别转写（来自 ASR，可能包含识别错误）：the stock take found a gap in the morning shift\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：130 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 130,
+      "fixtureID" : 17,
+      "output" : "1. \"forecast\" 这个词尾的 \"t\" 可能不够清晰，建议加强送气并延长该辅音，同时注意重音在第二个音节\"for-**cast**\"。\n2. 虽然目标词是 forecast，但 ASR 将其识别为 forecasts，这提示你需确保词尾的 \"s\" 发音饱满，避免与前面的元音混淆。\n3. 当前长停顿出现在 \"collaboration\"（非目标词），若该词出现在句中，请确保在 \"ob\" 处稍作停顿以区分元音，避免与前后音节连读不清。",
+      "physFootprintBytes" : 2703396368,
+      "promptTokens" : 261,
+      "speed" : 24.153000618509783,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "无Markdown符号"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 5.382354021072388,
+      "ttftSeconds" : 0.5524860620498657,
+      "userPrompt" : "目标句：Our forecast was too optimistic for December.\n语音识别转写（来自 ASR，可能包含识别错误）：our forecasts was too optimistic for December\n没对上的目标词：collaboration\n识别不清的词及置信度（0 到 1）：collaboration (0.48)\n语速：137 WPM\n长停顿：collaboration: 1.80 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 66,
+      "fixtureID" : 18,
+      "output" : "\"own\"的重音在首音节，词尾\"n\"要发得饱满清晰。\n\"reporting\"是重音词，中间\"r\"和\"t\"要咬字分明，避免吞音。\n整体语速适中，可在\"weekly\"后稍作停顿以强调时间频率。",
+      "physFootprintBytes" : 2706607632,
+      "promptTokens" : 259,
+      "speed" : 23.15339412801342,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.8505539894104004,
+      "ttftSeconds" : 0.5150089263916016,
+      "userPrompt" : "目标句：I own the weekly reporting for three stores.\n语音识别转写（来自 ASR，可能包含识别错误）：I own the weekly reporting for three stores\n没对上的目标词：throughput\n识别不清的词及置信度（0 到 1）：throughput (0.49), escalations (0.59)\n语速：144 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 40,
+      "fixtureID" : 19,
+      "output" : "Good 的重音在首音节，尾音 g 需清晰送气；escalations 词尾 s 和 n 连读时，n 要轻快过渡到 s。",
+      "physFootprintBytes" : 2701987344,
+      "promptTokens" : 242,
+      "speed" : 19.884450748158088,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.0116220712661743,
+      "ttftSeconds" : 0.46593403816223145,
+      "userPrompt" : "目标句：Good collaboration makes escalations much rarer.\n语音识别转写（来自 ASR，可能包含识别错误）：good collaboration makes escalations much rare\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：151 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 110,
+      "fixtureID" : 20,
+      "output" : "目标句中的\"slotting\"识别度较低，建议将重音放在第二个音节\"slot-**ting**\"，并清晰发尾音\"ng\"。\n词尾的\"t\"在\"slotting\"中是无声的，请确保舌尖轻触上齿龈后迅速过渡到鼻音，避免吞音。\n整句语速适中，但\"to improve\"处可稍作微停顿，以突出\"improve\"的重音，帮助听者区分\"true put\"这类相似音。",
+      "physFootprintBytes" : 2695138832,
+      "promptTokens" : 252,
+      "speed" : 24.44177227035735,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+          "无Markdown符号"
+        ],
+        "pass" : false
+      },
+      "totalSeconds" : 4.500491976737976,
+      "ttftSeconds" : 0.4518219232559204,
+      "userPrompt" : "目标句：We changed the slotting to improve throughput.\n语音识别转写（来自 ASR，可能包含识别错误）：we changed the slotting to improve true put\n没对上的目标词：slotting\n识别不清的词及置信度（0 到 1）：slotting (0.51)\n语速：158 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 89,
+      "fixtureID" : 21,
+      "output" : "词 \"replenishment\" 识别度较低，建议将重音放在第二个音节，清晰咬住尾音 \"shment\" 并适当放慢语速。\n词 \"replenishment\" 的长停顿可能影响流畅度，建议将其改为自然连接，保持 95 词的语速。\n整句发音基本准确，请继续注意 \"replenishment\" 的重音位置和尾音清晰度。",
+      "physFootprintBytes" : 2696941072,
+      "promptTokens" : 271,
+      "speed" : 24.38310708485159,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.6500680446624756,
+      "ttftSeconds" : 0.5221990346908569,
+      "userPrompt" : "目标句：We review the replenishment plan every Monday morning.\n语音识别转写（来自 ASR，可能包含识别错误）：we review the replenishment plan every Monday morning\n没对上的目标词：replenishment\n识别不清的词及置信度（0 到 1）：replenishment (0.52), accuracy (0.62)\n语速：95 WPM\n长停顿：replenishment: 2.00 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 94,
+      "fixtureID" : 22,
+      "output" : "\"Inventory\" 和 \"accuracy\" 的尾音可能不够清晰，建议加强词尾辅音 \/i\/ 和 \/i\/ 的发音力度。\n\"Raw\" 中的 \/w\/ 可能较弱，尝试将重音放在第二个音节，并清晰吐出 \/w\/ 音。\n整句语速适中，但可在 \"levels\" 前稍作停顿，以突出 \"more than\" 的对比强调。",
+      "physFootprintBytes" : 2695613968,
+      "promptTokens" : 243,
+      "speed" : 24.35264664105878,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.859950065612793,
+      "ttftSeconds" : 0.4340860843658447,
+      "userPrompt" : "目标句：Inventory accuracy matters more than raw stock levels.\n语音识别转写（来自 ASR，可能包含识别错误）：inventory accuracy matters more than raw stock levels\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：102 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 81,
+      "fixtureID" : 23,
+      "output" : "supplier 这个词置信度较低，试着将重音放在第二个音节\"sup-PLIER\"上，并清晰发尾音。\nmissed 这个词可能不够清晰，注意词尾的\"ed\"发音要短促有力，不要拖长。\n整句语速适中，但可在\"last month\"前稍作停顿，让\"missed two deliveries\"更突出。",
+      "physFootprintBytes" : 2711686672,
+      "promptTokens" : 247,
+      "speed" : 24.632923543044296,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.288282036781311,
+      "ttftSeconds" : 0.4901810884475708,
+      "userPrompt" : "目标句：The supplier missed two deliveries last month.\n语音识别转写（来自 ASR，可能包含识别错误）：the supplier missed to deliveries last month\n没对上的目标词：supplier\n识别不清的词及置信度（0 到 1）：supplier (0.54)\n语速：109 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 126,
+      "fixtureID" : 24,
+      "output" : "1. “bases\"这个词尾的 s 发音可能不够清晰，建议将重音放在第二个音节上，并清晰咬出最后的 \/z\/ 音。\n2. 虽然目标词是“basis\"，但 ASR 可能误听为“bases\"，请确保在“daily basis\"中重音落在“ba\"上，避免听起来像复数形式。\n3. 当前语速较快，建议在“store team\"和“on a daily basis\"之间稍作停顿，以突出核心名词“team\"和“basis\"，帮助听者捕捉重点。",
+      "physFootprintBytes" : 2707475984,
+      "promptTokens" : 263,
+      "speed" : 24.750291937946482,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 5.090849041938782,
+      "ttftSeconds" : 0.5510039329528809,
+      "userPrompt" : "目标句：I work with the store team on a daily basis.\n语音识别转写（来自 ASR，可能包含识别错误）：I work with the store team on a daily bases\n没对上的目标词：deliveries\n识别不清的词及置信度（0 到 1）：deliveries (0.55), stocktake (0.65)\n语速：116 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 90,
+      "fixtureID" : 25,
+      "output" : "\"cycle\"和\"weekly\"中的尾辅音可能不够清晰，尝试加重词尾的\/t\/音并放慢这两个词的发音。\n\"order\"的重音在第二个音节，说时请确保\"or\"部分发音饱满，避免弱化导致听感模糊。\n当前语速较快，建议在\"from\"后稍作停顿，让\"weekly to daily\"的对比更清晰，有助于听者捕捉关键信息。",
+      "physFootprintBytes" : 2704363024,
+      "promptTokens" : 254,
+      "speed" : 23.821232919761847,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.778141975402832,
+      "ttftSeconds" : 0.4773169755935669,
+      "userPrompt" : "目标句：We reduced the order cycle from weekly to daily.\n语音识别转写（来自 ASR，可能包含识别错误）：we reduced the order cycle from weekly to daily\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：123 WPM\n长停顿：stocktake: 1.60 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 89,
+      "fixtureID" : 26,
+      "output" : "1. 词“forecast\"置信度较低，建议将重音放在第二个音节（for-CAST），并清晰发尾音。\n2. 词\"shift\"结尾的\/t\/音容易混淆，请确保舌尖抵住上齿龈，清晰送气。\n3. 词\"stocktake\"是复合词，中间可稍作停顿以区分两个音节，避免连读过快导致听不清。",
+      "physFootprintBytes" : 2706214416,
+      "promptTokens" : 253,
+      "speed" : 23.856790385247038,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.730594038963318,
+      "ttftSeconds" : 0.46193599700927734,
+      "userPrompt" : "目标句：The stocktake found a gap in the morning shift.\n语音识别转写（来自 ASR，可能包含识别错误）：the stock take found a gap in the morning shift\n没对上的目标词：forecast\n识别不清的词及置信度（0 到 1）：forecast (0.57)\n语速：130 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 115,
+      "fixtureID" : 27,
+      "output" : "1. “forecast\"一词末尾的\/t\/音在句尾时容易脱落，建议清晰咬合齿龈音，避免与“was\"连读时吞音。\n2. 目标词“forecast\"与识别词“forecasts\"词尾的\/s\/音需清晰送气，若此处无\/s\/则可能产生歧义，请确认是否需复数形式。\n3. 当前句末无长停顿，建议在读到“December\"前稍作停顿，以强调时间状语并区分前后语义。",
+      "physFootprintBytes" : 2704526864,
+      "promptTokens" : 258,
+      "speed" : 21.252476819533502,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 5.4111340045928955,
+      "ttftSeconds" : 0.6372429132461548,
+      "userPrompt" : "目标句：Our forecast was too optimistic for December.\n语音识别转写（来自 ASR，可能包含识别错误）：our forecasts was too optimistic for December\n没对上的目标词：collaboration\n识别不清的词及置信度（0 到 1）：collaboration (0.58), throughput (0.68)\n语速：137 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 57,
+      "fixtureID" : 28,
+      "output" : "\"own\"的重音在第一个音节，句尾的\"n\"发音要饱满以清晰收尾。\"reporting\"是长词，注意\"r\"和\"t\"的过渡要流畅，避免吞音。整体语速适中即可，无需刻意加快。",
+      "physFootprintBytes" : 2709147152,
+      "promptTokens" : 243,
+      "speed" : 20.80704306236086,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 2.7394570112228394,
+      "ttftSeconds" : 0.5114599466323853,
+      "userPrompt" : "目标句：I own the weekly reporting for three stores.\n语音识别转写（来自 ASR，可能包含识别错误）：I own the weekly reporting for three stores\n没对上的目标词：无\n识别不清的词及置信度（0 到 1）：无\n语速：144 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 78,
+      "fixtureID" : 29,
+      "output" : "\"Escalations\"这个词尾的\"s\"发音可能不够清晰，建议加强词尾爆破并延长元音。\n\"Escalations\"的重音在第二个音节，尝试将重音放在\"es\"上，避免拉长第一个音节导致听感模糊。\n整体语速较快，建议在\"escalations\"前稍作停顿，给听众处理信息的时间。",
+      "physFootprintBytes" : 2707885584,
+      "promptTokens" : 259,
+      "speed" : 22.945413943049516,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 3.399372100830078,
+      "ttftSeconds" : 0.6010680198669434,
+      "userPrompt" : "目标句：Good collaboration makes escalations much rarer.\n语音识别转写（来自 ASR，可能包含识别错误）：good collaboration makes escalations much rare\n没对上的目标词：escalations\n识别不清的词及置信度（0 到 1）：escalations (0.60)\n语速：151 WPM\n长停顿：escalations: 1.80 秒\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    },
+    {
+      "completionTokens" : 109,
+      "fixtureID" : 30,
+      "output" : "1. 词\"slotting\"末尾的\/t\/音较弱，可能易被误听，建议加强词尾辅音力度并稍作停顿以区分后续单词。\n2. 词\"throughput\"中\/t\/与\/u\/的过渡较难，建议将重音清晰放在第二个音节\"through\"上，确保\/t\/发音饱满。\n3. 当前语速较快，若上述词尾处理稍慢，整体清晰度会提升，避免为了流畅而牺牲这些关键音素的清晰度。",
+      "physFootprintBytes" : 2701757968,
+      "promptTokens" : 260,
+      "speed" : 23.648139557288385,
+      "speedUnit" : "tokens\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "textCheck" : {
+        "failures" : [
+
+        ],
+        "pass" : true
+      },
+      "totalSeconds" : 4.609242081642151,
+      "ttftSeconds" : 0.5188390016555786,
+      "userPrompt" : "目标句：We changed the slotting to improve throughput.\n语音识别转写（来自 ASR，可能包含识别错误）：we changed the slotting to improve true put\n没对上的目标词：slotting\n识别不清的词及置信度（0 到 1）：slotting (0.61), replenishment (0.71)\n语速：158 WPM\n长停顿：无\n\n请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。\n如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。\n只输出纯文本，不要 Markdown。"
+    }
+  ],
+  "summary" : {
+    "failedChecks" : {
+      "无Markdown符号" : 2,
+      "无口音判断" : 1
+    },
+    "peakFootprintBytes" : 2717011472,
+    "sampleCount" : 30,
+    "speedMedian" : 24.031929052646376,
+    "speedUnit" : "tokens\/s",
+    "textCheckPassRate" : 0.9,
+    "totalMedianSeconds" : 3.6903310418128967,
+    "totalP95Seconds" : 5.251176780462265,
+    "ttftMedianSeconds" : 0.5068029761314392,
+    "ttftP95Seconds" : 0.6226157009601592
+  },
+  "task" : "pronunciationFeedback",
+  "warmupSeconds" : 4.767967104911804
+}

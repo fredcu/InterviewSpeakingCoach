@@ -16,7 +16,19 @@ enum LLMError: LocalizedError {
     }
 }
 
+enum LLMTask: String {
+    case firstQuestion
+    case modelAnswer
+    case evaluate
+    case wordCard
+    case pronunciationFeedback
+    case wordDrillFeedback
+}
+
 struct LLMConfiguration {
+    static let openAIBaseURL = "https://api.openai.com/v1"
+
+    let provider: ModelProvider
     let serverURL: String
     let modelID: String
     let token: String
@@ -24,10 +36,34 @@ struct LLMConfiguration {
     let jobDescription: String
     let resumeNotes: String
 
+    init(provider: ModelProvider = .local,
+         serverURL: String,
+         modelID: String,
+         token: String = "",
+         jobTitle: String = "",
+         jobDescription: String = "",
+         resumeNotes: String = "") {
+        self.provider = provider
+        self.serverURL = serverURL
+        self.modelID = modelID
+        self.token = token
+        self.jobTitle = jobTitle
+        self.jobDescription = jobDescription
+        self.resumeNotes = resumeNotes
+    }
+
     @MainActor init(from settings: AppSettings) {
-        serverURL = settings.serverURL
-        modelID = settings.modelID
-        token = settings.accessToken
+        provider = settings.provider
+        switch settings.provider {
+        case .local:
+            serverURL = settings.serverURL
+            modelID = settings.modelID
+            token = settings.accessToken
+        case .openAI:
+            serverURL = Self.openAIBaseURL
+            modelID = settings.openAIModelID
+            token = settings.openAIKey
+        }
         jobTitle = settings.jobTitle
         jobDescription = settings.jobDescription
         resumeNotes = settings.resumeNotes
@@ -36,6 +72,16 @@ struct LLMConfiguration {
 
 struct LLMClient {
     let configuration: LLMConfiguration
+    let session: URLSession
+    let usageLogURL: URL?
+
+    init(configuration: LLMConfiguration,
+         session: URLSession = .shared,
+         usageLogURL: URL? = nil) {
+        self.configuration = configuration
+        self.session = session
+        self.usageLogURL = usageLogURL
+    }
 
     private var baseURL: URL? {
         let text = configuration.serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -47,8 +93,18 @@ struct LLMClient {
 
     func connectivityCheck() async throws -> String {
         let items = try await availableModels()
-        guard let first = items.first else { throw LLMError.serverError("未发现已加载/可用模型") }
-        return "已连接：\(items.count) 个模型；首选 \(first)"
+        switch configuration.provider {
+        case .local:
+            guard let first = items.first else { throw LLMError.serverError("未发现已加载/可用模型") }
+            return "已连接：\(items.count) 个模型；首选 \(first)"
+        case .openAI:
+            var text = "已连接 OpenAI"
+            let model = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !model.isEmpty {
+                text += items.contains(model) ? "；模型可用" : "；未找到该模型"
+            }
+            return text
+        }
     }
 
     func firstQuestion() async throws -> String {
@@ -57,7 +113,7 @@ struct LLMClient {
         Start a realistic in-person interview now. Ask ONE natural, spoken-English opening question.
         No markdown, no answer, no preamble. Under 35 words.
         """
-        return try await complete(system: system, user: user)
+        return try await complete(system: system, user: user, task: .firstQuestion)
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
@@ -68,7 +124,7 @@ struct LLMClient {
 
         Write 120–180 words, in plain text with no markdown. Use only facts explicitly present in the candidate's resume and the job description. Do not invent numbers, responsibilities, or results. Make it sound natural when spoken aloud.
         """
-        return try await complete(system: PromptLibrary.system(job: configuration), user: user)
+        return try await complete(system: PromptLibrary.system(job: configuration), user: user, task: .modelAnswer)
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
@@ -76,19 +132,20 @@ struct LLMClient {
                                transcript: String,
                                mismatchedWords: [String],
                                metrics: SpeechMetrics?) async throws -> String {
-        try await complete(system: PromptLibrary.system(job: configuration),
+        try await complete(system: PromptLibrary.lightSystem(),
                            user: Self.pronunciationFeedbackPrompt(target: target,
                                                                  transcript: transcript,
                                                                  mismatchedWords: mismatchedWords,
-                                                                 metrics: metrics))
+                                                                 metrics: metrics),
+                           task: .pronunciationFeedback)
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     func wordCard(word: String, context: String?) async throws -> WordCard {
-        let system = PromptLibrary.system(job: configuration)
+        let system = PromptLibrary.lightSystem()
         let user = Self.wordCardPrompt(word: word, context: context)
         return try await Self.wordCard(word: word) {
-            try await complete(system: system, user: user)
+            try await complete(system: system, user: user, task: .wordCard)
         }
     }
 
@@ -115,7 +172,7 @@ struct LLMClient {
                            alternatives: [String],
                            recentResults: [DrillResult]) async throws -> String {
         guard result != .clear else { return "" }
-        return try await complete(system: PromptLibrary.system(job: configuration),
+        return try await complete(system: PromptLibrary.lightSystem(),
                                   user: Self.wordDrillFeedbackPrompt(word: word,
                                                                      card: card,
                                                                      targetText: targetText,
@@ -124,7 +181,8 @@ struct LLMClient {
                                                                      heardAs: heardAs,
                                                                      confidence: confidence,
                                                                      alternatives: alternatives,
-                                                                     recentResults: recentResults))
+                                                                     recentResults: recentResults),
+                                  task: .wordDrillFeedback)
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
@@ -290,7 +348,7 @@ struct LLMClient {
         If there is not another question, nextQuestion MUST be empty.
         JSON only, no markdown or reasoning tags.
         """
-        let raw = try await complete(system: system, user: user)
+        let raw = try await complete(system: system, user: user, task: .evaluate)
         guard let object = PromptLibrary.extractJSONObject(raw),
               let data = object.data(using: .utf8),
               let review = try? JSONDecoder().decode(CoachReview.self, from: data) else {
@@ -306,44 +364,77 @@ struct LLMClient {
         var request = URLRequest(url: url)
         request.timeoutInterval = 15
         addToken(to: &request)
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
         try validate(response, data: data)
         return try JSONDecoder().decode(ModelSummary.self, from: data).data.map(\.id)
     }
 
-    private func complete(system: String, user: String) async throws -> String {
+    private func complete(system: String, user: String, task: LLMTask) async throws -> String {
         guard let url = baseURL?.appendingPathComponent("chat").appendingPathComponent("completions") else {
             throw LLMError.invalidServerURL
         }
         let model = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
-        let selected: String?
-        if model.isEmpty {
-            selected = try await availableModels().first
-        } else {
+        let selected: String
+        switch configuration.provider {
+        case .local:
+            if model.isEmpty {
+                guard let first = try await availableModels().first, !first.isEmpty else {
+                    throw LLMError.serverError("请先在 LM Studio 加载一个聊天模型")
+                }
+                selected = first
+            } else {
+                selected = model
+            }
+        case .openAI:
+            guard !model.isEmpty else {
+                throw LLMError.serverError("请填写 OpenAI 模型 ID")
+            }
             selected = model
         }
-        guard let selected, !selected.isEmpty else {
-            throw LLMError.serverError("请先在 LM Studio 加载一个聊天模型")
+        let messages: [ChatMessage] = [.init(role: "system", content: system),
+                                      .init(role: "user", content: user)]
+        let payload: ChatCompletionRequest
+        switch configuration.provider {
+        case .local:
+            // thinking models spend ~600+ of these on reasoning
+            payload = ChatCompletionRequest(model: selected, messages: messages,
+                                            temperature: 0.35, max_tokens: 3000)
+        case .openAI:
+            // Some OpenAI models reject temperature and max_tokens.
+            payload = ChatCompletionRequest(model: selected, messages: messages,
+                                            max_completion_tokens: 3000)
         }
-        let payload = ChatCompletionRequest(model: selected,
-                                            messages: [.init(role: "system", content: system),
-                                                       .init(role: "user", content: user)],
-                                            temperature: 0.35,
-                                            max_tokens: 3000) // thinking models spend ~600+ of these on reasoning
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.timeoutInterval = 300 // 27B thinking model took ~112s for one review
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         addToken(to: &request)
         request.httpBody = try JSONEncoder().encode(payload)
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
         try validate(response, data: data)
-        let decoded = try JSONDecoder().decode(CompletionResult.self, from: data)
-        guard let content = decoded.choices.first?.message.content,
-              !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            throw LLMError.emptyResponse
+        let decoded = try JSONDecoder().decode(ChatCompletionResponse.self, from: data)
+        let content = decoded.choices.first?.message.content ?? ""
+        let trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
+        if configuration.provider == .openAI, trimmed.isEmpty,
+           decoded.choices.first?.finish_reason == "length" {
+            throw LLMError.serverError("输出被长度上限截断，请换一个模型。")
         }
+        guard !trimmed.isEmpty else { throw LLMError.emptyResponse }
+        recordUsage(decoded.usage, model: selected, task: task)
         return content
+    }
+
+    private func recordUsage(_ usage: ChatCompletionResponse.Usage?, model: String, task: LLMTask) {
+        guard let usage,
+              let promptTokens = usage.prompt_tokens,
+              let completionTokens = usage.completion_tokens else { return }
+        let entry = UsageLog.entry(provider: configuration.provider,
+                                   model: model,
+                                   task: task,
+                                   promptTokens: promptTokens,
+                                   cachedTokens: usage.prompt_tokens_details?.cached_tokens,
+                                   completionTokens: completionTokens)
+        UsageLog.append(entry, to: usageLogURL ?? UsageLog.defaultFileURL)
     }
 
     private func addToken(to request: inout URLRequest) {
@@ -354,6 +445,9 @@ struct LLMClient {
     private func validate(_ response: URLResponse, data: Data) throws {
         guard let http = response as? HTTPURLResponse else { return }
         guard (200...299).contains(http.statusCode) else {
+            if configuration.provider == .openAI, http.statusCode == 401 {
+                throw LLMError.serverError("OpenAI API Key 无效或没填")
+            }
             let detail = String(data: data.prefix(600), encoding: .utf8) ?? "HTTP \(http.statusCode)"
             throw LLMError.serverError("HTTP \(http.statusCode): \(detail)")
         }
@@ -363,8 +457,27 @@ struct LLMClient {
 private struct ChatCompletionRequest: Encodable {
     let model: String
     let messages: [ChatMessage]
-    let temperature: Double
-    let max_tokens: Int
+    var temperature: Double?
+    var max_tokens: Int?
+    var max_completion_tokens: Int?
+}
+
+private struct ChatCompletionResponse: Decodable {
+    struct Choice: Decodable {
+        struct Message: Decodable { var content: String? }
+        var message: Message
+        var finish_reason: String?
+    }
+
+    struct Usage: Decodable {
+        struct PromptTokensDetails: Decodable { var cached_tokens: Int? }
+        var prompt_tokens: Int?
+        var completion_tokens: Int?
+        var prompt_tokens_details: PromptTokensDetails?
+    }
+
+    var choices: [Choice]
+    var usage: Usage?
 }
 
 private struct ChatMessage: Encodable {
@@ -374,6 +487,11 @@ private struct ChatMessage: Encodable {
 
 enum PromptLibrary {
     static let sourceTextCharacterLimit = 9000
+
+    /// Lightweight tasks (word cards and pronunciation feedback) never need the JD or the resume.
+    static func lightSystem() -> String {
+        "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia."
+    }
 
     static func system(job: LLMConfiguration) -> String {
         """

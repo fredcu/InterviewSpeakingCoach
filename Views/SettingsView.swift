@@ -7,35 +7,77 @@ struct SettingsView: View {
     @State private var importedToResume = false
     @State private var alertMessage: String?
     @State private var editingField: EditableField?
+    @State private var pendingProvider: ModelProvider?
+    @State private var openAIStatus = "尚未检查"
+    @State private var todayTotals = UsageLog.Totals()
 
     var body: some View {
         Form {
-            Section("本地模型服务 · MLX") {
-                TextField("API URL (以 /v1 结尾)", text: $settings.serverURL)
+            Section("模型服务") {
+                Picker("模型服务", selection: providerSelection) {
+                    Text("本地").tag(ModelProvider.local)
+                    Text("OpenAI").tag(ModelProvider.openAI)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                if settings.provider == .local {
+                    TextField("API URL (以 /v1 结尾)", text: $settings.serverURL)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        .keyboardType(.URL)
+                        #endif
+                    TextField("模型 ID（留空自动选择第一个）", text: $settings.modelID)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        #endif
+                    SecureField("访问令牌（启用 LAN 服务时推荐）", text: $settings.accessToken)
+                    Button("检查模型连接") { coach.checkConnection(settings: settings) }
+                    Text(coach.connectionStatus)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     #if os(iOS)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
+                    Text("iPhone 请填写 Mac 的局域网地址，例如 http://192.168.1.20:1234/v1。127.0.0.1 是 iPhone 自己，不是 Mac。")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    #else
+                    Text("Mac 默认连接本机 LM Studio。先加载 MLX 模型并启动 Developer → Server。")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     #endif
-                TextField("模型 ID（留空自动选择第一个）", text: $settings.modelID)
-                    #if os(iOS)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    #endif
-                SecureField("访问令牌（启用 LAN 服务时推荐）", text: $settings.accessToken)
-                Button("检查模型连接") { coach.checkConnection(settings: settings) }
-                Text(coach.connectionStatus)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                #if os(iOS)
-                Text("iPhone 请填写 Mac 的局域网地址，例如 http://192.168.1.20:1234/v1。127.0.0.1 是 iPhone 自己，不是 Mac。")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                #else
-                Text("Mac 默认连接本机 LM Studio。先加载 MLX 模型并启动 Developer → Server。")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                #endif
+                } else {
+                    SecureField("API Key", text: $settings.openAIKey)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        #endif
+                    TextField("模型 ID", text: $settings.openAIModelID)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        #endif
+                    Button("检查连接") { checkOpenAIConnection() }
+                    Text(openAIStatus)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    HStack {
+                        Text("今日 tokens")
+                        Spacer()
+                        Text(todayTokensText)
+                    }
+                }
+            }
+            .alert("发送到 OpenAI？", isPresented: consentPrompt) {
+                Button("使用 OpenAI") {
+                    settings.openAIConsent = true
+                    settings.provider = .openAI
+                    pendingProvider = nil
+                    refreshTodayTotals()
+                }
+                Button("取消", role: .cancel) { pendingProvider = nil }
+            } message: {
+                Text("简历、JD 和你的回答转写会发送给 OpenAI。")
             }
             Section("目标岗位") {
                 TextField("职位名称", text: $settings.jobTitle)
@@ -73,6 +115,7 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("岗位与模型")
+        .onAppear { refreshTodayTotals() }
         .fileImporter(isPresented: $importing,
                       allowedContentTypes: DocumentTextImporter.supported) { result in
             do {
@@ -110,6 +153,49 @@ struct SettingsView: View {
             Button("确定", role: .cancel) { alertMessage = nil }
         } message: {
             Text(alertMessage ?? "")
+        }
+    }
+
+    private var providerSelection: Binding<ModelProvider> {
+        Binding(get: { settings.provider },
+                set: { requested in
+                    switch ProviderSwitch.decide(current: settings.provider,
+                                                  requested: requested,
+                                                  consent: settings.openAIConsent) {
+                    case .switchTo(let target):
+                        settings.provider = target
+                        refreshTodayTotals()
+                    case .needsConsent(let target):
+                        pendingProvider = target
+                    }
+                })
+    }
+
+    private var consentPrompt: Binding<Bool> {
+        Binding(get: { pendingProvider != nil },
+                set: { if !$0 { pendingProvider = nil } })
+    }
+
+    private var todayTokensText: String {
+        "输入 \(todayTotals.promptTokens)（缓存 \(todayTotals.cachedTokens)）· 输出 \(todayTotals.completionTokens)"
+    }
+
+    @MainActor
+    private func refreshTodayTotals() {
+        todayTotals = UsageLog.today(provider: .openAI)
+    }
+
+    @MainActor
+    private func checkOpenAIConnection() {
+        openAIStatus = "正在连接…"
+        let configuration = LLMConfiguration(from: settings)
+        Task {
+            do {
+                openAIStatus = try await LLMClient(configuration: configuration).connectivityCheck()
+            } catch {
+                openAIStatus = error.localizedDescription
+            }
+            refreshTodayTotals()
         }
     }
 

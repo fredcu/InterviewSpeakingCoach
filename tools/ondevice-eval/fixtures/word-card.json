@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "word": "replenishment",
+    "context": "We review replenishment plans every Monday morning."
+  },
+  {
+    "id": 2,
+    "word": "inventory",
+    "context": "Inventory accuracy matters more than raw stock levels."
+  },
+  {
+    "id": 3,
+    "word": "stakeholder",
+    "context": "The stakeholder asked for a weekly summary."
+  },
+  {
+    "id": 4,
+    "word": "supplier",
+    "context": "A supplier missed two deliveries last month."
+  },
+  {
+    "id": 5,
+    "word": "procurement",
+    "context": "Procurement owns the contract renewal."
+  },
+  {
+    "id": 6,
+    "word": "forecast",
+    "context": "The forecast was too optimistic for December."
+  },
+  {
+    "id": 7,
+    "word": "shipment",
+    "context": "The shipment arrived a day early."
+  },
+  {
+    "id": 8,
+    "word": "warehouse",
+    "context": "The warehouse team flagged a safety issue."
+  },
+  {
+    "id": 9,
+    "word": "stock-out",
+    "context": "A stock-out on the top seller cost us sales."
+  },
+  {
+    "id": 10,
+    "word": "allocation",
+    "context": "Allocation across stores needs a clearer rule."
+  },
+  {
+    "id": 11,
+    "word": "logistics",
+    "context": "Logistics is the bottleneck this quarter."
+  },
+  {
+    "id": 12,
+    "word": "audit",
+    "context": "The audit found three gaps in the process."
+  },
+  {
+    "id": 13,
+    "word": "shortage",
+    "context": "A shortage of pallets delayed the transfer."
+  },
+  {
+    "id": 14,
+    "word": "backorder",
+    "context": "The backorder list is longer than last week."
+  },
+  {
+    "id": 15,
+    "word": "consolidation",
+    "context": "Consolidation reduced our transport cost."
+  },
+  {
+    "id": 16,
+    "word": "collaboration",
+    "context": "Collaboration with the store team made the difference."
+  },
+  {
+    "id": 17,
+    "word": "analytical",
+    "context": "An analytical approach helped us find the pattern."
+  },
+  {
+    "id": 18,
+    "word": "initiative",
+    "context": "That initiative started in a single store."
+  },
+  {
+    "id": 19,
+    "word": "responsibility",
+    "context": "Responsibility for the number sits with me."
+  },
+  {
+    "id": 20,
+    "word": "cross-dock",
+    "context": "We cross-dock fast movers in the morning."
+  },
+  {
+    "id": 21,
+    "word": "day-to-day",
+    "context": "Day-to-day work is mostly exception handling."
+  },
+  {
+    "id": 22,
+    "word": "cost-effective",
+    "context": "A cost-effective fix was to change the order cycle."
+  },
+  {
+    "id": 23,
+    "word": "supplier's",
+    "context": "The supplier's lead time doubled in spring."
+  },
+  {
+    "id": 24,
+    "word": "throughput",
+    "context": "Throughput improved after we changed the slotting."
+  },
+  {
+    "id": 25,
+    "word": "accuracy",
+    "context": "Accuracy dropped when the labels changed."
+  },
+  {
+    "id": 26,
+    "word": "rotation",
+    "context": "Rotation keeps the older stock moving first."
+  },
+  {
+    "id": 27,
+    "word": "dispatch",
+    "context": "Dispatch sends the urgent order before noon."
+  },
+  {
+    "id": 28,
+    "word": "escalations",
+    "context": "Escalations are rare when the rules are clear."
+  },
+  {
+    "id": 29,
+    "word": "shrinkage",
+    "context": "Shrinkage is tracked weekly by store."
+  },
+  {
+    "id": 30,
+    "word": "stocktake",
+    "context": "The stocktake takes two nights."
+  }
+]

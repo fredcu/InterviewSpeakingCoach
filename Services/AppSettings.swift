@@ -9,11 +9,35 @@ private let recommendedServerURL = "http://192.168.1.249:1234/v1"
 private let recommendedServerURL = "http://127.0.0.1:1234/v1"
 #endif
 
+enum ModelProvider: String, CaseIterable, Identifiable {
+    case local
+    case openAI
+
+    var id: String { rawValue }
+}
+
+enum ProviderSwitch {
+    enum Decision: Equatable {
+        case switchTo(ModelProvider)
+        case needsConsent(ModelProvider)
+    }
+
+    /// Switching to OpenAI sends resume, JD and transcripts off the device, so it needs explicit consent.
+    static func decide(current: ModelProvider, requested: ModelProvider, consent: Bool) -> Decision {
+        if requested == .openAI && !consent { return .needsConsent(requested) }
+        return .switchTo(requested)
+    }
+}
+
 @MainActor
 final class AppSettings: ObservableObject {
+    @Published var provider: ModelProvider { didSet { save("provider", provider.rawValue) } }
     @Published var serverURL: String { didSet { save("serverURL", serverURL) } }
     @Published var modelID: String { didSet { save("modelID", modelID) } }
     @Published var accessToken: String { didSet { KeychainSecret.store(accessToken) } }
+    @Published var openAIModelID: String { didSet { save("openAIModelID", openAIModelID) } }
+    @Published var openAIKey: String { didSet { KeychainSecret.store(openAIKey, account: KeychainSecret.openAIAccount) } }
+    @Published var openAIConsent: Bool { didSet { save("openAIConsent", openAIConsent) } }
     @Published var jobTitle: String { didSet { save("jobTitle", jobTitle) } }
     @Published var jobDescription: String { didSet { save("jobDescription", jobDescription) } }
     @Published var jobDescriptionFilename: String { didSet { save("jobDescriptionFilename", jobDescriptionFilename) } }
@@ -25,11 +49,18 @@ final class AppSettings: ObservableObject {
     @Published var allowNetworkSpeech: Bool { didSet { save("allowNetworkSpeech", allowNetworkSpeech) } }
     @Published var targetQuestions: Int { didSet { save("targetQuestions", targetQuestions) } }
 
-    init() {
-        let d = UserDefaults.standard
+    private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        let d = defaults
+        self.defaults = defaults
+        provider = ModelProvider(rawValue: d.string(forKey: "provider") ?? "") ?? .local
         serverURL = d.string(forKey: "serverURL") ?? recommendedServerURL
         modelID = d.string(forKey: "modelID") ?? ""
         accessToken = KeychainSecret.read() ?? ""
+        openAIModelID = d.string(forKey: "openAIModelID") ?? ""
+        openAIKey = KeychainSecret.read(account: KeychainSecret.openAIAccount) ?? ""
+        openAIConsent = d.object(forKey: "openAIConsent") as? Bool ?? false
         jobTitle = d.string(forKey: "jobTitle") ?? "IKEA Country Replenishment & Inventory Leader"
         jobDescription = d.string(forKey: "jobDescription") ?? ""
         jobDescriptionFilename = d.string(forKey: "jobDescriptionFilename") ?? ""
@@ -43,15 +74,16 @@ final class AppSettings: ObservableObject {
     }
 
     private func save(_ name: String, _ value: Any) {
-        UserDefaults.standard.set(value, forKey: name)
+        defaults.set(value, forKey: name)
     }
 }
 
 enum KeychainSecret {
     private static let service = "net.icuai.interviewspeakingcoach"
-    private static let account = "local-model-api-key"
+    static let localAccount = "local-model-api-key"
+    static let openAIAccount = "openai-api-key"
 
-    static func read() -> String? {
+    static func read(account: String = localAccount) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -65,7 +97,7 @@ enum KeychainSecret {
         return String(data: bytes, encoding: .utf8)
     }
 
-    static func store(_ value: String) {
+    static func store(_ value: String, account: String = localAccount) {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,

@@ -1,0 +1,498 @@
+{
+  "candidate" : "apple-foundation-models",
+  "coldLoadSeconds" : 0.0015339851379394531,
+  "displayName" : "Apple Foundation Models",
+  "generatedAt" : "2026-11-09T09:25:46Z",
+  "kind" : "appleFoundationModels",
+  "samples" : [
+    {
+      "fixtureID" : 1,
+      "output" : "{\n  \"ipa\": [ˈrɛn.plɛn.ʃəm],\n  \"syllables\": [\"re\", \"plen\", \"ish\", \"ment\"],\n  \"stressIndex\": 1,\n  \"tip\": \"重点押最后一个音节，不要忽略“ment”的末音。\",\n  \"pitfall\": \"不要把“replenishment”念成“replenishment”。\",\n  \"examples\": [\n    \"We need to plan for replenishment of supplies quickly.\",\n    \"The company schedules replenishment for key inventory items.\"\n  ]\n}",
+      "physFootprintBytes" : 11191016,
+      "speed" : 95.41542911545403,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.5004820823669434,
+      "ttftSeconds" : 1.0935050249099731,
+      "userPrompt" : "Create one cached study card for the English word: replenishment\nContext sentence (may be empty; use only to tailor examples): We review replenishment plans every Monday morning.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 2,
+      "output" : "{\n  \"ipa\": [\"in\",\"ve\",\"no\",\"ri\",\"ty\"],\n  \"syllables\": [\"in\", \"ve\", \"no\", \"ri\", \"ty\"],\n  \"stressIndex\": 1,\n  \"tip\": \"记住‘no’的音，很重要，不要忘记结尾的‘ty’音。\",\n  \"pitfall\": \"不要把‘inventory’念成‘in-vent-o-ry’，末尾的‘ty’很重要。\",\n  \"examples\": [\n    \"我们必须核实库存，确保供应稳定。\",\n    \"公司需要详细记录所有库存项目。\"\n  ]\n}",
+      "physFootprintBytes" : 11322088,
+      "speed" : 69.38290907080987,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.905861020088196,
+      "ttftSeconds" : 1.0912359952926636,
+      "userPrompt" : "Create one cached study card for the English word: inventory\nContext sentence (may be empty; use only to tailor examples): Inventory accuracy matters more than raw stock levels.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 3,
+      "output" : "{\n  \"ipa\": [\n    \"ˈstākəl\",\n    \"ˈhōldər\"\n  ],\n  \"syllables\": [\n    [\"stāk\"],\n    [\"hōld\"]\n  ],\n  \"stressIndex\": 1,\n  \"tip\": \"强调第一音，末尾无声母，注意发音轻柔。\",\n  \"pitfall\": \"末尾音常被忽略，注意完整发音。\",\n  \"examples\": [\n    \"The stakeholder requested a monthly update.\",\n    \"We need to consult the stakeholder before proceeding.\"\n  ]\n}",
+      "physFootprintBytes" : 11436776,
+      "speed" : 81.25211558535645,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.839900016784668,
+      "ttftSeconds" : 1.1941710710525513,
+      "userPrompt" : "Create one cached study card for the English word: stakeholder\nContext sentence (may be empty; use only to tailor examples): The stakeholder asked for a weekly summary.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 4,
+      "output" : "{\n  \"ipa\": [\"suːˈpiər\"],\n  \"syllables\": [\"suː\", \"piər\"],\n  \"stressIndex\": 1,\n  \"tip\": \"重点对第二音的硬音，不要轻音掉。\",\n  \"pitfall\": \"误音最后的硬音，影响专业感。\",\n  \"examples\": [\n    \"We need a supplier with quick response time.\",\n    \"The supplier must meet strict delivery requirements.\"\n  ]\n}",
+      "physFootprintBytes" : 11485928,
+      "speed" : 88.79288368024315,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.0295220613479614,
+      "ttftSeconds" : 1.0975230932235718,
+      "userPrompt" : "Create one cached study card for the English word: supplier\nContext sentence (may be empty; use only to tailor examples): A supplier missed two deliveries last month.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 5,
+      "output" : "{\n  \"ipa\": \"\/ˈprəˌkjuːmənt\/\",\n  \"syllables\": [\n    \"pro\",\n    \"cur\",\n    \"ment\"\n  ],\n  \"stressIndex\": 1,\n  \"tip\": \"在最后一个音节，不要用辅音，只用声母，容易出错。\",\n  \"pitfall\": \"最后一个音节的辅音易被省略，听力需注意。\",\n  \"examples\": [\n    \"公司正在采购新的合同。\",\n    \"采购部门负责合同的续签。\"\n  ]\n}",
+      "physFootprintBytes" : 11436776,
+      "speed" : 64.97794981219916,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.662781000137329,
+      "ttftSeconds" : 1.2186540365219116,
+      "userPrompt" : "Create one cached study card for the English word: procurement\nContext sentence (may be empty; use only to tailor examples): Procurement owns the contract renewal.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 6,
+      "output" : "{\n  \"ipa\": [ˈfɔːrst],\n  \"syllables\": [[\"for\",\"cast\"]],\n  \"stressIndex\": 0,\n  \"tip\": \"重点对第一音发声，不要省略“cast”末音。\",\n  \"pitfall\": \"不要误音“forecast”的末尾音。\",\n  \"examples\": [\n    \"根据天气预报，我们计划在户外活动。\",\n    \"公司需要根据市场预测调整策略。\"\n  ]\n}",
+      "physFootprintBytes" : 11453160,
+      "speed" : 61.63917631401483,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.471817970275879,
+      "ttftSeconds" : 1.2470039129257202,
+      "userPrompt" : "Create one cached study card for the English word: forecast\nContext sentence (may be empty; use only to tailor examples): The forecast was too optimistic for December.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 7,
+      "output" : "{\n  \"ipa\": [\"ʃɪˈmənt\"],\n  \"syllables\": [\"shi\", \"ment\"],\n  \"stressIndex\": 1,\n  \"tip\": \"在最后音节的末音不要轻音，保持清晰的结尾。\",\n  \"pitfall\": \"不要误音最后的‘ment’音，常被忽略。\",\n  \"examples\": [\n    \"The shipment was delivered quickly to the client.\",\n    \"We must manage the shipment efficiently for the next phase.\"\n  ]\n}",
+      "physFootprintBytes" : 11469544,
+      "speed" : 88.84592999344434,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.2753329277038574,
+      "ttftSeconds" : 1.0601379871368408,
+      "userPrompt" : "Create one cached study card for the English word: shipment\nContext sentence (may be empty; use only to tailor examples): The shipment arrived a day early.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 8,
+      "output" : "{\n  \"ipa\": [\"wɛərˈhɔʊs\", \"wɛər\", \"hɔʊs\"],\n  \"syllables\": [\"wɛər\", \"hɔʊs\"],\n  \"stressIndex\": 1,\n  \"tip\": \"记住最后的音符，不要忘记的“s”音。\",\n  \"pitfall\": \"容易忽略最后的一个音节，尤其是“s”音。\",\n  \"examples\": [\n    \"We need a warehouse for storing large equipment.\",\n    \"The warehouse manager checks inventory every week.\"\n  ]\n}",
+      "physFootprintBytes" : 11322088,
+      "speed" : 97.01925664055088,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.061247944831848,
+      "ttftSeconds" : 1.084610939025879,
+      "userPrompt" : "Create one cached study card for the English word: warehouse\nContext sentence (may be empty; use only to tailor examples): The warehouse team flagged a safety issue.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 9,
+      "output" : "{\n  \"ipa\": [\"stɔk\", \"ɔut\"],\n  \"syllables\": [\"stɔk\", \"ɔut\"],\n  \"stressIndex\": 0,\n  \"tip\": \"在最后音“out”的末音不要轻音，保持清晰的“t”音。\",\n  \"pitfall\": \"“stock”的“k”音容易被省略，注意发音完整。\",\n  \"examples\": [\n    \"我们必须在库存耗尽前通知客户。\",\n    \"库存短缺导致产品停售。\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 74.75350443317889,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.9965150356292725,
+      "ttftSeconds" : 0.8106639385223389,
+      "userPrompt" : "Create one cached study card for the English word: stock-out\nContext sentence (may be empty; use only to tailor examples): A stock-out on the top seller cost us sales.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 10,
+      "output" : "{\n  \"ipa\": [\"əˈlɒkətʃən\"],\n  \"syllables\": [\"al\", \"lo\", \"kat\", \"ʃən\"],\n  \"stressIndex\": 1,\n  \"tip\": \"在“lo”音的开头，保持轻柔的音，避免过强声量。\",\n  \"pitfall\": \"“sh”音在中文口型中常被忽略。\",\n  \"examples\": [\n    \"We need to allocate resources efficiently across multiple stores.\",\n    \"The team must allocate time wisely for client feedback sessions.\"\n  ]\n}",
+      "physFootprintBytes" : 11305704,
+      "speed" : 94.19946006036814,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.4501259326934814,
+      "ttftSeconds" : 0.9841580390930176,
+      "userPrompt" : "Create one cached study card for the English word: allocation\nContext sentence (may be empty; use only to tailor examples): Allocation across stores needs a clearer rule.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 11,
+      "output" : "{\n  \"ipa\": \"\/ˈlɒdʒɪstɪks\/\",\n  \"syllables\": [\"lo\",\"dʒi\",\"stɪks\"],\n  \"stressIndex\": 1,\n  \"tip\": \"记住第一个音节，很重要，避免轻听。\",\n  \"pitfall\": \"末音的-ks容易忽略，注意发音。\",\n  \"examples\": [\n    \"We need to manage logistics for the new project efficiently.\",\n    \"Efficient logistics will reduce delays in the Australian market.\"\n  ]\n}",
+      "physFootprintBytes" : 11305704,
+      "speed" : 81.81582096660604,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.7645530700683594,
+      "ttftSeconds" : 1.650068998336792,
+      "userPrompt" : "Create one cached study card for the English word: logistics\nContext sentence (may be empty; use only to tailor examples): Logistics is the bottleneck this quarter.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 12,
+      "output" : "{\n  \"ipa\": [\"ədət\"],\n  \"syllables\": [\"a\", \"dut\"],\n  \"stressIndex\": 0,\n  \"tip\": \"在最后音的末音不要轻音，保持清晰的结尾音。\",\n  \"pitfall\": \"最后音的 't'很容易被忽略，注意发音。\",\n  \"examples\": [\n    \"The audit revealed inconsistencies in the financial reporting.\",\n    \"We conducted an audit to verify compliance with regulations.\"\n  ]\n}",
+      "physFootprintBytes" : 11305704,
+      "speed" : 92.4358113479262,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.2346770763397217,
+      "ttftSeconds" : 1.0630220174789429,
+      "userPrompt" : "Create one cached study card for the English word: audit\nContext sentence (may be empty; use only to tailor examples): The audit found three gaps in the process.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 13,
+      "output" : "{\n  \"ipa\": [ʃɔːrt],\n  \"syllables\": [\"short\"],\n  \"stressIndex\": 0,\n  \"tip\": \"记住最后音的硬音，不要忘记“t”的末音。\",\n  \"pitfall\": \"误音“sh”为“s”，影响清晰度。\",\n  \"examples\": [\n    \"我们面临物资短缺，必须调整计划。\",\n    \"该项目因材料短缺推迟了进度。\"\n  ]\n}",
+      "physFootprintBytes" : 11305704,
+      "speed" : 67.51793719932654,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.947364926338196,
+      "ttftSeconds" : 0.8500509262084961,
+      "userPrompt" : "Create one cached study card for the English word: shortage\nContext sentence (may be empty; use only to tailor examples): A shortage of pallets delayed the transfer.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 14,
+      "output" : "{\n  \"ipa\": \"\/bækˈɔːrdər\/\",\n  \"syllables\": [\"bak\", \"order\"],\n  \"stressIndex\": 1,\n  \"tip\": \"在最后音前，不要省略的音，保持清晰的结尾。\",\n  \"pitfall\": \"不要误将 'order' 读成 'ord'。\",\n  \"examples\": [\n    \"We need to manage a backorder for the new software module.\",\n    \"The backorder list shows delays in the hardware shipment.\"\n  ]\n}",
+      "physFootprintBytes" : 11272936,
+      "speed" : 105.26162806152497,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.8880419731140137,
+      "ttftSeconds" : 0.9157980680465698,
+      "userPrompt" : "Create one cached study card for the English word: backorder\nContext sentence (may be empty; use only to tailor examples): The backorder list is longer than last week.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 15,
+      "output" : "{\n  \"ipa\": \"ˌkɒnˈsɒlɪdətʃən\",\n  \"syllables\": [\"kon\", \"sol\", \"i\", \"dətʃən\"],\n  \"stressIndex\": 1,\n  \"tip\": \"重点对第一拍的音强调，避免忽略末尾的辅音。\",\n  \"pitfall\": \"末尾的-tion易被省略，注意发音完整。\",\n  \"examples\": [\n    \"We consolidated our operations to lower costs.\",\n    \"The company consolidated its assets for a new project.\"\n  ]\n}",
+      "physFootprintBytes" : 11240168,
+      "speed" : 97.64807053731967,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.102979898452759,
+      "ttftSeconds" : 0.9893829822540283,
+      "userPrompt" : "Create one cached study card for the English word: consolidation\nContext sentence (may be empty; use only to tailor examples): Consolidation reduced our transport cost.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 16,
+      "output" : "{\n  \"ipa\": [\"kəˈlɒbərətɪən\"],\n  \"syllables\": [\"co\",\"lab\",\"o\",\"ra\",\"ti\",\"on\"],\n  \"stressIndex\": 1,\n  \"tip\": \"注意最后一个音节的末音，不要忘记的“n”音。\",\n  \"pitfall\": \"末尾的“n”音易被忽略。\",\n  \"examples\": [\n    \"We need collaboration to meet tight deadlines.\",\n    \"Collaboration across departments improves efficiency.\"\n  ]\n}",
+      "physFootprintBytes" : 11240168,
+      "speed" : 105.52398664038114,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.8145259618759155,
+      "ttftSeconds" : 1.0145139694213867,
+      "userPrompt" : "Create one cached study card for the English word: collaboration\nContext sentence (may be empty; use only to tailor examples): Collaboration with the store team made the difference.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 17,
+      "output" : "{\n  \"ipa\": [\"əˈnɑːlətɪk\"],\n  \"syllables\": [\"an\", \"al\", \"itik\"],\n  \"stressIndex\": 1,\n  \"tip\": \"记住最后一个音节，不要忘记的末音\",\n  \"pitfall\": \"不要误音第一个元音的轻声\",\n  \"examples\": [\n    \"An analytical mindset is essential for solving complex problems.\",\n    \"We need an analytical view to understand the data properly.\"\n  ]\n}",
+      "physFootprintBytes" : 11256552,
+      "speed" : 114.30854298892612,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.6332240104675293,
+      "ttftSeconds" : 0.9389979839324951,
+      "userPrompt" : "Create one cached study card for the English word: analytical\nContext sentence (may be empty; use only to tailor examples): An analytical approach helped us find the pattern.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 18,
+      "output" : "{\n  \"ipa\": [\"ɪˈnɪˈʃɪtɪv\"],\n  \"syllables\": [\"in\", \"i\", \"sh\", \"i\", \"tiv\"],\n  \"stressIndex\": 1,\n  \"tip\": \"重点是第一个音节，不要忽略末尾的辅音。\",\n  \"pitfall\": \"末尾的 -iv 常被误读为 -iv。\",\n  \"examples\": [\n    \"This initiative shows clear leadership in new projects.\",\n    \"We need your initiative to improve customer feedback.\"\n  ]\n}",
+      "physFootprintBytes" : 11272936,
+      "speed" : 100.00309138066663,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.0399060249328613,
+      "ttftSeconds" : 1.0449540615081787,
+      "userPrompt" : "Create one cached study card for the English word: initiative\nContext sentence (may be empty; use only to tailor examples): That initiative started in a single store.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 19,
+      "output" : "{\n  \"ipa\": [\"ɹɪˈspɒnˈsɪbɪlɪtɪ\"],\n  \"syllables\": [\"re\", \"spon\", \"si\", \"bil\", \"i\", \"ti\"],\n  \"stressIndex\": 1,\n  \"tip\": \"重点是第一个音节的重音，末尾不要加声母\",\n  \"pitfall\": \"末尾的 -ity 易被忽略\",\n  \"examples\": [\"你对项目的责任感很强。\", \"团队需要分担责任。\"]\n}",
+      "physFootprintBytes" : 11289320,
+      "speed" : 69.46198145412626,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.080821990966797,
+      "ttftSeconds" : 1.0610580444335938,
+      "userPrompt" : "Create one cached study card for the English word: responsibility\nContext sentence (may be empty; use only to tailor examples): Responsibility for the number sits with me.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 20,
+      "output" : "{\n  \"ipa\": \"\/kros-dok\/\",\n  \"syllables\": [\n    \"kros\",\n    \"dok\"\n  ],\n  \"stressIndex\": 0,\n  \"tip\": \"在“kros”的第一个音节，声调要突出，不要轻声读尾音。\",\n  \"pitfall\": \"不要把“dok”读成“doek”，末尾的k很重要。\",\n  \"examples\": [\n    \"我们每天都进行快速的跨港装运。\",\n    \"跨港快件必须按规定装载。\"\n  ]\n}",
+      "physFootprintBytes" : 11289320,
+      "speed" : 71.9428215761729,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.266482949256897,
+      "ttftSeconds" : 0.8423269987106323,
+      "userPrompt" : "Create one cached study card for the English word: cross-dock\nContext sentence (may be empty; use only to tailor examples): We cross-dock fast movers in the morning.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 21,
+      "output" : "{\n  \"ipa\": \"\/ˈdeɪ təˌdɔːd\/\",\n  \"syllables\": [\n    \"day\",\n    \"to\",\n    \"day\"\n  ],\n  \"stressIndex\": 0,\n  \"tip\": \"记住第一音“day”的重音，不要省略末尾的“day”音。\",\n  \"pitfall\": \"常误将“to”音省略，但必须完整发音。\",\n  \"examples\": [\n    \"日常工作需要处理常见问题。\",\n    \"每天的例行任务是关键部分。\"\n  ]\n}",
+      "physFootprintBytes" : 11289320,
+      "speed" : 77.1407577096895,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.124159097671509,
+      "ttftSeconds" : 0.9831050634384155,
+      "userPrompt" : "Create one cached study card for the English word: day-to-day\nContext sentence (may be empty; use only to tailor examples): Day-to-day work is mostly exception handling.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 22,
+      "output" : "{\n  \"ipa\": [\"kɒst\" \"ɪv\" \"fɛk\" \"tɪv\"],\n  \"syllables\": [\n    \"kost\",\n    \"iv\",\n    \"fek\",\n    \"tiv\"\n  ],\n  \"stressIndex\": 1,\n  \"tip\": \"在“kost”的初音，轻音，不要过强音。\",\n  \"pitfall\": \"不要把“iv”读成“ev”。\",\n  \"examples\": [\n    \"This solution is cost-effective for long-term savings.\",\n    \"We chose this method because it’s cost-effective.\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 100.45463262317288,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.2452460527420044,
+      "ttftSeconds" : 1.3707510232925415,
+      "userPrompt" : "Create one cached study card for the English word: cost-effective\nContext sentence (may be empty; use only to tailor examples): A cost-effective fix was to change the order cycle.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 23,
+      "output" : "{\n  \"ipa\": [\"ˈsʌpˌpliərz\"],\n  \"syllables\": [\"sup\", \"plierz\"],\n  \"stressIndex\": 1,\n  \"tip\": \"记住末音的-er，很重要，不要忘记。\",\n  \"pitfall\": \"不要误把-er读成-r，容易出错。\",\n  \"examples\": [\n    \"The supplier's response came late due to technical delays.\",\n    \"We need to confirm the supplier's delivery timeline.\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 102.89442356298915,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.847579002380371,
+      "ttftSeconds" : 0.9713829755783081,
+      "userPrompt" : "Create one cached study card for the English word: supplier's\nContext sentence (may be empty; use only to tailor examples): The supplier's lead time doubled in spring.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 24,
+      "output" : "{\n  \"ipa\": \"\/ˈθruːfθuːt\/\",\n  \"syllables\": [\n    \"thru\",\n    \"put\"\n  ],\n  \"stressIndex\": 1,\n  \"tip\": \"在最后一个音节，不要省略的末音，重点在于第一个音节的重音。\",\n  \"pitfall\": \"最后一个音节的元音容易被忽略，注意发音。\",\n  \"examples\": [\n    \"Our throughput increased after the new system launched.\",\n    \"We need to manage throughput efficiently in the Australian market.\"\n  ]\n}",
+      "physFootprintBytes" : 11322088,
+      "speed" : 100.77852376017599,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.2447389364242554,
+      "ttftSeconds" : 0.9862610101699829,
+      "userPrompt" : "Create one cached study card for the English word: throughput\nContext sentence (may be empty; use only to tailor examples): Throughput improved after we changed the slotting.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 25,
+      "output" : "{\n  \"ipa\": [\"əˈkjuːəʃ\"],\n  \"syllables\": [\"ə\", \"kjuːəʃ\"],\n  \"stressIndex\": 0,\n  \"tip\": \"不要忘记最后的音子，很重要。\",\n  \"pitfall\": \"不要误音最后一个字母。\",\n  \"examples\": [\n    \"The accuracy of data impacts our decision.\",\n    \"We need accuracy in reporting financial results.\"\n  ]\n}",
+      "physFootprintBytes" : 11305704,
+      "speed" : 106.08666333739787,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.431973934173584,
+      "ttftSeconds" : 0.9378370046615601,
+      "userPrompt" : "Create one cached study card for the English word: accuracy\nContext sentence (may be empty; use only to tailor examples): Accuracy dropped when the labels changed.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 26,
+      "output" : "{\n  \"ipa\": [\"ˈroʊtəˌʃən\"],\n  \"syllables\": [\"ro\", \"ta\", \"tion\"],\n  \"stressIndex\": 1,\n  \"tip\": \"重点押音的第一个音，不要忘记结尾的音子。\",\n  \"pitfall\": \"误音“tion”的尾音，影响词义清晰度。\",\n  \"examples\": [\n    \"We need to rotate the tasks efficiently.\",\n    \"The rotation of staff ensures smooth operations.\"\n  ]\n}",
+      "physFootprintBytes" : 11322088,
+      "speed" : 98.02866902828903,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.835905075073242,
+      "ttftSeconds" : 0.9800300598144531,
+      "userPrompt" : "Create one cached study card for the English word: rotation\nContext sentence (may be empty; use only to tailor examples): Rotation keeps the older stock moving first.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 27,
+      "output" : "{\n  \"ipa\": [ˈdɪsˌpɔːt],\n  \"syllables\": [[\"dis\",\"patch\"], [\"dis\",\"patch\"], [\"dis\",\"patch\"], [\"dis\",\"patch\"]],\n  \"stressIndex\": 0,\n  \"tip\": \"记住最后音‘t’，不要忘记发音。\",\n  \"pitfall\": \"常误发‘-ment’末尾音，应发清音。\",\n  \"examples\": [\n    \"我们必须尽快派遣货运，确保订单及时送达。\",\n    \"公司需要迅速派遣人员处理紧急任务。\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 79.593079686884,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.354562997817993,
+      "ttftSeconds" : 0.9315760135650635,
+      "userPrompt" : "Create one cached study card for the English word: dispatch\nContext sentence (may be empty; use only to tailor examples): Dispatch sends the urgent order before noon.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 28,
+      "output" : "{\n  \"ipa\": \"\/ɛsˈkæleʃənz\/\",\n  \"syllables\": [\"es\",\"ka\",\"le\",\"ʃənz\"],\n  \"stressIndex\": 1,\n  \"tip\": \"在“卡”音的末音，保持清的喉音，避免混淆。\",\n  \"pitfall\": \"末音“z”容易被忽略，注意发音完整。\",\n  \"examples\": [\n    \"我们正在讨论公司内部的escalations。\",\n    \"如果出现escalations，必须立即报告。\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 77.40820512321554,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 3.0875279903411865,
+      "ttftSeconds" : 1.0720399618148804,
+      "userPrompt" : "Create one cached study card for the English word: escalations\nContext sentence (may be empty; use only to tailor examples): Escalations are rare when the rules are clear.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "parsePassed" : true
+      }
+    },
+    {
+      "fixtureID" : 29,
+      "output" : "{\n  \"ipa\": [\"ʃrɪŋkɪdʒ\"],\n  \"syllables\": [\"shrink\", \"age\"],\n  \"stressIndex\": 0,\n  \"tip\": \"注意最后一个音节，不要忽略末尾的音子。\",\n  \"pitfall\": \"不要误音第二个音节的元音。\",\n  \"examples\": [\n    \"We monitor shrinkage weekly across all store locations.\",\n    \"The manager tracks shrinkage to ensure stock accuracy.\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 108.71382870043,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.630760073661804,
+      "ttftSeconds" : 0.9479660987854004,
+      "userPrompt" : "Create one cached study card for the English word: shrinkage\nContext sentence (may be empty; use only to tailor examples): Shrinkage is tracked weekly by store.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    },
+    {
+      "fixtureID" : 30,
+      "output" : "{\n  \"ipa\": [ʃtɔːkˈteɪk],\n  \"syllables\": [\"stock\", \"take\"],\n  \"stressIndex\": 1,\n  \"tip\": \"记住最后音不要掉的“k”音。\",\n  \"pitfall\": \"误音“t”音，影响清晰度。\",\n  \"examples\": [\n    \"我们必须完成年度库存清点。\",\n    \"公司要求进行库存盘点。\"\n  ]\n}",
+      "physFootprintBytes" : 11338472,
+      "speed" : 73.0897927946126,
+      "speedUnit" : "chars\/s",
+      "systemPrompt" : "You are a concise English pronunciation and vocabulary coach for a Mandarin-speaking learner who is preparing for job interviews in Australia.",
+      "totalSeconds" : 2.6816329956054688,
+      "ttftSeconds" : 0.9396480321884155,
+      "userPrompt" : "Create one cached study card for the English word: stocktake\nContext sentence (may be empty; use only to tailor examples): The stocktake takes two nights.\n\nFollow these rules:\n- Output only one JSON object with exactly these fields: \"ipa\", \"syllables\", \"stressIndex\", \"tip\", \"pitfall\", \"examples\".\n- \"syllables\" must be an array of strings, e.g. [\"re\",\"plen\",\"ish\",\"ment\"]; \"stressIndex\" is an integer.\n- Give the IPA for Australian English (en-AU).\n- Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.\n- Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.\n- Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.\n- Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.\n- Do not assess or comment on the user's pronunciation.",
+      "wordCardCheck" : {
+        "clean" : false,
+        "error" : "malformedResponse",
+        "parsePassed" : false
+      }
+    }
+  ],
+  "summary" : {
+    "failedChecks" : {
+
+    },
+    "peakFootprintBytes" : 11485928,
+    "sampleCount" : 30,
+    "speedMedian" : 90.64087067068527,
+    "speedUnit" : "chars\/s",
+    "totalMedianSeconds" : 3.0952539443969727,
+    "totalP95Seconds" : 3.8059938907623287,
+    "ttftMedianSeconds" : 1.0019484758377075,
+    "ttftP95Seconds" : 1.3150648236274716,
+    "wordCardCleanRate" : 0,
+    "wordCardParsePassRate" : 0.26666666666666666
+  },
+  "task" : "wordCard",
+  "warmupSeconds" : 4.1288299560546875
+}

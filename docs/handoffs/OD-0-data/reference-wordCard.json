@@ -1,0 +1,19 @@
+{
+  "candidate" : "reference",
+  "displayName" : "LM Studio google\/gemma-4-26b-a4b-qat（对照）",
+  "generatedAt" : "2026-11-09T09:29:12Z",
+  "kind" : "lmStudio",
+  "loadError" : "LM Studio 需要 API token：环境变量 ISC_EVAL_LM_API_TOKEN 未设置",
+  "repoID" : "google\/gemma-4-26b-a4b-qat",
+  "samples" : [
+
+  ],
+  "summary" : {
+    "failedChecks" : {
+
+    },
+    "peakFootprintBytes" : 0,
+    "sampleCount" : 0
+  },
+  "task" : "wordCard"
+}

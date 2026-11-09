@@ -25,11 +25,12 @@ Failures retain pending recordings when feedback-generation fails, and offer ret
 
 ## Model API contract
 
-`GET /v1/models`
+`LLMClient` speaks the Chat Completions API against one of two providers, chosen in Settings:
 
-`POST /v1/chat/completions` with `model`, `messages`, `temperature`, `max_tokens`.
+- **Local**: LM Studio on the Mac (or its LAN address from an iPhone). `GET /v1/models`, `POST /v1/chat/completions` with `model`, `messages`, `temperature` (0.35), `max_tokens` (3000). Auth uses an optional Bearer token from Keychain (account `local-model-api-key`). If `modelID` is empty, the first server-advertised model is selected.
+- **OpenAI**: fixed base URL `https://api.openai.com/v1`. `POST /v1/chat/completions` with `model`, `messages`, `max_completion_tokens` (3000); `temperature` and `max_tokens` are omitted because some models reject them. The key is read from Keychain (account `openai-api-key`), and the model ID is always entered by the user — an empty model ID is an error, never a silent fallback. `GET /v1/models` backs the connection check and reports whether the configured model exists.
 
-Auth uses optional Bearer token from Keychain. If `modelID` is empty, the first server-advertised model is selected. JSON response parsing allows content wrapped in ```json fences.
+Switching to OpenAI requires one-time consent, because the JD, resume and answer transcripts leave the device. A successful response whose `usage` is present appends one line to `Application Support/InterviewSpeakingCoach/usage-log.jsonl` (`time`, `provider`, `model`, `task`, `promptTokens`, `cachedTokens`, `completionTokens`); no request or response text and no key are logged. JSON response parsing allows content wrapped in ```json fences.
 
 ## Future interface seams
 

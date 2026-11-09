@@ -1,0 +1,102 @@
+name: OnDeviceEval
+options:
+  bundleIdPrefix: net.icuai
+  deploymentTarget:
+    macOS: '26.0'
+    iOS: '26.0'
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: GAFSTKL3RH
+packages:
+  mlx-swift-lm:
+    url: https://github.com/ml-explore/mlx-swift-lm
+    exactVersion: 3.32.3
+  swift-huggingface:
+    url: https://github.com/huggingface/swift-huggingface
+    from: 0.9.0
+  swift-transformers:
+    url: https://github.com/huggingface/swift-transformers
+    from: 1.3.0
+targets:
+  OnDeviceEval-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+      - path: fixtures
+        buildPhase: resources
+      - path: ../../Models
+      - path: ../../Services/AppSettings.swift
+      - path: ../../Services/DocumentTextImporter.swift
+      - path: ../../Services/LLMClient.swift
+      - path: ../../Services/UsageLog.swift
+      - path: ../../Services/SpeechMetrics.swift
+    dependencies:
+      - package: mlx-swift-lm
+        product: MLXLLM
+      - package: mlx-swift-lm
+        product: MLXLMCommon
+      - package: mlx-swift-lm
+        product: MLXHuggingFace
+      - package: swift-huggingface
+        product: HuggingFace
+      - package: swift-transformers
+        product: Tokenizers
+    settings:
+      base:
+        PRODUCT_NAME: OnDeviceEval
+        PRODUCT_MODULE_NAME: OnDeviceEval
+        PRODUCT_BUNDLE_IDENTIFIER: net.icuai.ondeviceeval.macos
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+  OnDeviceEval-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: fixtures
+        buildPhase: resources
+      - path: ../../Models
+      - path: ../../Services/AppSettings.swift
+      - path: ../../Services/DocumentTextImporter.swift
+      - path: ../../Services/LLMClient.swift
+      - path: ../../Services/UsageLog.swift
+      - path: ../../Services/SpeechMetrics.swift
+    dependencies:
+      - package: mlx-swift-lm
+        product: MLXLLM
+      - package: mlx-swift-lm
+        product: MLXLMCommon
+      - package: mlx-swift-lm
+        product: MLXHuggingFace
+      - package: swift-huggingface
+        product: HuggingFace
+      - package: swift-transformers
+        product: Tokenizers
+    settings:
+      base:
+        PRODUCT_NAME: OnDeviceEval
+        PRODUCT_MODULE_NAME: OnDeviceEval
+        PRODUCT_BUNDLE_IDENTIFIER: net.icuai.ondeviceeval.ios
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: Support/iOS.entitlements
+        TARGETED_DEVICE_FAMILY: '1'
+        SWIFT_EMIT_LOC_STRINGS: NO
+schemes:
+  OnDeviceEval-macOS:
+    build:
+      targets:
+        OnDeviceEval-macOS: all
+    run:
+      config: Debug
+  OnDeviceEval-iOS:
+    build:
+      targets:
+        OnDeviceEval-iOS: all
+    run:
+      config: Debug
