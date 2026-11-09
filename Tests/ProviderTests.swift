@@ -186,7 +186,7 @@ final class ProviderTests: XCTestCase {
             _ = try await client.firstQuestion()
             XCTFail("expected an error")
         } catch {
-            XCTAssertTrue(error.localizedDescription.contains("请填写 OpenAI 模型 ID"),
+            XCTAssertTrue(error.localizedDescription.contains(L("请填写 OpenAI 模型 ID")),
                           error.localizedDescription)
         }
         XCTAssertEqual(StubURLProtocol.requests.count, 0)
@@ -203,7 +203,7 @@ final class ProviderTests: XCTestCase {
             _ = try await client.firstQuestion()
             XCTFail("expected an error")
         } catch {
-            XCTAssertTrue(error.localizedDescription.contains("OpenAI API Key 无效或没填"),
+            XCTAssertTrue(error.localizedDescription.contains(L("OpenAI API Key 无效或没填")),
                           error.localizedDescription)
         }
     }
@@ -218,7 +218,7 @@ final class ProviderTests: XCTestCase {
             _ = try await client.firstQuestion()
             XCTFail("expected an error")
         } catch {
-            XCTAssertTrue(error.localizedDescription.contains("输出被长度上限截断，请换一个模型。"),
+            XCTAssertTrue(error.localizedDescription.contains(L("输出被长度上限截断，请换一个模型。")),
                           error.localizedDescription)
         }
     }
@@ -329,19 +329,19 @@ final class ProviderTests: XCTestCase {
             StubURLProtocol.Reply(body: Data(#"{"data":[{"id":"gpt-test"},{"id":"other"}]}"#.utf8))
         })
         var text = try await makeClient(openAIConfiguration()).connectivityCheck()
-        XCTAssertEqual(text, "已连接 OpenAI；模型可用")
+        XCTAssertEqual(text, L("已连接 OpenAI") + L("；模型可用"))
 
         StubURLProtocol.reset(handler: { _ in
             StubURLProtocol.Reply(body: Data(#"{"data":[{"id":"other"}]}"#.utf8))
         })
         text = try await makeClient(openAIConfiguration()).connectivityCheck()
-        XCTAssertEqual(text, "已连接 OpenAI；未找到该模型")
+        XCTAssertEqual(text, L("已连接 OpenAI") + L("；未找到该模型"))
 
         StubURLProtocol.reset(handler: { _ in
             StubURLProtocol.Reply(body: Data(#"{"data":[{"id":"other"}]}"#.utf8))
         })
         text = try await makeClient(openAIConfiguration(model: "")).connectivityCheck()
-        XCTAssertEqual(text, "已连接 OpenAI")
+        XCTAssertEqual(text, L("已连接 OpenAI"))
     }
 
     // MARK: - TK-1 light prompts
@@ -371,6 +371,41 @@ final class ProviderTests: XCTestCase {
         let body = try requestBody()
         let messages = try XCTUnwrap(body["messages"] as? [[String: Any]])
         return try XCTUnwrap(messages.first?["content"] as? String)
+    }
+
+    func testEvaluateUserPromptIsEnglish() async throws {
+        let metrics = SpeechMetrics(speechStartSeconds: 0.2,
+                                    wordsPerMinute: 120,
+                                    averagePauseSeconds: 0.3,
+                                    longPauses: [LongPause(afterWord: "stock", seconds: 1.8)],
+                                    lowConfidenceWords: [LowConfidenceWord(word: "supplier", confidence: 0.31, timestamp: 1)],
+                                    averageConfidence: 0.7)
+        StubURLProtocol.reset(handler: { _ in
+            StubURLProtocol.Reply(body: Self.completion(content: Self.validReviewJSON))
+        })
+        _ = try await makeClient(configurationWithJobSources()).evaluate(question: "Tell me about your work.",
+                                                                         transcript: "I led a team.",
+                                                                         earlier: [InterviewExchange(question: "What did you do?",
+                                                                                                     transcript: "I planned stock.",
+                                                                                                     recordingFilename: nil,
+                                                                                                     durationSeconds: 10,
+                                                                                                     review: nil)],
+                                                                         hasNext: true,
+                                                                         metrics: metrics)
+
+        let user = try userMessage()
+        let strays = user.filter { character in
+            guard character.unicodeScalars.count == 1, let scalar = character.unicodeScalars.first else { return false }
+            return (0x4E00...0x9FFF).contains(scalar.value)
+        }
+        XCTAssertTrue(strays.isEmpty, String(strays))
+        XCTAssertTrue(user.contains("\"notes\": \"Brief English feedback on the 2 most important issues; quote English fragments for grammar issues. Do not judge accent.\""))
+    }
+
+    private func userMessage() throws -> String {
+        let body = try requestBody()
+        let messages = try XCTUnwrap(body["messages"] as? [[String: Any]])
+        return try XCTUnwrap(messages.last?["content"] as? String)
     }
 
     func testLightTasksUseLightSystemWithoutJobContext() async throws {

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleDevelopmentRegion</key><string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundleName</key><string>Interview &amp; Speaking Coach</string>
-    <key>CFBundleDisplayName</key><string>Interview &amp; Speaking Coach</string>
+    <key>CFBundleDisplayName</key><string>面试口语教练</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
     <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
-    <key>NSMicrophoneUsageDescription</key><string>Record your spoken interview answers locally.</string>
-    <key>NSSpeechRecognitionUsageDescription</key><string>Transcribe spoken English for interview coaching.</string>
+    <key>NSMicrophoneUsageDescription</key><string>在本机录制你的面试口头回答。</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>转写英语口语，用于面试练习。</string>
     <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 </dict></plist>

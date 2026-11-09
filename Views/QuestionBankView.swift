@@ -8,7 +8,7 @@ struct QuestionBankView: View {
     @State private var pendingImport: [QuestionBankItem] = []
     @State private var choosingImportMode = false
     @State private var exporting = false
-    @State private var alertTitle = "题库"
+    @State private var alertTitle = L("题库")
     @State private var alertMessage: String?
 
     fileprivate static let markdownType = UTType(filenameExtension: "md") ?? .plainText
@@ -57,12 +57,12 @@ struct QuestionBankView: View {
             do {
                 pendingImport = QuestionBankMarkdown.parse(try DocumentTextImporter.read(url: result.get()))
                 guard !pendingImport.isEmpty else {
-                    showAlert(title: "没有题目", message: "文件中没有以 ## 开头的问题。")
+                    showAlert(title: L("没有题目"), message: L("文件中没有以 ## 开头的问题。"))
                     return
                 }
                 choosingImportMode = true
             } catch {
-                showAlert(title: "导入失败", message: error.localizedDescription)
+                showAlert(title: L("导入失败"), message: error.localizedDescription)
             }
         }
         .confirmationDialog("导入题库", isPresented: $choosingImportMode, titleVisibility: .visible) {
@@ -76,7 +76,7 @@ struct QuestionBankView: View {
                       defaultFilename: "QuestionBank.md"
                       ) { result in
             if case .failure(let error) = result {
-                showAlert(title: "导出失败", message: error.localizedDescription)
+                showAlert(title: L("导出失败"), message: error.localizedDescription)
             }
         }
         .alert(alertTitle, isPresented: Binding(
@@ -109,17 +109,17 @@ struct QuestionBankView: View {
             try SessionStore.saveQuestionBank(updated)
             items = updated
         } catch {
-            showAlert(title: "删除失败", message: error.localizedDescription)
+            showAlert(title: L("删除失败"), message: error.localizedDescription)
         }
     }
 
     private func mergeImported() {
         let merged = QuestionBankMarkdown.merge(pendingImport, into: items)
-        finishImport(merged.items, message: "新增 \(merged.added) 题，更新 \(merged.updated) 题")
+        finishImport(merged.items, message: L("新增 \(merged.added) 题，更新 \(merged.updated) 题"))
     }
 
     private func replaceWithImported() {
-        finishImport(pendingImport, message: "共 \(pendingImport.count) 题")
+        finishImport(pendingImport, message: L("共 \(pendingImport.count) 题"))
     }
 
     private func finishImport(_ updated: [QuestionBankItem], message: String) {
@@ -127,9 +127,9 @@ struct QuestionBankView: View {
             try SessionStore.saveQuestionBank(updated)
             items = updated
             pendingImport = []
-            showAlert(title: "导入完成", message: message)
+            showAlert(title: L("导入完成"), message: message)
         } catch {
-            showAlert(title: "导入失败", message: error.localizedDescription)
+            showAlert(title: L("导入失败"), message: error.localizedDescription)
         }
     }
 
@@ -161,7 +161,7 @@ private struct QuestionBankEditor: View {
                 TextField("问题", text: $question)
                 TextEditor(text: $answer).frame(minHeight: 220)
             }
-            .navigationTitle(item.question.isEmpty ? "新增题目" : "编辑题目")
+            .navigationTitle(item.question.isEmpty ? L("新增题目") : L("编辑题目"))
             .toolbar {
                 Button("保存") {
                     do {
@@ -176,7 +176,7 @@ private struct QuestionBankEditor: View {
             )) {
                 Button("确定", role: .cancel) { errorMessage = nil }
             } message: {
-                Text(errorMessage ?? "未知错误")
+                Text(errorMessage ?? L("未知错误"))
             }
         }
     }
@@ -201,5 +201,5 @@ private struct QuestionBankMarkdownDocument: FileDocument {
 
 private enum QuestionBankError: LocalizedError {
     case emptyQuestion
-    var errorDescription: String? { "问题不能为空。" }
+    var errorDescription: String? { L("问题不能为空。") }
 }

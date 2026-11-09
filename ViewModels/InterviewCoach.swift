@@ -19,7 +19,7 @@ final class InterviewCoach: ObservableObject {
     @Published private(set) var modelAnswerWasShown = false
     @Published private(set) var microphoneOwner: MicrophoneOwner?
     @Published var errorMessage: String?
-    @Published var connectionStatus = "尚未检查"
+    @Published var connectionStatus = L("尚未检查")
 
     let speech = SpeechInput()
     let audio = SpeechOutput()
@@ -103,7 +103,7 @@ final class InterviewCoach: ObservableObject {
 
     func checkConnection(settings: AppSettings) {
         let config = LLMConfiguration(from: settings)
-        connectionStatus = "正在连接…"
+        connectionStatus = L("正在连接…")
         Task {
             do { connectionStatus = try await LLMClient(configuration: config).connectivityCheck() }
             catch { connectionStatus = error.localizedDescription }
@@ -181,7 +181,7 @@ final class InterviewCoach: ObservableObject {
             let answer = await speech.stop()
             releaseMicrophone(for: .interview)
             guard !answer.transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                errorMessage = "没有识别到英文回答。录音仍保存在设备中，可重录这道题。"
+                errorMessage = L("没有识别到英文回答。录音仍保存在设备中，可重录这道题。")
                 phase = .ready
                 return
             }
@@ -230,7 +230,7 @@ final class InterviewCoach: ObservableObject {
         setQuestion("", bankItem: nil, settings: settings)
         phase = .finished
         do { try SessionStore.save(session) }
-        catch { errorMessage = "本地记录保存失败：\(error.localizedDescription)" }
+        catch { errorMessage = L("本地记录保存失败：\(error.localizedDescription)") }
     }
 
     func prepareModelAnswer(settings: AppSettings) {
@@ -329,7 +329,7 @@ final class InterviewCoach: ObservableObject {
             }
             self.session = session
             do { try SessionStore.save(session) }
-            catch { errorMessage = "本地记录保存失败：\(error.localizedDescription)" }
+            catch { errorMessage = L("本地记录保存失败：\(error.localizedDescription)") }
         } catch {
             errorMessage = error.localizedDescription
             phase = .failed
@@ -364,13 +364,13 @@ final class InterviewCoach: ObservableObject {
     func replay(_ exchange: InterviewExchange) {
         guard let filename = exchange.recordingFilename else { return }
         do { try audio.playRecorded(filename) }
-        catch { errorMessage = "播放录音失败：\(error.localizedDescription)" }
+        catch { errorMessage = L("播放录音失败：\(error.localizedDescription)") }
     }
 
     func endEarly() {
         guard var session else { return }
         if phase == .recording {
-            errorMessage = "请先结束当前录音。"
+            errorMessage = L("请先结束当前录音。")
             return
         }
         audio.stopSpeaking()

@@ -128,13 +128,13 @@ final class PronunciationFeedbackPromptTests: XCTestCase {
                                                           metrics: metrics)
 
         XCTAssertTrue(prompt.contains("I worked with suppliers."))
-        XCTAssertTrue(prompt.contains("来自 ASR，可能包含识别错误"))
-        XCTAssertTrue(prompt.contains("没对上的目标词：suppliers"))
+        XCTAssertTrue(prompt.contains("from ASR, may contain recognition errors"))
+        XCTAssertTrue(prompt.contains("Target words that did not match: suppliers"))
         XCTAssertTrue(prompt.contains("supplier (0.31)"))
         XCTAssertTrue(prompt.contains("120 WPM"))
-        XCTAssertTrue(prompt.contains("stock: 1.80 秒"))
-        XCTAssertTrue(prompt.contains("不能根据这些文字指标判断音素或口音"))
-        XCTAssertTrue(prompt.contains("只输出纯文本，不要 Markdown"))
+        XCTAssertTrue(prompt.contains("stock: 1.80s"))
+        XCTAssertTrue(prompt.contains("You cannot judge phonemes or accent from these text metrics"))
+        XCTAssertTrue(prompt.contains("Output plain text only, no Markdown"))
     }
 
 }

@@ -94,7 +94,7 @@ struct WordCard: Codable, Equatable {
         return WordCard(ipa: ipa,
                         syllables: syllables,
                         stressIndex: stressIndex,
-                        tip: String(card.tip.prefix(80)),
+                        tip: String(card.tip.prefix(160)),
                         pitfall: card.pitfall,
                         examples: examples)
     }
@@ -192,7 +192,7 @@ enum PracticeWordError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidWord: "请输入 2–30 个英文字母，可含撇号或连字符。"
+        case .invalidWord: L("请输入 2–30 个英文字母，可含撇号或连字符。")
         }
     }
 }

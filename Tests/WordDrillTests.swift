@@ -54,19 +54,66 @@ final class WordDrillTests: XCTestCase {
                                                        confidence: 0.3,
                                                        alternatives: ["sink", "thing"],
                                                        recentResults: [.clear, .missed, .missed, .missed])
-        for text in ["think", "I think so", "I sink so", "missed", "sink", "0.30", "thing", "clear, missed, missed, missed", "「标准音」「慢速」「对比」"] {
+        for text in ["think", "I think so", "I sink so", "missed", "sink", "0.30", "thing", "clear, missed, missed, missed", "「\(L("标准音"))」「\(L("慢速"))」「\(L("对比"))」"] {
             XCTAssertTrue(prompt.contains(text))
         }
-        XCTAssertTrue(prompt.contains("你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。"))
-        XCTAssertTrue(prompt.contains("建议先听几遍标准音和对比，再录。"))
-        XCTAssertFalse(prompt.contains("如果最近五次"))
+        XCTAssertTrue(prompt.contains("You cannot judge phonemes or accent from this text; do not score accent and do not describe what the user's accent sounds like. The recogniser not catching a word only means it did not understand it; it is not necessarily a pronunciation error."))
+        XCTAssertTrue(prompt.contains("Only give advice when the result is unclear or missed. Use plain English, at most 3 sentences, and quote the specific English word."))
+        XCTAssertTrue(prompt.contains("Suggest listening to the「\(L("标准音"))」a few times and using「\(L("对比"))」before recording again."))
 
         let withoutSuggestion = LLMClient.wordDrillFeedbackPrompt(word: "think", card: nil,
                                                                   targetText: "think", transcript: "sink",
                                                                   result: .missed, heardAs: "sink", confidence: nil,
                                                                   alternatives: [], recentResults: [.clear, .missed, .clear, .missed, .clear])
-        XCTAssertTrue(withoutSuggestion.contains("最近五次结果：clear, missed, clear, missed, clear"))
-        XCTAssertFalse(withoutSuggestion.contains("建议先听几遍标准音和对比，再录"))
+        XCTAssertTrue(withoutSuggestion.contains("Last five results: clear, missed, clear, missed, clear"))
+        XCTAssertFalse(withoutSuggestion.contains("Suggest listening to the"))
+        XCTAssertTrue(withoutSuggestion.contains("Word card: none"))
+        XCTAssertTrue(withoutSuggestion.contains("Confidence: unavailable"))
+    }
+
+    func testPromptsContainNoHanCharactersInEnglish() {
+        UserDefaults.standard.set("en", forKey: "appLanguage")
+        defer { UserDefaults.standard.removeObject(forKey: "appLanguage") }
+        let card = WordCard(ipa: "/θɪŋk/", syllables: ["think"], stressIndex: 0, tip: "Final k is light.", pitfall: nil, examples: [])
+        let prompts = [LLMClient.wordCardPrompt(word: "think", context: nil),
+                       LLMClient.wordCardPrompt(word: "supplier", context: "I worked with suppliers."),
+                       LLMClient.wordDrillFeedbackPrompt(word: "think",
+                                                         card: card,
+                                                         targetText: "I think so",
+                                                         transcript: "I sink so",
+                                                         result: .missed,
+                                                         heardAs: "sink",
+                                                         confidence: 0.3,
+                                                         alternatives: ["sink"],
+                                                         recentResults: [.missed, .missed, .missed]),
+                       LLMClient.pronunciationFeedbackPrompt(target: "I worked with suppliers.",
+                                                             transcript: "I worked with supplier.",
+                                                             mismatchedWords: ["suppliers"],
+                                                             metrics: nil)]
+        for prompt in prompts {
+            XCTAssertEqual(Self.unexpectedHanCharacters(in: prompt), [], prompt)
+        }
+    }
+
+    func testPromptsUseTheOnScreenButtonNamesInChinese() {
+        UserDefaults.standard.set("zh-Hans", forKey: "appLanguage")
+        defer { UserDefaults.standard.removeObject(forKey: "appLanguage") }
+        let prompt = LLMClient.wordDrillFeedbackPrompt(word: "think", card: nil,
+                                                       targetText: "think", transcript: "sink",
+                                                       result: .missed, heardAs: "sink", confidence: nil,
+                                                       alternatives: [], recentResults: [.missed, .missed, .missed])
+        XCTAssertTrue(prompt.contains("「标准音」「慢速」「对比」"))
+        XCTAssertFalse(prompt.contains("Listen"))
+    }
+
+    func testWordCardTipKeepsLongEnglishAndTruncatesOnlyBeyond160() {
+        let kept = WordCard(ipa: "/x/", syllables: ["supplier"], stressIndex: 0,
+                            tip: String(repeating: "a", count: 150), pitfall: nil, examples: [])
+        XCTAssertEqual(WordCard.validated(kept, for: "supplier")?.tip.count, 150)
+
+        let cut = WordCard(ipa: "/x/", syllables: ["supplier"], stressIndex: 0,
+                           tip: String(repeating: "b", count: 170), pitfall: nil, examples: [])
+        XCTAssertEqual(WordCard.validated(cut, for: "supplier")?.tip.count, 160)
     }
 
     func testWordCardParsingAndValidation() throws {
@@ -76,11 +123,11 @@ final class WordDrillTests: XCTestCase {
         XCTAssertEqual(card.stressIndex, 1)
         XCTAssertEqual(card.examples.count, 2)
 
-        let mismatch = WordCard(ipa: "/x/", syllables: ["wrong"], stressIndex: 0, tip: String(repeating: "提示", count: 45), pitfall: nil, examples: ["No target here."])
+        let mismatch = WordCard(ipa: "/x/", syllables: ["wrong"], stressIndex: 0, tip: String(repeating: "提", count: 200), pitfall: nil, examples: ["No target here."])
         let checked = try XCTUnwrap(WordCard.validated(mismatch, for: "supplier"))
         XCTAssertEqual(checked.syllables, [])
         XCTAssertEqual(checked.stressIndex, 0)
-        XCTAssertEqual(checked.tip.count, 80)
+        XCTAssertEqual(checked.tip.count, 160)
         XCTAssertEqual(checked.examples, [])
 
         let badStress = WordCard(ipa: "/x/", syllables: ["supplier"], stressIndex: 2, tip: "", pitfall: nil, examples: [])
@@ -187,6 +234,13 @@ final class WordDrillTests: XCTestCase {
             XCTAssertEqual(calls, 1)
         } catch {
             XCTFail("Unexpected error: \(error)")
+        }
+    }
+
+    private static func unexpectedHanCharacters(in text: String) -> [Character] {
+        text.filter { character in
+            guard character.unicodeScalars.count == 1, let scalar = character.unicodeScalars.first else { return false }
+            return (0x4E00...0x9FFF).contains(scalar.value)
         }
     }
 

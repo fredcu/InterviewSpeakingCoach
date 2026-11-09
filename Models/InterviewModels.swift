@@ -128,7 +128,7 @@ enum InterviewAnswerNumbering {
         for exchange in exchanges {
             if exchange.isRetry == true {
                 retryNumber += 1
-                prefixes.append("Q\(questionNumber) · 重答 \(retryNumber)")
+                prefixes.append(L("Q\(questionNumber) · 重答 \(retryNumber)"))
             } else {
                 questionNumber += 1
                 retryNumber = 0
@@ -159,12 +159,12 @@ struct CoachReview: Codable, Equatable {
 
     var dimensions: [(String, Int)] {
         [
-            ("岗位相关性", relevance),
-            ("具体证据", specificity),
-            ("回答结构", structure),
-            ("语法时态", grammar),
-            ("表达流利度", fluency),
-            ("语音清晰度", clarity)
+            (L("岗位相关性"), relevance),
+            (L("具体证据"), specificity),
+            (L("回答结构"), structure),
+            (L("语法时态"), grammar),
+            (L("表达流利度"), fluency),
+            (L("语音清晰度"), clarity)
         ].compactMap { label, score in score.map { (label, min(5, max(1, $0))) } }
     }
 }
@@ -206,11 +206,11 @@ enum GrammarIssueType: String, Codable, Equatable {
 
     var displayName: String {
         switch self {
-        case .past_tense: "过去时"
-        case .agreement: "主谓一致"
-        case .article: "冠词"
-        case .preposition: "介词"
-        case .other: "其他"
+        case .past_tense: L("过去时")
+        case .agreement: L("主谓一致")
+        case .article: L("冠词")
+        case .preposition: L("介词")
+        case .other: L("其他")
         }
     }
 

@@ -24,7 +24,7 @@ struct QuestionPickerView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
                 ToolbarItem {
-                    Button(selected.count == items.count ? "全不选" : "全选") {
+                    Button(selected.count == items.count ? L("全不选") : L("全选")) {
                         selected = selected.count == items.count ? [] : Set(items.map(\.id))
                     }
                 }

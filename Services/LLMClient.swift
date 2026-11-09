@@ -8,10 +8,10 @@ enum LLMError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidServerURL: return "请在设置中填写模型 API 地址。iPhone 需要 Mac 的局域网 IP，不能用 localhost。"
-        case .serverError(let reason): return "模型服务错误：\(reason)"
-        case .emptyResponse: return "模型返回空内容。请加载 Instruct/非 Thinking 模型后重试。"
-        case .malformedResponse: return "无法解析模型返回的内容。"
+        case .invalidServerURL: return L("请在设置中填写模型 API 地址。iPhone 需要 Mac 的局域网 IP，不能用 localhost。")
+        case .serverError(let reason): return L("模型服务错误：\(reason)")
+        case .emptyResponse: return L("模型返回空内容。请加载 Instruct/非 Thinking 模型后重试。")
+        case .malformedResponse: return L("无法解析模型返回的内容。")
         }
     }
 }
@@ -95,13 +95,13 @@ struct LLMClient {
         let items = try await availableModels()
         switch configuration.provider {
         case .local:
-            guard let first = items.first else { throw LLMError.serverError("未发现已加载/可用模型") }
-            return "已连接：\(items.count) 个模型；首选 \(first)"
+            guard let first = items.first else { throw LLMError.serverError(L("未发现已加载/可用模型")) }
+            return L("已连接：\(items.count) 个模型；首选 \(first)")
         case .openAI:
-            var text = "已连接 OpenAI"
+            var text = L("已连接 OpenAI")
             let model = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
             if !model.isEmpty {
-                text += items.contains(model) ? "；模型可用" : "；未找到该模型"
+                text += items.contains(model) ? L("；模型可用") : L("；未找到该模型")
             }
             return text
         }
@@ -188,7 +188,7 @@ struct LLMClient {
 
     static func wordCardPrompt(word: String, context: String?) -> String {
         let source = context?.trimmingCharacters(in: .whitespacesAndNewlines)
-        let contextText = source.flatMap { $0.isEmpty ? nil : $0 } ?? "（空）"
+        let contextText = source.flatMap { $0.isEmpty ? nil : $0 } ?? "(empty)"
         return """
         Create one cached study card for the English word: \(word)
         Context sentence (may be empty; use only to tailor examples): \(contextText)
@@ -198,8 +198,8 @@ struct LLMClient {
         - "syllables" must be an array of strings, e.g. ["re","plen","ish","ment"]; "stressIndex" is an integer.
         - Give the IPA for Australian English (en-AU).
         - Split the spelling into syllables; joining the syllables must reproduce the original word exactly. stressIndex is zero-based.
-        - Write tip in Chinese for a Mandarin-speaking learner, at most 40 Chinese characters, about the most useful point such as stress, final consonants, or a syllable that may be omitted.
-        - Write pitfall in Chinese, at most 25 Chinese characters, for the most likely mistake; omit it when there is none.
+        - Write tip in English for a Mandarin-speaking learner, at most 15 words, about the most useful point such as stress, final consonants, or a syllable that may be omitted.
+        - Write pitfall in English, at most 10 words, for the most likely mistake; omit it when there is none.
         - Give zero to two interview-context example sentences. Each must contain the word and have 8–16 words. Do not invent personal experience, numbers, or outcomes.
         - Do not assess or comment on the user's pronunciation.
         """
@@ -225,27 +225,30 @@ struct LLMClient {
                                         alternatives: [String],
                                         recentResults: [DrillResult]) -> String {
         let cardText = card.map {
-            "IPA: \($0.ipa); syllables: \($0.syllables.joined(separator: "·")); stressIndex: \($0.stressIndex); tip: \($0.tip); pitfall: \($0.pitfall ?? "无")"
-        } ?? "无"
-        let confidenceText = confidence.map { String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0) } ?? "不可用"
+            "IPA: \($0.ipa); syllables: \($0.syllables.joined(separator: "·")); stressIndex: \($0.stressIndex); tip: \($0.tip); pitfall: \($0.pitfall ?? "none")"
+        } ?? "none"
+        let confidenceText = confidence.map { String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0) } ?? "unavailable"
+        let listen = L("标准音")
+        let slow = L("慢速")
+        let compare = L("对比")
         let missedSuggestion = recentResults.filter { $0 == .missed }.count >= 3
-            ? "建议先听几遍标准音和对比，再录。\n"
+            ? "Suggest listening to the「\(listen)」a few times and using「\(compare)」before recording again.\n"
             : ""
         return """
-        目标词：\(word)
-        词卡：\(cardText)
-        目标文本：\(targetText)
-        语音识别转写：\(transcript.isEmpty ? "（空）" : transcript)
-        识别结果：\(result.rawValue)
-        识别器听成：\(heardAs ?? "无")
-        置信度：\(confidenceText)
-        识别器备选：\(alternatives.isEmpty ? "无" : alternatives.joined(separator: ", "))
-        最近五次结果：\(recentResults.isEmpty ? "无" : recentResults.map(\.rawValue).joined(separator: ", "))
+        Target word: \(word)
+        Word card: \(cardText)
+        Target text: \(targetText)
+        Speech recognition transcript: \(transcript.isEmpty ? "(empty)" : transcript)
+        Recognition result: \(result.rawValue)
+        Recogniser heard: \(heardAs ?? "none")
+        Confidence: \(confidenceText)
+        Recogniser alternatives: \(alternatives.isEmpty ? "none" : alternatives.joined(separator: ", "))
+        Last five results: \(recentResults.isEmpty ? "none" : recentResults.map(\.rawValue).joined(separator: ", "))
 
-        只在 unclear 或 missed 时提供建议。用中文纯文本，最多 3 句，必须引用具体英文词。措辞用“可能”。给一条可马上尝试的做法，并提示可以使用「标准音」「慢速」「对比」。不要给分数或作出确定判断。
-        你不能根据这些文字信息判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。识别器没认出来只说明它没听懂，不一定是发音错误。
+        Only give advice when the result is unclear or missed. Use plain English, at most 3 sentences, and quote the specific English word. Use hedged wording such as "may" or "might". Give one thing to try right now and mention that the user can use the「\(listen)」「\(slow)」「\(compare)」buttons. Do not give a score or make a definite judgement.
+        You cannot judge phonemes or accent from this text; do not score accent and do not describe what the user's accent sounds like. The recogniser not catching a word only means it did not understand it; it is not necessarily a pronunciation error.
         \(missedSuggestion)
-        只输出中文纯文本，不用 Markdown。
+        Output plain English text only, no Markdown.
         """
     }
 
@@ -258,25 +261,25 @@ struct LLMClient {
         }
         let unclearWords = metrics.map {
             $0.lowConfidenceWords.isEmpty
-                ? "无"
+                ? "none"
                 : $0.lowConfidenceWords.map { "\($0.word) (\(confidence($0.confidence)))" }.joined(separator: ", ")
-        } ?? "不可用"
+        } ?? "unavailable"
         let pauses = metrics.map {
             $0.longPauses.isEmpty
-                ? "无"
-                : $0.longPauses.map { "\($0.afterWord): \(confidence($0.seconds)) 秒" }.joined(separator: ", ")
-        } ?? "不可用"
+                ? "none"
+                : $0.longPauses.map { "\($0.afterWord): \(confidence($0.seconds))s" }.joined(separator: ", ")
+        } ?? "unavailable"
         return """
-        目标句：\(target)
-        语音识别转写（来自 ASR，可能包含识别错误）：\(transcript.isEmpty ? "（空）" : transcript)
-        没对上的目标词：\(mismatchedWords.isEmpty ? "无" : mismatchedWords.joined(separator: ", "))
-        识别不清的词及置信度（0 到 1）：\(unclearWords)
-        语速：\(metrics.map { "\($0.wordsPerMinute) WPM" } ?? "不可用")
-        长停顿：\(pauses)
+        Target sentence: \(target)
+        Speech recognition transcript (from ASR, may contain recognition errors): \(transcript.isEmpty ? "(empty)" : transcript)
+        Target words that did not match: \(mismatchedWords.isEmpty ? "none" : mismatchedWords.joined(separator: ", "))
+        Unclear words and confidence (0 to 1): \(unclearWords)
+        Speaking rate: \(metrics.map { "\($0.wordsPerMinute) WPM" } ?? "unavailable")
+        Long pauses: \(pauses)
 
-        请用简短中文反馈，最多 3 条；每条都引用具体的英文词。重点指出哪些词可能不容易被听清，并给出说得更清楚的做法，例如重音位置、词尾辅音、连读、语速或停顿位置。措辞使用“可能”，不要把推测说成确定结论。你不能根据这些文字指标判断音素或口音；不要给口音打分，也不要描述用户的口音像什么。
-        如果所有目标词都对上，且没有识别不清的词，请简短肯定，再给一条最值得注意的节奏或重音建议。
-        只输出纯文本，不要 Markdown。
+        Give short feedback in plain English, at most 3 points; quote the specific English word in each point. Point out which words may be hard to hear and give one way to say them more clearly, such as stress placement, final consonants, linking, speaking rate, or where to pause. Use hedged wording such as "may" or "might"; do not state guesses as facts. You cannot judge phonemes or accent from these text metrics; do not score accent and do not describe what the user's accent sounds like.
+        If all target words matched and no word was unclear, give brief praise, then one point about rhythm or stress that is most worth attention.
+        Output plain text only, no Markdown.
         """
     }
 
@@ -285,10 +288,29 @@ struct LLMClient {
                   earlier: [InterviewExchange],
                   hasNext: Bool,
                   metrics: SpeechMetrics?) async throws -> CoachReview {
+        let user = Self.evaluatePrompt(question: question,
+                                       transcript: transcript,
+                                       earlier: earlier,
+                                       hasNext: hasNext,
+                                       metrics: metrics)
+        let system = PromptLibrary.system(job: configuration)
+        let raw = try await complete(system: system, user: user, task: .evaluate)
+        guard let object = PromptLibrary.extractJSONObject(raw),
+              let data = object.data(using: .utf8),
+              let review = try? JSONDecoder().decode(CoachReview.self, from: data) else {
+            throw LLMError.malformedResponse
+        }
+        return review
+    }
+
+    static func evaluatePrompt(question: String,
+                               transcript: String,
+                               earlier: [InterviewExchange],
+                               hasNext: Bool,
+                               metrics: SpeechMetrics?) -> String {
         let history = earlier.suffix(5).map {
             "Question: \($0.question)\nCandidate answer: \($0.transcript)"
         }.joined(separator: "\n---\n")
-        let system = PromptLibrary.system(job: configuration)
         let metricsBlock: String
         if let metrics {
             let seconds: (Double) -> String = {
@@ -334,7 +356,7 @@ struct LLMClient {
           "fluency": 1,
           "clarity": 1,
           "grammarIssues": [{"quote":"exact transcript text","correction":"corrected text","type":"past_tense"}],
-          "notes": "简短中文反馈，指出最重要的2个问题；如有语法问题引用英文片段。不要对口音进行判断。",
+          "notes": "Brief English feedback on the 2 most important issues; quote English fragments for grammar issues. Do not judge accent.",
           "suggestedAnswer": "A concise, natural English improvement that stays strictly within the candidate's stated facts and does NOT invent metrics, responsibilities, or results.",
           "nextQuestion": "An English follow-up that probes the candidate's last answer, or a new relevant question. Empty string if no next question.",
           "isFollowUp": true
@@ -348,13 +370,7 @@ struct LLMClient {
         If there is not another question, nextQuestion MUST be empty.
         JSON only, no markdown or reasoning tags.
         """
-        let raw = try await complete(system: system, user: user, task: .evaluate)
-        guard let object = PromptLibrary.extractJSONObject(raw),
-              let data = object.data(using: .utf8),
-              let review = try? JSONDecoder().decode(CoachReview.self, from: data) else {
-            throw LLMError.malformedResponse
-        }
-        return review
+        return user
     }
 
     private func availableModels() async throws -> [String] {
@@ -379,7 +395,7 @@ struct LLMClient {
         case .local:
             if model.isEmpty {
                 guard let first = try await availableModels().first, !first.isEmpty else {
-                    throw LLMError.serverError("请先在 LM Studio 加载一个聊天模型")
+                    throw LLMError.serverError(L("请先在 LM Studio 加载一个聊天模型"))
                 }
                 selected = first
             } else {
@@ -387,7 +403,7 @@ struct LLMClient {
             }
         case .openAI:
             guard !model.isEmpty else {
-                throw LLMError.serverError("请填写 OpenAI 模型 ID")
+                throw LLMError.serverError(L("请填写 OpenAI 模型 ID"))
             }
             selected = model
         }
@@ -417,7 +433,7 @@ struct LLMClient {
         let trimmed = content.trimmingCharacters(in: .whitespacesAndNewlines)
         if configuration.provider == .openAI, trimmed.isEmpty,
            decoded.choices.first?.finish_reason == "length" {
-            throw LLMError.serverError("输出被长度上限截断，请换一个模型。")
+            throw LLMError.serverError(L("输出被长度上限截断，请换一个模型。"))
         }
         guard !trimmed.isEmpty else { throw LLMError.emptyResponse }
         recordUsage(decoded.usage, model: selected, task: task)
@@ -446,7 +462,7 @@ struct LLMClient {
         guard let http = response as? HTTPURLResponse else { return }
         guard (200...299).contains(http.statusCode) else {
             if configuration.provider == .openAI, http.statusCode == 401 {
-                throw LLMError.serverError("OpenAI API Key 无效或没填")
+                throw LLMError.serverError(L("OpenAI API Key 无效或没填"))
             }
             let detail = String(data: data.prefix(600), encoding: .utf8) ?? "HTTP \(http.statusCode)"
             throw LLMError.serverError("HTTP \(http.statusCode): \(detail)")

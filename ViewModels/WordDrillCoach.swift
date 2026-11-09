@@ -73,7 +73,7 @@ final class WordDrillCoach: ObservableObject {
     var activeWord: PracticeWord? { activeWordKey.flatMap { word(for: $0) } }
     var isPassed: Bool { activeWord?.isPassed == true }
     var canAdvanceQueue: Bool { isQueueMode && isPassed && queuePassAttemptDate != nil }
-    var nextActionTitle: String { canAdvanceQueue ? "下一个" : "再来一次" }
+    var nextActionTitle: String { canAdvanceQueue ? L("下一个") : L("再来一次") }
     var canStartRecording: Bool {
         !isStartingRecording && !isRecording && !isFinishingRecording &&
             interviewCoach.microphoneOwner == nil &&

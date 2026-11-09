@@ -111,7 +111,7 @@ struct PronunciationView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("尝试 \(number)")
                 .font(.headline)
-            Text(attempt.transcript.isEmpty ? "（没有识别到语音）" : attempt.transcript)
+            Text(attempt.transcript.isEmpty ? L("（没有识别到语音）") : attempt.transcript)
                 .textSelection(.enabled)
             Text("目标词对比")
                 .font(.caption)
@@ -131,7 +131,7 @@ struct PronunciationView: View {
             }
 
             HStack(spacing: 10) {
-                Text(attempt.metrics.map { "\($0.wordsPerMinute) WPM" } ?? "WPM 不可用")
+                Text(attempt.metrics.map { L("\($0.wordsPerMinute) WPM") } ?? L("WPM 不可用"))
                 Text("·")
                 Text(unclearWordsText(for: attempt))
             }
@@ -177,14 +177,14 @@ struct PronunciationView: View {
     }
 
     private func unclearWordsText(for attempt: PronunciationAttempt) -> String {
-        guard let metrics = attempt.metrics else { return "识别不清不可用" }
+        guard let metrics = attempt.metrics else { return L("识别不清不可用") }
         if metrics.lowConfidenceWords.isEmpty {
-            return metrics.averageConfidence == 0 ? "识别不清不可用" : "识别不清：无"
+            return metrics.averageConfidence == 0 ? L("识别不清不可用") : L("识别不清：无")
         }
         let words = metrics.lowConfidenceWords.map {
             "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
         }.joined(separator: "、")
-        return "识别不清：\(words)"
+        return L("识别不清：\(words)")
     }
 }
 

@@ -107,7 +107,7 @@ struct WordDrillView: View {
             ForEach(Array(results.enumerated()), id: \.offset) { _, result in
                 Text(result == .clear ? "●" : "○")
                     .foregroundStyle(result == .clear ? .green : .secondary)
-                    .accessibilityLabel(result == .clear ? "认出来了" : "其他结果")
+                    .accessibilityLabel(result == .clear ? Text("认出来了") : Text("其他结果"))
             }
         }
         .font(.caption2)
@@ -234,9 +234,9 @@ private struct WordDrillCardView: View {
 
     private var targetPicker: some View {
         HStack(spacing: 8) {
-            targetButton("单词", index: 0)
+            targetButton(L("单词"), index: 0)
             ForEach(Array(coach.activeSentences.enumerated()), id: \.offset) { index, _ in
-                targetButton("句 \(index + 1)", index: index + 1)
+                targetButton(L("句 \(index + 1)"), index: index + 1)
             }
         }
         .buttonStyle(.bordered)
@@ -262,7 +262,7 @@ private struct WordDrillCardView: View {
         } else {
             HStack(spacing: 10) {
                 Button { coach.repeatOrAdvance() } label: {
-                    Label(attempt == nil ? "开始录音" : coach.nextActionTitle,
+                    Label(attempt == nil ? L("开始录音") : coach.nextActionTitle,
                           systemImage: attempt == nil ? "mic.fill" : "arrow.counterclockwise")
                         .frame(maxWidth: .infinity)
                 }
@@ -289,7 +289,7 @@ private struct WordDrillCardView: View {
             switch attempt.result {
             case .clear: Text("认出来了").foregroundStyle(.green)
             case .unclear: Text("认出来了，但不太确定").foregroundStyle(.yellow)
-            case .missed: Text("没认出来" + (attempt.heardAs.map { "，听成：\($0)" } ?? "")).foregroundStyle(.orange)
+            case .missed: (Text("没认出来") + Text(attempt.heardAs.map { L("，听成：\($0)") } ?? "")).foregroundStyle(.orange)
             }
 
             if attempt.mode == .sentence {
@@ -332,7 +332,7 @@ private struct WordDrillCardView: View {
             ForEach(Array(word.attempts.prefix(5).enumerated()), id: \.offset) { _, attempt in
                 Text(attempt.result == .clear ? "●" : "○")
                     .foregroundStyle(attempt.result == .clear ? .green : .secondary)
-                    .accessibilityLabel(attempt.result == .clear ? "认出来了" : "其他结果")
+                    .accessibilityLabel(attempt.result == .clear ? Text("认出来了") : Text("其他结果"))
             }
         }
         .font(.caption)

@@ -185,11 +185,11 @@ enum SpeechInputError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .speechDenied: return "请在系统隐私设置中允许语音识别（Speech Recognition）。"
-        case .microphoneDenied: return "请在系统隐私设置中允许麦克风。"
-        case .notAvailable: return "英语语音识别暂不可用。请检查语言包与网络/设备支持情况。"
-        case .invalidAudioFormat: return "麦克风音频格式无效。请重新连接输入设备。"
-        case .onDeviceUnavailable: return "此设备暂不支持本地 en-AU 语音识别。请检查语音包，或在设置中明确允许系统在线语音识别。"
+        case .speechDenied: return L("请在系统隐私设置中允许语音识别（Speech Recognition）。")
+        case .microphoneDenied: return L("请在系统隐私设置中允许麦克风。")
+        case .notAvailable: return L("英语语音识别暂不可用。请检查语言包与网络/设备支持情况。")
+        case .invalidAudioFormat: return L("麦克风音频格式无效。请重新连接输入设备。")
+        case .onDeviceUnavailable: return L("此设备暂不支持本地 en-AU 语音识别。请检查语音包，或在设置中明确允许系统在线语音识别。")
         }
     }
 }

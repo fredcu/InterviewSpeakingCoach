@@ -8,11 +8,18 @@ struct SettingsView: View {
     @State private var alertMessage: String?
     @State private var editingField: EditableField?
     @State private var pendingProvider: ModelProvider?
-    @State private var openAIStatus = "尚未检查"
+    @State private var openAIStatus = L("尚未检查")
     @State private var todayTotals = UsageLog.Totals()
 
     var body: some View {
         Form {
+            Section("语言") {
+                Picker("语言", selection: $settings.appLanguage) {
+                    Text("跟随系统").tag(AppLanguage.system)
+                    Text(verbatim: "中文").tag(AppLanguage.zhHans)
+                    Text(verbatim: "English").tag(AppLanguage.en)
+                }
+            }
             Section("模型服务") {
                 Picker("模型服务", selection: providerSelection) {
                     Text("本地").tag(ModelProvider.local)
@@ -82,12 +89,12 @@ struct SettingsView: View {
             Section("目标岗位") {
                 TextField("职位名称", text: $settings.jobTitle)
                 sourceRow(title: settings.jobDescriptionFilename.isEmpty
-                          ? (settings.jobDescription.isEmpty ? "JD 未导入" : "JD 文本")
+                          ? (settings.jobDescription.isEmpty ? L("JD 未导入") : L("JD 文本"))
                           : settings.jobDescriptionFilename,
                           field: .jobDescription,
                           isResume: false)
                 sourceRow(title: settings.resumeNotesFilename.isEmpty
-                          ? (settings.resumeNotes.isEmpty ? "简历未导入" : "简历文本")
+                          ? (settings.resumeNotes.isEmpty ? L("简历未导入") : L("简历文本"))
                           : settings.resumeNotesFilename,
                           field: .resumeNotes,
                           isResume: true)
@@ -129,7 +136,7 @@ struct SettingsView: View {
                     settings.jobDescriptionFilename = url.lastPathComponent
                 }
                 if text.count > PromptLibrary.sourceTextCharacterLimit {
-                    alertMessage = "已导入。超过 9000 字符的部分不会发给模型。"
+                    alertMessage = L("已导入。超过 9000 字符的部分不会发给模型。")
                 }
             } catch {
                 alertMessage = error.localizedDescription
@@ -177,7 +184,7 @@ struct SettingsView: View {
     }
 
     private var todayTokensText: String {
-        "输入 \(todayTotals.promptTokens)（缓存 \(todayTotals.cachedTokens)）· 输出 \(todayTotals.completionTokens)"
+        L("输入 \(todayTotals.promptTokens)（缓存 \(todayTotals.cachedTokens)）· 输出 \(todayTotals.completionTokens)")
     }
 
     @MainActor
@@ -187,7 +194,7 @@ struct SettingsView: View {
 
     @MainActor
     private func checkOpenAIConnection() {
-        openAIStatus = "正在连接…"
+        openAIStatus = L("正在连接…")
         let configuration = LLMConfiguration(from: settings)
         Task {
             do {
@@ -223,6 +230,6 @@ struct SettingsView: View {
         case resumeNotes
 
         var id: String { rawValue }
-        var title: String { self == .jobDescription ? "招聘描述（JD）" : "简历要点" }
+        var title: String { self == .jobDescription ? L("招聘描述（JD）") : L("简历要点") }
     }
 }

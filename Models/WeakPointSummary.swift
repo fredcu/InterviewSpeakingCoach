@@ -112,9 +112,9 @@ enum WeakPointRange: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .last7Days: "最近 7 天"
-        case .last30Days: "最近 30 天"
-        case .all: "全部"
+        case .last7Days: L("最近 7 天")
+        case .last30Days: L("最近 30 天")
+        case .all: L("全部")
         }
     }
 

@@ -62,7 +62,7 @@ struct InterviewView: View {
             Text(settings.jobTitle)
                 .font(.title2.bold())
             HStack(spacing: 8) {
-                Label(settings.strictMode ? "严格模拟" : "逐题反馈", systemImage: "person.fill.questionmark")
+                Label(settings.strictMode ? L("严格模拟") : L("逐题反馈"), systemImage: "person.fill.questionmark")
                 Text("·")
                 Text("\(settings.targetQuestions) 道题")
             }
@@ -165,11 +165,11 @@ struct InterviewView: View {
 
     private var statusText: String {
         switch coach.phase {
-        case .idle: return "准备好后点击「开始面试」。面试官将用英语逐题提问。"
-        case .connecting: return "正在生成面试问题…"
-        case .evaluating: return "正在分析回答并准备下一道问题…"
-        case .finished: return "面试结束。可查看下方复盘或进入训练历史。"
-        case .failed: return "发生问题。请检查提示和模型设置。"
+        case .idle: return L("准备好后点击「开始面试」。面试官将用英语逐题提问。")
+        case .connecting: return L("正在生成面试问题…")
+        case .evaluating: return L("正在分析回答并准备下一道问题…")
+        case .finished: return L("面试结束。可查看下方复盘或进入训练历史。")
+        case .failed: return L("发生问题。请检查提示和模型设置。")
         case .ready, .recording, .reviewed: return ""
         }
     }
@@ -256,7 +256,7 @@ struct InterviewView: View {
 
     private var advanceQuestionButton: some View {
         Button { coach.advanceAfterQuestion(settings: settings) } label: {
-            Label(coach.hasPendingNextQuestion ? "下一题" : "完成面试",
+            Label(coach.hasPendingNextQuestion ? L("下一题") : L("完成面试"),
                   systemImage: coach.hasPendingNextQuestion ? "arrow.right" : "checkmark")
                 .frame(maxWidth: .infinity)
         }
@@ -295,7 +295,7 @@ struct SpeechRecordingPanel: View {
             Label("正在录音", systemImage: "record.circle.fill")
                 .font(.headline)
                 .foregroundStyle(.red)
-            Text(input.transcript.isEmpty ? "现在用英文回答。自动转写会显示在这里…" : input.transcript)
+            Text(input.transcript.isEmpty ? L("现在用英文回答。自动转写会显示在这里…") : input.transcript)
                 .textSelection(.enabled)
                 .foregroundStyle(input.transcript.isEmpty ? .secondary : .primary)
                 .frame(maxWidth: .infinity, minHeight: 65, alignment: .topLeading)
@@ -332,7 +332,7 @@ struct ExchangeCard: View {
             HStack {
                 Text("\(Int(exchange.durationSeconds)) 秒")
                 Text("·")
-                Text(exchange.metrics == nil ? "\(exchange.wordsPerMinute) WPM（估算）" : "\(exchange.wordsPerMinute) WPM")
+                Text(exchange.metrics == nil ? L("\(exchange.wordsPerMinute) WPM（估算）") : L("\(exchange.wordsPerMinute) WPM"))
                 Spacer()
                 if let filename = exchange.recordingFilename {
                     if audio.playingFilename != filename {
@@ -363,7 +363,7 @@ struct ExchangeCard: View {
                    metrics.averageConfidence > 0,
                    !metrics.lowConfidenceWords.isEmpty {
                     HStack {
-                        Text("识别不清：" + metrics.lowConfidenceWords.map {
+                        Text(L("识别不清：") + metrics.lowConfidenceWords.map {
                             "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
                         }.joined(separator: "、"))
                             .font(.subheadline)
@@ -429,7 +429,7 @@ struct PlaybackControls: View {
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
-                .accessibilityLabel(audio.isPaused ? "播放" : "暂停")
+                .accessibilityLabel(audio.isPaused ? Text("播放") : Text("暂停"))
                 .buttonStyle(.borderless)
 
                 Button { audio.stopPlayback() } label: {
@@ -438,7 +438,7 @@ struct PlaybackControls: View {
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
-                .accessibilityLabel("停止")
+                .accessibilityLabel(Text("停止"))
                 .buttonStyle(.borderless)
                 Spacer(minLength: 8)
                 Text("\(SpeechOutput.formattedTime(isEditingProgress ? editedProgress : audio.currentTime)) / \(SpeechOutput.formattedTime(audio.duration))")
@@ -479,7 +479,7 @@ struct PlaybackProgressTrack: View {
                 isEditing = false
             })
             .accessibilityElement()
-            .accessibilityLabel("回放进度")
+            .accessibilityLabel(Text("回放进度"))
             .accessibilityValue(SpeechOutput.formattedTime(time))
             .accessibilityAdjustableAction { direction in
                 let delta: TimeInterval = direction == .increment ? 5 : -5

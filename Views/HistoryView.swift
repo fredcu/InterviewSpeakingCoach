@@ -34,7 +34,7 @@ struct HistoryView: View {
                             Text(session.startedAt.formatted(date: .abbreviated, time: .shortened))
                             HStack {
                                 Text("\(session.answeredQuestionCount) / \(session.targetQuestions) 题")
-                                Text(session.finishedAt == nil ? "进行中" : "已结束")
+                                Text(session.finishedAt == nil ? L("进行中") : L("已结束"))
                             }
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -79,7 +79,7 @@ struct HistoryView: View {
         )) {
             Button("确定", role: .cancel) { errorMessage = nil }
         } message: {
-            Text(errorMessage ?? "未知错误")
+            Text(errorMessage ?? L("未知错误"))
         }
     }
 
@@ -101,7 +101,7 @@ struct HistoryView: View {
 
     private func loadHistory() {
         do { try SessionStore.cleanOrphanRecordings() }
-        catch { errorMessage = "清理未引用录音失败：\(error.localizedDescription)" }
+        catch { errorMessage = L("清理未引用录音失败：\(error.localizedDescription)") }
         items = SessionStore.loadAll()
     }
 }
@@ -143,7 +143,7 @@ private struct SessionDetailView: View {
         )) {
             Button("确定", role: .cancel) { errorMessage = nil }
         } message: {
-            Text(errorMessage ?? "未知错误")
+            Text(errorMessage ?? L("未知错误"))
         }
         .onDisappear { player.stopPlayback() }
         .onChange(of: scenePhase) { _, phase in

@@ -25,6 +25,6 @@ enum DocumentTextImporter {
 
     enum ImportError: LocalizedError {
         case cannotReadPDF
-        var errorDescription: String? { "无法提取 PDF 文字（扫描件可能需要 OCR）。" }
+        var errorDescription: String? { L("无法提取 PDF 文字（扫描件可能需要 OCR）。") }
     }
 }

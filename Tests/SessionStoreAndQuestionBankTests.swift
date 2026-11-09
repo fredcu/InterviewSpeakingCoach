@@ -202,12 +202,12 @@ First paragraph.
 
     func testAnswerNumberingCountsRepeatedAnswersForSameQuestion() {
         XCTAssertEqual(InterviewAnswerNumbering.prefixes(for: makeNumberingExchanges([nil, true, true])),
-                       ["Q1", "Q1 · 重答 1", "Q1 · 重答 2"])
+                       [L("Q1"), L("Q\(1) · 重答 \(1)"), L("Q\(1) · 重答 \(2)")])
     }
 
     func testAnswerNumberingResetsRetryCountForInterleavedQuestions() {
         XCTAssertEqual(InterviewAnswerNumbering.prefixes(for: makeNumberingExchanges([nil, true, nil, true, nil])),
-                       ["Q1", "Q1 · 重答 1", "Q2", "Q2 · 重答 1", "Q3"])
+                       [L("Q1"), L("Q\(1) · 重答 \(1)"), L("Q2"), L("Q\(2) · 重答 \(1)"), L("Q3")])
     }
 
     func testAnsweredQuestionCountExcludesRetriesAndIsRetryRoundTrips() throws {

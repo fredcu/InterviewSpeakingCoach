@@ -1,6 +1,7 @@
 name: InterviewSpeakingCoach
 options:
   bundleIdPrefix: net.icuai
+  developmentLanguage: zh-Hans
   deploymentTarget:
     macOS: '15.0'
     iOS: '18.0'

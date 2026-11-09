@@ -48,7 +48,7 @@ struct WeakPointsView: View {
                                 Text(item.word)
                                 Spacer()
                                 Text("\(item.count) 次").foregroundStyle(.secondary)
-                                Button(wordDrillCoach.hasWord(item.word) ? "继续练" : "练习") {
+                                Button(wordDrillCoach.hasWord(item.word) ? L("继续练") : L("练习")) {
                                     let origin = wordDrillCoach.list.latestOrigin(for: item.word, in: sessions)
                                     onPracticeWord(item.word, origin)
                                 }

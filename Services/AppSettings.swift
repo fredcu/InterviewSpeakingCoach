@@ -16,6 +16,45 @@ enum ModelProvider: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+enum AppLanguage: String, CaseIterable, Identifiable, Codable {
+    case system
+    case zhHans = "zh-Hans"
+    case en = "en"
+
+    var id: String { rawValue }
+
+    /// Any Chinese system language uses Simplified Chinese; everything else uses English.
+    static func resolved(preference: AppLanguage, preferredLanguages: [String]) -> AppLanguage {
+        switch preference {
+        case .zhHans, .en:
+            return preference
+        case .system:
+            let first = preferredLanguages.first?.lowercased() ?? "en"
+            return first.hasPrefix("zh") ? .zhHans : .en
+        }
+    }
+
+    static var current: AppLanguage {
+        let stored = AppLanguage(rawValue: UserDefaults.standard.string(forKey: "appLanguage") ?? "") ?? .system
+        return resolved(preference: stored, preferredLanguages: Locale.preferredLanguages)
+    }
+
+    var locale: Locale {
+        switch self {
+        case .zhHans: return Locale(identifier: "zh-Hans")
+        case .en: return Locale(identifier: "en")
+        case .system: return Self.resolved(preference: .system, preferredLanguages: Locale.preferredLanguages).locale
+        }
+    }
+}
+
+/// Looks up a user-visible string in the language chosen in Settings. Every non-view string goes through this.
+func L(_ resource: LocalizedStringResource) -> String {
+    var localized = resource
+    localized.locale = AppLanguage.current.locale
+    return String(localized: localized)
+}
+
 enum ProviderSwitch {
     enum Decision: Equatable {
         case switchTo(ModelProvider)
@@ -48,6 +87,7 @@ final class AppSettings: ObservableObject {
     @Published var showModelAnswer: Bool { didSet { save("showModelAnswer", showModelAnswer) } }
     @Published var allowNetworkSpeech: Bool { didSet { save("allowNetworkSpeech", allowNetworkSpeech) } }
     @Published var targetQuestions: Int { didSet { save("targetQuestions", targetQuestions) } }
+    @Published var appLanguage: AppLanguage { didSet { save("appLanguage", appLanguage.rawValue) } }
 
     private let defaults: UserDefaults
 
@@ -71,6 +111,7 @@ final class AppSettings: ObservableObject {
         showModelAnswer = d.object(forKey: "showModelAnswer") as? Bool ?? false
         allowNetworkSpeech = d.object(forKey: "allowNetworkSpeech") as? Bool ?? false
         targetQuestions = d.object(forKey: "targetQuestions") as? Int ?? 6
+        appLanguage = AppLanguage(rawValue: d.string(forKey: "appLanguage") ?? "") ?? .system
     }
 
     private func save(_ name: String, _ value: Any) {
