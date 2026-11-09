@@ -56,3 +56,49 @@
 - 读了冒烟 JSON（`~/Project-work/isc-OD-3a/smoke/`）：V3 的提示和输出、wordDrill 的 3 条输出。
 - 读了 `mlx-swift-lm` 3.32.3 检出的 `ChatSession.swift`（`promptCache:` 初始化器是 fragment 续写，不带对话记录）和 `KVCache.swift`（`savePromptCache`、`loadPromptCacheSnapshot`、`trimPromptCache`、`canTrimPromptCache`），`Evaluate.swift` 里有接受 `cache:` 的 `generate(input:cache:state:...)`。V1 的新做法据此写。
 - 没有下载模型，没有跑模型。
+
+---
+
+## 返工第 1 次的审核（2026-11-09）
+
+- **对象：** 覆盖后的 `docs/handoffs/OD-3a-completed.md`（返工第 1 次），`tools/ondevice-eval/` 未提交改动，`~/Project-work/isc-OD-3a/smoke-r1/`
+- **结论：** **需返工**（返工第 2 次，执行端：外部执行端）。上一轮的 1–10 条都落实了，但新的编排代码里有 3 处会让 OD-3b 的数据或停止行为出错，另有 2 处小补充。改动都很小。
+
+### 第 1–10 条核对
+
+1. 顺序改成「下载当前 → 启动预下载 → 测 → 删 → 收割」，已有目录的候选排第一；`beginDownload` 有下载进行中时报错。✓
+2. 每个候选测试前都走 `download`，Qwen 补 sha256 校验。✓
+3. 当前候选下载时空间不足会整体停下。✓（预下载时的情况见下面 R2）
+4. 编排提到 `PipelineOrchestrator`，`runPipeline` 和测试共用；桩源加延迟和并发计数，6 项都有断言。✓
+5. V1 按 token 前缀做：`processor.prepare` 渲染、组内最长公共前缀、`TokenIterator` 只预填充、`savePromptCache`/`loadPromptCacheSnapshot`、库的 `generate(input:cache:state:...)`；冷热两路用同一个函数。✓ 单条组「至少留最后一个 token」的处理合理。
+6. V3 模板的逗号已删，有 `JSONSerialization` 断言。✓
+7. V3 的检查 4、5 记为不适用，不计入通过率。✓
+8. fixtures 中文改英文，我用脚本确认四份 fixtures 汉字数都是 0。✓
+9. `inputNumbers` 加上了当前问题和历史问题。✓
+10. 摘要记 token 和是否触顶。✓
+
+冒烟 JSON 与报告一致。V1 温度 0 在第 292 个字符分叉，位置是一个逗号（`after that, I` 对 `after that I`），像是近似并列时的浮点翻转，但单凭这 1 条分不清是缓存造成的还是本来就有的不确定性，见 R4。
+
+### 必须修
+
+- **R1. `downloadInProgress` 几乎总是 true。** `PipelineOrchestrator.run` 里 `inFlight = { pending != nil }`，而 `pending` 要到第 5 步收割时才清空。预下载早就结束了，整段测试里每条 sample 也都记成「有下载」，3.2 要的「有下载 / 无下载首 token 中位数」就没法分开。改成问下载器本身（`ModelStore.isDownloading`，作为 `Step` 的一个注入项），编排测试里加一条：预下载结束后、测试结束前读到的是 false。
+- **R2. 预下载时空间不足不会停。** `finish(_:into:)` 遇到 `notEnoughSpace` 只设置 `result.stopped`，循环照常往下走。如果删掉当前候选后空间又回到 15 GB 以上，下一个候选会正常下载、正常测完，但 `stopped` 一直在，`EvalRunner` 就会**跳过阶段 C**，汇总里也写着停了。改成第 5 步收割后 `stopped != nil` 就 `break`。编排测试加一条：预下载报空间不足后，不再测任何候选。
+- **R3. 当前候选下载失败会留下半截目录。** 失败时（网络、校验）下载器只删出错的那个文件，目录还在，之后一直占 2 个名额里的 1 个，后面每次预下载都会因「超过 2 个」失败，后半程退化成串行，结束时 `models/` 也不是空的。改成当前候选下载失败后按删除规则（先打印字面路径和 `du -sh`）删掉它的目录。编排测试加一条：一个候选下载失败后，下一个候选的预下载照常成功，结束时 `models/` 为空。
+
+### 小补充（同一轮做）
+
+- **R4. V1 温度 0 加一个对照。** 那 5 条再用冷路径跑**第二次**（同样温度 0、完整 token），记 `coldRepeatMatches`。冷对冷也不一致，说明分叉是本来就有的不确定性，不是缓存造成的；冷对冷一致而冷对热不一致，才算缓存造成的。冒烟做 1 条。
+- **R5. V1 的提示 token 写完整长度。** 每条 sample 另记 `fullPromptTokens`（共享前缀 + 剩余），摘要里的提示 token 中位数用它；库报告的剩余 token 数保留为 `suffixTokens`。
+
+### 返工后验收
+
+- 工具 macOS 测试全部通过（含 R1–R3 的新断言）；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 能构建。本轮不改产品代码，产品测试不用重跑。
+- 冒烟只跑 V1 1 条（含 R4 的冷对冷），结果放 `~/Project-work/isc-OD-3a/smoke-r2/`。不下载模型，Qwen3.5 4B 保留。
+- 报告覆盖 `docs/handoffs/OD-3a-completed.md`，开头写「返工第 2 次」，逐条写 R1–R5。
+
+### 审核方实际运行（返工第 1 次）
+- `tools/ondevice-eval`：`xcodegen generate`；`xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3a-r1-review/dd.noindex test` → `Executed 16 tests, with 0 failures`，`** TEST SUCCEEDED **`。
+- iOS：`xcodebuild -scheme OnDeviceEval-iOS -destination 'generic/platform=iOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3a-r1-review/dd.noindex CODE_SIGNING_ALLOWED=NO build` → `** BUILD SUCCEEDED **`。
+- 产品测试没有重跑（本轮没改产品代码，`git status` 确认）。
+- 读了 `PipelineOrchestrator.swift`、`PrefixCache.swift`、`Variants.swift` 的 V1、`ModelStore.beginDownload`、`EvaluateCase.inputNumbers`，以及 `smoke-r1` 里的 4 个 JSON（V1 分叉位置、`downloadInProgress`、`点评提到 accent` 的原文：`...with no phoneme accent concerns.`，属于真实失败）。
+- 没有下载模型，没有跑模型。

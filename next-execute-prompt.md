@@ -11,10 +11,10 @@
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| 1 | OD-3a 返工第 1 次 | 修流水线编排和 V1/V3 等 10 条（3.0a，审核见 `docs/handoffs/OD-3a-review.md`） | `docs/handoffs/OD-3a-completed.md`（覆盖） |
+| 1 | OD-3a 返工第 2 次 | 编排里的 3 处修正和 V1 的 2 处补充（3.0b，审核见 `docs/handoffs/OD-3a-review.md`「返工第 1 次的审核」） | `docs/handoffs/OD-3a-completed.md`（覆盖） |
 | 2 | OD-3b | 13 个候选的完整流水线实测和 3.10 对照（第 3 节，按 3.0 的拆分），**无人值守长时间运行**；OD-3a 通过后再派发 | `docs/handoffs/OD-3b-completed.md` |
 
-开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只允许出现 OD-3a 上一轮的未提交改动（`tools/ondevice-eval/` 下的文件和 `docs/handoffs/OD-3a-completed.md`）、`docs/handoffs/OD-3a-review.md` 和本文件；FX-1 已由审核方提交。出现别的路径就停下报告。
+开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只允许出现 OD-3a 前两轮的未提交改动（`tools/ondevice-eval/` 下的文件和 `docs/handoffs/OD-3a-completed.md`）；`OD-3a-review.md` 和本文件已由审核方提交。出现别的路径就停下报告。
 
 OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核方和 Fred 确定，确定前不要开始 OD-1。
 
@@ -25,7 +25,7 @@ OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核
 | EN-1 | 已通过 | `docs/handoffs/EN-1-review.md` |
 | L10N-1 | 已通过（运行中切换语言待 Fred 手动确认） | `docs/handoffs/L10N-1-review.md` |
 | OD-3 | 3.4 已通过；其余拆成 OD-3a / OD-3b | `docs/handoffs/OD-3-review.md` |
-| OD-3a | 需返工（返工第 1 次，执行端：外部执行端） | `docs/handoffs/OD-3a-review.md` |
+| OD-3a | 需返工（返工第 2 次，执行端：外部执行端；第 1 次的 1–10 条已落实） | `docs/handoffs/OD-3a-review.md` |
 | FX-1 | 已通过 | `docs/handoffs/FX-1-review.md` |
 | PV-1 | 已通过 | `docs/handoffs/PV-1-review.md` |
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
@@ -190,30 +190,21 @@ HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断�
 - 运行中不要动 LM Studio，不要做别的构建。中途失败（网络、某个模型加载报错）就记下继续下一个，不要整体重来。
 - 开工前确认剩余空间 ≥ 15 GB；结束时按 3.2「结束时」删除 `~/Project-work/isc-OD-0`。
 
-### 3.0a OD-3a 返工第 1 次（审核方 2026-11-09）
-上一轮的代码在工作区里，**在它上面改**，不要重写。每条的原因和细节见 `docs/handoffs/OD-3a-review.md` 同编号。
+### 3.0b OD-3a 返工第 2 次（审核方 2026-11-09）
+第 1 次返工的 1–10 条已落实（原文见 `docs/handoffs/OD-3a-review.md`），本轮只做下面 5 条，在工作区现有代码上改。原因见 review 里「返工第 1 次的审核」的同编号。
 
-必须修：
-1. 流水线每轮先把**当前**候选下载并校验完，之后才启动下一个的预下载；`ModelStore.beginDownload` 在已有下载进行中时报错，不覆盖。磁盘上已有的候选（Qwen3.5 4B）排第一个测，其余按 3.2 表顺序。
-2. 不再用「目录非空」判断可用：每个候选测试前都调用 `downloader.download(candidate:)`（已校验的目录直接复用，Qwen 这种没有 `.verified.json` 的按清单的大小和 sha256 校验）。
-3. `notEnoughSpace` 立即结束整个流水线，`pipeline-summary.json` 写明停在哪个候选和 `df -h /` 原文；其他下载错误记下继续下一个。
-4. 编排提成可注入「测试一个候选」的函数，`runPipeline` 和测试共用；新增编排测试，断言 review 第 4 条列的 6 项（下载并发 ≤ 1、目录 ≤ 2 含开头已有一个、已有的先测、测完即删、预下载失败后重下、空间不足整体停下）。桩下载源加延迟，让重叠真的发生。
-5. V1 按下面 3.10 表里**改过的 V1 一行**重写。
-6. V3 精简提示：去掉 `notes` 行末尾的逗号；测试断言精简后 `notes` 行不以逗号结尾。
-7. V3 的检查 4、5 记为「不适用」，不计入通过率；报告按 JSON 原文写（上一轮漏了 `分数范围(fluency)`）。
-8. `fixtures/word-drill-feedback.json` 的中文改成英文：「重音在第二音节」→ `Stress the second syllable`，「别吞掉最后一个音节」→ `Don't swallow the final syllable`，「第一个音节重读」→ `Stress the first syllable`。测试断言 `fixtures/` 下所有文件不含汉字。这条覆盖 3.2 里「同样的 fixtures」的要求。
+1. **R1** `downloadInProgress` 改成问 `ModelStore.isDownloading`（作为 `PipelineOrchestrator.Step` 的注入项），不要用 `pending != nil`。编排测试：预下载结束后、测试结束前读到 false。
+2. **R2** 第 5 步收割预下载后，`result.stopped != nil` 就 `break`。编排测试：预下载报空间不足后不再测任何候选。
+3. **R3** 当前候选下载失败后，按删除规则（先打印字面路径和 `du -sh`）删掉它的目录。编排测试：一个候选下载失败后，下一个的预下载照常成功，结束时 `models/` 为空。
+4. **R4** V1 温度 0 的 5 条，冷路径再跑第二次，记 `coldRepeatMatches`。
+5. **R5** V1 每条记 `fullPromptTokens`（共享前缀 + 剩余）和 `suffixTokens`；摘要的提示 token 中位数用 `fullPromptTokens`。
 
-建议修（同一轮做）：
-9. 检查 5 允许的数字加上当前问题和历史问题的文本。
-10. V2 每份摘要记 `completionTokens` 和是否达到上限；上限不改。
-
-允许改动的路径：同 3.3（`tools/ondevice-eval/`、`docs/handoffs/OD-3a-completed.md`）。不改产品代码。
+允许改动的路径：`tools/ondevice-eval/`、`docs/handoffs/OD-3a-completed.md`。不改产品代码。
 
 验收：
-- `tools/ondevice-eval` 里 `xcodegen generate`；macOS 测试全部通过（含新编排测试）；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功；产品 `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3a/dd.noindex test` 通过。
-- 冒烟只用磁盘上的 Qwen3.5 4B，结果放 `~/Project-work/isc-OD-3a/smoke-r1/`：新 V1 跑 1 条并做 1 条温度 0 有缓存 / 无缓存逐字对比（不一致写原始差异）；V3 跑 1 条；阶段 A 的 wordDrillFeedback 跑 3 条。其余不用重跑。
-- **不下载任何模型**；Qwen3.5 4B 继续保留给 OD-3b。
-- 报告覆盖 `docs/handoffs/OD-3a-completed.md`，开头写「返工第 1 次」，逐条对应上面 1–10 写改了什么、怎么验证；第 9 节的 OD-3b 命令和时长按改后的行为更新。
+- `tools/ondevice-eval` 里 `xcodegen generate`；macOS 测试全部通过（含 R1–R3 的新断言）；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功。产品测试不用重跑。
+- 冒烟只跑 V1 1 条（含 R4），用磁盘上的 Qwen3.5 4B，结果放 `~/Project-work/isc-OD-3a/smoke-r2/`。**不下载任何模型**，Qwen3.5 4B 保留给 OD-3b。
+- 报告覆盖 `docs/handoffs/OD-3a-completed.md`，开头写「返工第 2 次」，逐条写 R1–R5 改了什么、怎么验证；保留上一轮报告第 7 节的 OD-3b 命令和预估（有变化就更新）。
 - 构建清理按 1.3，路径用 `isc-OD-3a`。总结用中文，最后一行 `完成时间：HH:MM`（先运行 `date '+%H:%M'`）。
 
 ### 3.1 目标
