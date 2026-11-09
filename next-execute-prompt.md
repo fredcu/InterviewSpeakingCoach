@@ -11,7 +11,7 @@
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| 1 | OD-3 | 评分（`evaluate`）能不能在端侧做：在 Mac 上测 Gemma 4 E4B 和 Qwen3.5 4B（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
+| 1 | OD-3 | 评分（`evaluate`）能不能在端侧做：在 Mac 上测 Gemma 4 E4B 和 Qwen3.5 4B，含 4 种降低输入和输出成本的对照（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
 | 2 | OD-1 | 端侧模型：设置里的模型列表（Gemma 4 E4B、Qwen3.5 4B）、下载与删除、单词和发音三类请求在本机生成 | `docs/handoffs/OD-1-completed.md` |
 
 已通过任务的状态：
@@ -218,13 +218,27 @@ Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 �
 
 **速度与内存**（按"普通"和"最长"两组分别报告）：提示 token 数（中位 / 最大）；首 token 延迟中位 / P95；总耗时中位 / P95；输出 token/s 中位；`phys_footprint` 峰值。最长组如果因内存或超时失败，记原始错误，不要调参数绕过。
 
+### 3.10 第二部分：降低成本的对照（3.7 跑完之后再做）
+背景：Fred 2026-11-09 要求想办法优化"输入太长"。审核方查了 `mlx-swift-lm` 3.32.3 的源码，库里已经有这些能力：`ChatSession.saveCache(to:)` 保存预填充好的 KV 缓存、`loadPromptCacheSnapshot(url:)` 加上 `ChatSession` 带 `promptCache:` 的初始化器恢复它、`GenerateParameters` 的 `kvBits` / `kvGroupSize` / `quantizedKVStart` / `maxKVSize` / `prefill.stepSize`。先读这个版本的源码（SwiftPM 检出目录里）确认接口，再动手；接口和下面描述不符就停下，把原始情况写进报告。
+
+只用 **15 条**：30 条里全部 10 条"最长"加 5 条"普通"（普通的从 strong/mid/weak 各取 1–2 条，写死在 fixtures 里），每条每个变体**跑 1 次**。两个候选都跑。所有变体沿用 3.6 的参数，并复用 3.7 的逐次检查和质量代理指标；基线 = 3.7 里这 15 条的第一次生成。
+
+| 变体 | 做法 | 想知道什么 |
+|---|---|---|
+| V1 前缀缓存 | JD 和简历所在的 system 提示是每次都一样的前缀。每份 JD+简历配对第一次预填充一次，用 `saveCache(to:)` 存到临时目录；之后每条用 `loadPromptCacheSnapshot` 恢复再发 user 提示。**关于缓存保存的前提**：库的说明是缓存要在生成之后才能保存，且只存原始 KV，所以做法是先用该配对的 system 提示加一个很短的固定 user 提示（如 "OK"）生成 1 token，再保存。测：恢复缓存的耗时、缓存文件大小、首 token 延迟与基线对比。**正确性检查**：同一条用温度 0 生成，有缓存与无缓存的输出必须逐字相同，5 条抽查；不相同就写原始差异，不要调参数掩盖。 | 重复的 JD/简历前缀能不能只付一次预填充 |
+| V2 摘要 | 对每份 JD 和简历，让**同一个候选模型**生成一份摘要（JD 摘要 ≤ 800 字符、简历事实摘要 ≤ 1200 字符；摘要提示由你写，要求只保留原文里有的事实，不新增任何数字；记下摘要提示全文）。然后 system 提示改用摘要版本。测：摘要生成耗时和长度、摘要里出现的数字有没有不在原文里的（编造检查）、system 提示 token 数下降多少、评分各项指标与基线对比。 | 把长文本压成短文本后，输入成本降多少、评分质量掉多少 |
+| V3 精简输出 | 同一输入，评分提示只要求 `relevance`、`specificity`、`structure`、`grammar`、`fluency`、`clarity`、`grammarIssues`、`notes`，不要 `suggestedAnswer`、`nextQuestion`、`isFollowUp`。提示文本由你基于产品的 `evaluatePrompt` 删减，不改其余句子。测：输出 token 数、总耗时、各分数与基线（同一条）的差。 | 每次评分的解码时间主要花在哪，砍掉长字段能省多少 |
+| V4 KV 缓存量化 | 只在 10 条"最长"上，`kvBits` 设 8 和 4（`kvGroupSize` 64，`quantizedKVStart` 0）。测：`phys_footprint` 峰值、首 token、总耗时、评分各项与基线的差。 | 长提示时内存能省多少、质量掉多少 |
+
+报告里为这四个变体各出一张和基线并排的表，并写明：**每个变体在 Mac 上相对基线的变化量**（首 token、总耗时、提示 token、内存峰值、检查通过率、总分平均绝对差）。不要写"可行"或"推荐"，那是审核方的事。
+
 ### 3.8 不做
 选型结论、改产品提示词（除 3.4 的原样提取）、真机运行、LM Studio / OpenAI 对照、改 `Services/` 里除 `LLMClient.swift` 以外的产品文件。
 
 ### 3.9 验收
 - 产品测试：`xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3/dd.noindex test` 全部通过（含 3.4 的新测试）。
 - 评测工具：`tools/ondevice-eval` 里 `xcodegen generate`，macOS 目标构建并无头运行完两个候选；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功。
-- 完成报告：每个候选一张指标表（3.7 全部项）；两个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
+- 完成报告：每个候选一张指标表（3.7 全部项）；3.10 四个变体的对比表；两个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
 - 「未验证」必须写明：iPhone 上的内存、首 token、发热没测；没有人工标准答案，分数是否"准"没验证；LM Studio 对照没做。
 - 构建清理按 1.3，路径用 `isc-OD-3`。
 
