@@ -7,15 +7,15 @@
 
 ## 本次要做的
 
-本次只做 **OD-3b** 一个任务。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
+本次只做 **OD-1** 一个任务（第 2 节）。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| 1 | OD-3b | 13 个候选的完整流水线实测和 3.10 对照（3.0 的「OD-3b」），**无人值守长时间运行** | `docs/handoffs/OD-3b-completed.md` |
+| 1 | OD-1 | 产品里加「本机」模型服务：13 个端侧候选的列表、下载、删除、选用、MLX 推理，以及真机测试用的本机日志（第 2 节） | `docs/handoffs/OD-1-completed.md` |
 
-开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 应为空（OD-3a 已由审核方提交）。出现任何路径就停下报告。
+开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 应为空（只允许出现本文件）。出现别的路径就停下报告。
 
-OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核方和 Fred 确定，确定前不要开始 OD-1。
+OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 OD-1 通过后装到 Fred 的 iPhone 上，由 Fred 实际使用 13 个模型，审核方读本机日志审核。
 
 已通过任务的状态：
 
@@ -25,6 +25,7 @@ OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核
 | L10N-1 | 已通过（运行中切换语言待 Fred 手动确认） | `docs/handoffs/L10N-1-review.md` |
 | OD-3 | 3.4 已通过；其余拆成 OD-3a / OD-3b | `docs/handoffs/OD-3-review.md` |
 | OD-3a | 已通过（返工 2 次后） | `docs/handoffs/OD-3a-review.md` |
+| OD-3b | 取消（Fred 2026-11-09）：改为 OD-1 之后真机实际使用 | — |
 | FX-1 | 已通过 | `docs/handoffs/FX-1-review.md` |
 | PV-1 | 已通过 | `docs/handoffs/PV-1-review.md` |
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
@@ -65,105 +66,119 @@ OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核
 
 ---
 
-## 2. OD-1：端侧模型（列表、下载、本机生成）
+## 2. OD-1：「本机」模型服务（真机实测用）
 
-### 2.0 开工前先确认清理
-OD-3 结束时应已删除 `/Users/fredcu/Project-work/isc-OD-0`。开工前确认它不存在；若还在，先打印字面路径和 `du -sh`，再 `rm -rf` 这个字面路径，报告里写明。按 1.3 跑一次 `mdfind`。
+### 2.0 开工前先清理
+Mac 上的 OD-3b 已取消，`/Users/fredcu/Project-work/isc-OD-0` 不再需要。先打印字面路径和 `du -sh`，再 `rm -rf` 这个字面路径，报告里写明。按 1.3 跑一次 `mdfind`。
 
-### 2.1 目标
-Fred 2026-11-09 的决定：
-- 端侧列表：Fred 最初定了 Gemma 4 E4B 和 Qwen3.5 4B；审核方调研后认为 E4B 普通版装不进 iPhone 的单 App 内存上限，**列表等 OD-3 审核后重新确定**，审核方会改写 2.4 的表。
-- 跳过 LM Studio 对照数据。
-- 不做 Hugging Face 导入（原先和列表放在一起，拆到后面单独立项；本任务不碰）。
-
-规则（Fred 2026-11-09）：
-1. **模型不打包进 App**：安装包只含代码。端侧功能默认关闭；用户在列表里点「下载」才下载。
-2. **只用 MLX 格式**，经 `mlx-swift-lm` 加载。不支持 GGUF / llama.cpp，不引入第二套推理库。Apple Foundation Models 不放进来（OD-0 里 wordCard 一次通过率 26.7%）。
-
-端侧只服务三类轻量请求：`wordCard`、`pronunciationFeedback`、`wordDrillFeedback`。`firstQuestion`、`modelAnswer`、`evaluate` 一律仍走所选的 provider（本地 LM Studio 或 OpenAI），不变。
+### 2.1 目标与规则（Fred 2026-11-09）
+Fred 要在 iPhone 17 Pro Max 上**实际使用**这 13 个端侧候选，逐个下载、练习、删除，用完后审核方从手机上拉日志审核。所以：
+1. 「模型服务」在「本地 LM Studio」「OpenAI」之外加第三项「本机」。选「本机」后，**六类请求全部**（`firstQuestion`、`modelAnswer`、`evaluate`、`wordCard`、`pronunciationFeedback`、`wordDrillFeedback`）都用选中的端侧模型，不发任何网络请求。这取代原规格里「端侧只服务三类轻量请求」。
+2. 模型不打包进 App；只在用户点「下载」时下载。只用 MLX 格式，经 `mlx-swift-lm` 加载；不引入其他推理库。
+3. 端侧失败（模型没下载、加载失败、生成出错、被打断）就报错，**不静默回退**到 LM Studio 或 OpenAI。
+4. 每次加载、生成、下载、删除都写本机日志（2.8），供审核。
+5. iOS 加 `increased-memory-limit` 权限（2.9）。
+6. macOS 也能用同一套功能（Mac 冒烟靠它），不另做界面。
 
 ### 2.2 允许改动的路径
-`project.yml`（只加 SwiftPM 依赖）、`Services/OnDeviceCatalog.swift`（新）、`Services/OnDeviceStore.swift`（新，下载与磁盘）、`Services/OnDeviceEngine.swift`（新，MLX 推理）、`ViewModels/OnDeviceModels.swift`（新，给界面用的状态）、`Services/LLMClient.swift`（只加接线）、`Services/AppSettings.swift`（只加一个设置）、`Views/SettingsView.swift`、`App/` 下的入口文件（只加启动时的一行接线和后台/内存警告处理）、`Tests/OnDeviceTests.swift`（新）、`docs/ARCHITECTURE.md`（加一小节）、`docs/handoffs/OD-1-completed.md`。**不要改** `tools/ondevice-eval/`，也不要改 `Support/*.entitlements` 和 `Support/*-Info.plist`（若发现必须改，停下来在报告里说明）。新增文件后运行 `xcodegen generate`。
+`project.yml`、`Support/iOS.entitlements`（新）、`Services/OnDeviceCatalog.swift`（新）、`Services/OnDeviceStore.swift`（新，下载与磁盘）、`Services/OnDeviceEngine.swift`（新，MLX 推理）、`Services/OnDeviceLog.swift`（新）、`ViewModels/OnDeviceModels.swift`（新，界面状态）、`Services/LLMClient.swift`、`Services/AppSettings.swift`、`Views/SettingsView.swift`、`App/InterviewSpeakingCoachApp.swift`、`Resources/Localizable.xcstrings`（新文字的英文）、`Tests/OnDeviceTests.swift`（新）及受影响的已有测试、`docs/ARCHITECTURE.md`（加一小节）、`docs/handoffs/OD-1-completed.md`。**不要改** `tools/ondevice-eval/` 的代码（只允许它的 `xcodegen generate` 生成物变化）。新增文件后运行 `xcodegen generate`。
 
-**重要约束：** `tools/ondevice-eval` 会直接编译 `Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/UsageLog.swift`。这三个文件里**不能出现**对新增文件里类型的引用，也不能 `import MLX*`；否则评测工程编译不过。验收里要重新编译评测工程。
+**重要约束：** `tools/ondevice-eval` 直接编译 `Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/UsageLog.swift`。这三个文件里**不能出现**对新增文件里类型的引用，也不能 `import MLX*`，否则评测工程编译不过。验收里要重新编译评测工程。
 
 ### 2.3 依赖
-`project.yml` 里给两个应用目标（macOS、iOS）加和 `tools/ondevice-eval/project.yml` 同样的包与版本：`mlx-swift-lm` `exactVersion: 3.32.3`（`MLXLLM`、`MLXLMCommon`、`MLXHuggingFace`）、`swift-huggingface`（`HuggingFace`）、`swift-transformers`（`Tokenizers`）。MLX 用了 Swift 宏，所有 `xcodebuild` 命令都要加 `-skipMacroValidation`；报告里提醒 Fred：他第一次在 Xcode 里打开工程时要点一次「信任并启用」宏。
+`project.yml` 的两个应用目标（macOS、iOS）加和 `tools/ondevice-eval/project.yml` 同样的包与版本：`mlx-swift-lm` `exactVersion: 3.32.3`（`MLXLLM`、`MLXLMCommon`、`MLXHuggingFace`）、`swift-huggingface`（`HuggingFace`）、`swift-transformers`（`Tokenizers`）。所有 `xcodebuild` 都加 `-skipMacroValidation`；报告里提醒 Fred 第一次在 Xcode 里打开工程时要点一次「信任并启用」宏。iOS 部署版本若因 MLX 需要提高，写明原因和新值。
 
 ### 2.4 目录（`OnDeviceCatalog.swift`）
-静态数组，两项，字段：`id`、`displayName`、`repoID`、`revision`、`directoryName`、`supportsThinkingToggle`、`downloadBytes`、`minPhysicalMemory`。
-
-| id | displayName | repoID | revision | thinking 开关 | 最低设备内存（暂定） |
-|---|---|---|---|---|---|
-| `gemma-4-e4b-it-4bit` | Gemma 4 E4B | `mlx-community/gemma-4-e4b-it-4bit` | `475b9088d29754a3379866cf5aeb6b41acd313c2` | 否 | 7 GiB |
-| `qwen3.5-4b-4bit` | Qwen3.5 4B | `mlx-community/Qwen3.5-4B-4bit` | `0e7ffd5c629ef7719d4cbc04069232580bfa9d9c` | 是 | 5 GiB |
-
-- `downloadBytes`：开工时请求 `https://huggingface.co/api/models/<repoID>/revision/<revision>?blobs=true`，把要下载的文件大小相加得到，写进代码。要下载的文件 = 清单里除 `.gitattributes`、`README.md`、以 `.` 开头的文件之外的全部。
-- 最低设备内存是审核方按 OD-0 的 Mac 峰值（E4B 4.18 GiB、Qwen 2.53 GiB）的约 1.7–2 倍暂定的，阶段 B 在 iPhone 上实测后再改，**不要自己调**。用 `ProcessInfo.processInfo.physicalMemory` 比较。
-- 测试保证：id 唯一；revision 是 40 位十六进制；directoryName 不含 `/` 和 `..`。
+静态数组，**13 项**，和 `tools/ondevice-eval/Sources/Candidates.swift` 的 13 个候选同一顺序、同一 `id` / `repoID` / `revision` / `directoryName`（从那里抄，不要 import 那个目录）。字段：`id`、`displayName`、`repoID`、`revision`、`directoryName`、`thinking`（`enableThinkingFalse` / `noThinkSuffix` / `none`，同 `Candidates.swift`）、`downloadBytes`。
+- `displayName` 用简短名字，如「Qwen3.5 4B」「Gemma 4 E4B qat-mobile」「Ternary Bonsai 8B」，不带「(MLX 4-bit)」。
+- `downloadBytes`：开工时对每个候选请求 `https://huggingface.co/api/models/<repoID>/revision/<revision>?blobs=true`，把要下载的文件大小相加写进代码。要下载的文件 = 清单里除 `.gitattributes`、`README.md`、以 `.` 开头的文件之外的全部。报告里列出 13 个值。
+- 测试保证：13 项；id 唯一；revision 是 40 位十六进制；directoryName 不含 `/` 和 `..`；与评测工具的 13 个候选逐项一致（测试里写死这 13 组 id/repo/revision 比较）。
 
 ### 2.5 下载与磁盘（`OnDeviceStore.swift`）
-- 位置：Application Support 下 `InterviewSpeakingCoach/Models/<directoryName>/`。`Models` 目录设置 `isExcludedFromBackup = true`。
-- 来源只有 `https://huggingface.co/<repoID>/resolve/<revision>/<file>`（固定 revision，不用 `main`）；拒绝任何非 https 的 URL；不带任何 token。
-- 文件清单、大小、sha256 来自 2.4 里那个 API（`siblings[].size`、`siblings[].lfs.sha256`）。每个文件下载到临时文件，大小对且（有 sha256 的）sha256 对，才移动到目标目录。sha256 用 CryptoKit 分块计算，不要整个读进内存。
-- 全部文件完成后写标记文件 `.complete`（内容为 revision）。**以 `.complete` 为"已下载"的唯一依据**；目录存在但没有标记 = 未完成。
-- 重新开始下载时，已经校验通过的文件跳过，不重下。下载中断（断网、取消、应用被杀）不留下假的"已完成"。不做断点续传、不做后台下载（应用挂起则下载暂停，这是已知限制，写进报告）。
-- 开始下载前检查，不通过就不下载并给出原因（界面文字见 2.7）：
-  - 设备内存 ≥ `minPhysicalMemory`；
-  - 可用存储（`volumeAvailableCapacityForImportantUsage`）≥ `downloadBytes` × 1.1。
-- iOS 上若当前网络是蜂窝或低数据模式（`NWPathMonitor` 的 `isExpensive`/`isConstrained`），下载前需要用户确认（2.7）。macOS 不需要。
-- 删除：只删 `Models/<directoryName>/`。路径必须由目录项的 `directoryName` 拼出，不接受外部字符串；删除前确认结果路径在 `Models` 目录之内。
+- 位置：Application Support 下 `InterviewSpeakingCoach/Models/<directoryName>/`，`Models` 目录设置 `isExcludedFromBackup = true`。
+- 来源只有 `https://huggingface.co/<repoID>/resolve/<revision>/<file>`（固定 revision）；拒绝非 https；不带 token。文件清单、大小、sha256 来自 2.4 的 API（`siblings[].size`、`siblings[].lfs.sha256`）。
+- 每个文件下载到临时文件，大小对且（有 sha256 的）sha256 对，才移动到目标目录。sha256 用 CryptoKit 分块计算。全部完成后写 `.complete`（内容为 revision）。**以 `.complete` 为「已下载」的唯一依据。**
+- 重新下载时已校验通过的文件跳过。中断（断网、取消、应用被杀、进入后台）不留下假的「已完成」。不做后台下载、不做断点续传（应用挂起则下载失败，下次点「下载」从已校验的文件继续）。
+- **同一时间只下载一个**：有下载进行时，其他行的「下载」按钮不可点。
+- 开始下载前检查可用存储（`volumeAvailableCapacityForImportantUsage`）≥ `downloadBytes` × 1.1，不够就不下载，行上显示「存储不足」。
+- iOS 上网络是蜂窝或低数据模式（`NWPathMonitor` 的 `isExpensive` / `isConstrained`）时先确认（2.7）。
+- 下载进行中 iOS 保持屏幕常亮（`isIdleTimerDisabled = true`），结束（成功、失败、取消）后恢复。
+- 删除：只删 `Models/<directoryName>/`；路径只由目录项拼出，删除前确认在 `Models` 之内。被删的正是选中的模型时，同时清空选中。
 - 这一层不 import MLX。
 
-### 2.6 推理（`OnDeviceEngine.swift`）与接线
-- 加载与生成沿用 `tools/ondevice-eval/Sources/MLXBackend.swift` 的做法（参考，不要 import 那个目录）：`loadModelContainer(from:using: #huggingFaceTokenizerLoader())`；每个请求新建 `ChatSession`（空 KV 缓存）；温度 0.35、输出上限 600 token；`supportsThinkingToggle` 为真时传 `enable_thinking: false`。
-- 用一个 `actor` 持有已加载的模型。懒加载（第一次用到时才加载）；换了模型 id 就先释放旧的。收到 iOS 内存警告、或应用进入后台时释放模型；macOS 只在换模型和删除时释放。
-- `LLMClient.swift` 里只加这几样（不 import 任何 MLX 或新文件的类型）：
-  - `typealias OnDeviceGenerator = @Sendable (_ modelID: String, _ system: String, _ user: String) async throws -> String`；
-  - `enum OnDeviceHook { static var generator: OnDeviceGenerator? }`；
-  - `LLMTask` 加 `var isLight: Bool`（三类轻量请求为真）；
-  - `LLMConfiguration` 加 `onDeviceModelID: String`（空表示关闭），`init(from:)` 从设置取；
+### 2.6 推理（`OnDeviceEngine.swift`）
+- 加载与生成沿用 `tools/ondevice-eval/Sources/MLXBackend.swift` 的做法（参考，不 import）：`loadModelContainer(from:using: #huggingFaceTokenizerLoader())`；每个请求新建 `ChatSession`（空 KV 缓存）；温度 0.35；thinking 按目录项的 `thinking` 关闭（`enable_thinking: false` 或在 user 末尾加 ` /no_think`）。
+- 输出上限：`evaluate` 1200 token，其余五类 600 token（和评测工具一致）。
+- 输出里如果有 `<think>…</think>` 段，去掉后再交给调用方，日志里记 `hadThinkTags`。
+- 一个 `actor` 持有已加载的模型；懒加载（第一次用到时）；换模型先释放旧的；一次只跑一个生成（后来的请求排队）。
+- **iOS 进入后台**：GPU 不能在后台提交工作，所以进入后台时取消正在进行的生成（调用方收到 `LLMError.serverError("端侧生成被中断：应用进入后台")`），然后释放模型；写日志事件 `backgrounded`。
+- **iOS 内存警告**：没有生成在跑就释放模型；正在生成就不打断，只写日志事件 `memoryWarning`。
+- 生成进行中 iOS 保持屏幕常亮，结束后恢复。
+- 生成期间每 0.5 秒采样一次 `phys_footprint`（`task_info` + `TASK_VM_INFO`）记峰值；开始和结束各读一次 `os_proc_available_memory()`（iOS）和 `ProcessInfo.thermalState`。
+
+### 2.7 接线（`LLMClient.swift` / `AppSettings.swift` / App 入口）
+- `ModelProvider` 加 `case onDevice`（显示名「本机」）。`LLMClient` 里所有按 provider 的 `switch` 补上这一项。
+- `LLMClient.swift` 里只加这几样（不 import MLX，不引用新文件的类型）：
+  - `typealias OnDeviceGenerator = @Sendable (_ modelID: String, _ task: LLMTask, _ system: String, _ user: String) async throws -> String`；
+  - `enum OnDeviceHook { nonisolated(unsafe) static var generator: OnDeviceGenerator? }`（或等价的并发安全写法）；
   - `LLMClient.init` 加参数 `onDevice: OnDeviceGenerator? = OnDeviceHook.generator`；
-  - `complete(...)` 开头：若 `task.isLight`、`onDeviceModelID` 非空、`onDevice` 非 nil，则直接返回 `onDevice(...)` 的结果，**不发任何网络请求，不写 `UsageLog`**。其余路径不变。
-- 端侧失败（模型文件缺失、加载失败、生成出错）时抛 `LLMError.serverError("端侧模型不可用：<原因>")`。**不静默回退到 LM Studio 或 OpenAI**（回退会把内容悄悄发出设备）。
-- 应用启动时（`App/` 入口）把 `OnDeviceHook.generator` 指向 `OnDeviceEngine` 的实例方法。
-- `AppSettings` 加 `onDeviceModelID`（UserDefaults，默认空 = 关闭）。选中的模型被删除时，同时清空这个设置。启动时若设置里的 id 不在目录里、或没有 `.complete`，清空它。
+  - `complete(...)`：`provider == .onDevice` 时，选中的模型 id 为空 → 抛 `LLMError.serverError("请先在设置里选择一个本机模型")`；`onDevice` 为 nil → 抛 `LLMError.serverError("端侧模型不可用：未接线")`；否则返回 `onDevice(...)` 的结果。**不发网络请求，不写 `UsageLog`**。端侧抛出的错误包成 `LLMError.serverError("端侧模型不可用：<原因>")`（后台中断那条原样保留）。
+  - `connectivityCheck()`：`.onDevice` 时返回「已选择 <模型名>」；没选就抛上面的「请先选择」错误。模型名由调用方传不进来就只显示 id。
+- `AppSettings` 加 `onDeviceModelID`（UserDefaults，默认空）。`LLMConfiguration(from:)` 在 `.onDevice` 时把它放进 `modelID`，`serverURL`、`token` 为空。启动时若这个 id 不在目录里或没有 `.complete`，清空它。
+- App 入口：启动时把 `OnDeviceHook.generator` 指向 `OnDeviceEngine`；处理上次被系统终止的标记（2.8）；监听 `scenePhase` 和内存警告（2.6）。
 
-### 2.7 设置界面
-在 `SettingsView` 里「模型服务」分组**之后**加一个分组，标题「端侧模型（单词与发音）」。标题已经说明范围，除下面列出的文字外不加任何说明行。
-- 每个目录项一行：左边模型名，名字下面一行小字是下载大小（如「4.8 GB」）；右边按状态：
-  - 未下载：按钮「下载」；
-  - 下载中：进度条（`ProgressView(value:)`）和按钮「取消」；
-  - 已下载：一个开关（开 = 选中该模型；同一时间只能选中一个，开一个会关掉另一个）和按钮「删除」；
-  - 不允许下载（内存或存储不够）：行变灰，右侧文字「内存不足」或「存储不足」，没有「下载」按钮。
-- 失败（网络、校验）：该行下面显示一行红色小字，内容是错误原因，下一次点「下载」时清除。
+### 2.8 本机日志（`OnDeviceLog.swift`）
+- 文件：Application Support 下 `InterviewSpeakingCoach/ondevice-log.jsonl`，一行一个 JSON，追加写，坏行读取时跳过。不受 `UsageLog` 的「只存数字」规则约束（Fred 要审核输出质量），但**不记 system 提示原文**（里面是 JD 和简历），只记它的字符数。
+- 事件和字段（缺的字段写 `null`）：
+  - 所有事件：`time`（ISO 8601）、`event`、`modelID`、`revision`、`appVersion`、`device`（`utsname.machine`，如 `iPhone18,2`）、`physicalMemoryBytes`。
+  - `load`：`seconds`、`outcome`（`ok` / `error`）、`error`、`physFootprintAfterBytes`。
+  - `generate`：`task`、`outcome`（`ok` / `error` / `cancelled`）、`error`、`systemPromptCharacters`、`userPrompt`（原文）、`output`（原文，去 think 段之前）、`hadThinkTags`、`promptTokens`、`completionTokens`、`maxTokens`、`hitMaxTokens`、`ttftSeconds`、`totalSeconds`、`tokensPerSecond`、`physFootprintPeakBytes`、`availableMemoryStartBytes`、`availableMemoryEndBytes`、`thermalStateStart`、`thermalStateEnd`、`coldLoad`（这次是否先加载了模型）。
+  - `download`：`outcome`、`error`、`bytes`、`seconds`、`megabytesPerSecond`、`filesDownloaded`、`filesSkipped`、`sha256Verified`、`network`（`wifi` / `cellular` / `wired` / `other`）。
+  - `delete`：`bytes`。
+  - `memoryWarning`、`backgrounded`：`task`（正在跑的，没有就 `null`）。
+  - `terminated`：见下。
+- **被系统终止的检测**：每次加载或生成开始前写标记文件 `ondevice-inflight.json`（`modelID`、`task`、`phase`（`load` / `generate`）、开始时间、`systemPromptCharacters`、开始时的 `availableMemory`），正常结束（含出错、取消）后删除。应用启动时如果标记还在，说明上次在加载或生成中被杀（多半是内存超限），写一条 `terminated` 事件（带标记里的全部字段），再删标记。
+- 设置界面**不**显示日志，审核方用 `xcrun devicectl device copy from --domain-type appDataContainer` 拉取。
+- 日志文件只追加，不自动清理，删除模型时也不删日志。
+
+### 2.9 iOS 权限
+- 新建 `Support/iOS.entitlements`，只含 `com.apple.developer.kernel.increased-memory-limit` = `true`；`project.yml` 的 iOS 目标设置 `CODE_SIGN_ENTITLEMENTS: Support/iOS.entitlements`。
+- 不改 `Support/*-Info.plist`。
+
+### 2.10 设置界面
+- 「模型服务」的选择器加第三项「本机」。选「本机」时，原来的 LM Studio / OpenAI 字段都不显示，改为显示下面的「本机模型」分组；连通性检查按钮照旧（用 2.7 的 `connectivityCheck`）。
+- 「本机模型」分组：标题「本机模型」，13 行，顺序同目录。每行左边模型名，名字下面一行小字是下载大小（如「3.0 GB」，十进制 GB 一位小数）；右边按状态：
+  - 未下载：按钮「下载」（有别的下载在进行时不可点）；
+  - 下载中：进度条（`ProgressView(value:)`，按已校验字节数 / `downloadBytes`）和按钮「取消」；
+  - 已下载：选中标记（点这一行选中它，同一时间只能选中一个）和按钮「删除」；
+  - 存储不足：行变灰，右侧文字「存储不足」，没有「下载」按钮。
+- 失败（网络、校验、中断）：该行下面一行红色小字写原因，下一次点「下载」时清除。
+- 删除前确认：标题「删除 {模型名}？」，按钮「删除」「取消」。
 - 蜂窝确认框（仅 iOS）：标题「使用蜂窝网络下载？」，正文「需要下载 {大小}。」，按钮「下载」「取消」。
-- 没有选中任何模型 = 端侧功能关闭，不需要单独的总开关。
+- 除上面列出的文字外不加任何说明行。所有新文字在 `Localizable.xcstrings` 里补英文（L10N-1 的规则：英文界面不能出现中文）：「本机」→ `On device`，「本机模型」→ `On-device models`，「下载」→ `Download`，「取消」→ `Cancel`，「删除」→ `Delete`，「存储不足」→ `Not enough storage`，「删除 {模型名}？」→ `Delete {name}?`，「使用蜂窝网络下载？」→ `Download over cellular?`，「需要下载 {大小}。」→ `{size} will be downloaded.`，「已选择 {模型名}」→ `Selected {name}`，三条错误文字自行翻译，意思一致。
 
-### 2.8 不做
-HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断点续传、静默回退、`increased-memory-limit` 权限（需要 Fred 先在开发者账号打开该 capability，否则 iOS 签名失败；这一步由审核方和 Fred 后面单独处理）、费用或用量统计、真机安装、改 `tools/ondevice-eval/`。
+### 2.11 不做
+HF 导入、13 个以外的模型、Apple Foundation Models、GGUF、后台下载、断点续传、静默回退、界面里的日志查看或导出、用量统计、真机安装（审核方做）、改 `tools/ondevice-eval/` 的代码。
 
-### 2.9 测试（`Tests/OnDeviceTests.swift`，不访问真实网络，不加载真实模型）
-1. 目录：id 唯一、revision 40 位十六进制、directoryName 安全。
-2. 门槛：纯函数 `OnDeviceGate.check(model:physicalMemory:freeBytes:)`，覆盖通过、内存不足、存储不足三种。
-3. 下载（`URLProtocol` 桩 + 临时目录）：
-   - 全部文件正确 → 生成 `.complete`；
-   - 大小不对或 sha256 不对 → 失败，没有 `.complete`，且错误文件不留在目标目录；
-   - 重新开始时已校验的文件被跳过（桩统计请求数）；
-   - 拒绝 `http://` 的文件地址；
-   - 删除后目录消失，且尝试删 `Models` 之外的路径被拒绝。
-4. 路由（给 `LLMClient` 传桩 `onDevice`）：三类轻量请求 + 已选模型 → 走桩，**网络桩收到 0 个请求**，`UsageLog` 不增加；三类重请求 → 照旧走网络；`onDeviceModelID` 为空 → 轻量请求照旧走网络；桩抛错 → 抛出 `端侧模型不可用`，且网络桩仍是 0 个请求。
-5. 设置：被选中的模型删除后 `onDeviceModelID` 被清空；启动时 id 失效被清空。
-6. 已有测试（108 条）保持通过。
-7. 真实模型冒烟（不进默认测试集）：加一个测试 `OnDeviceSmokeTests`，只有设置了环境变量 `ISC_ONDEVICE_SMOKE_DIR`（一个已下载好的模型目录）和 `ISC_ONDEVICE_SMOKE_ID` 才运行，否则 `XCTSkip`。它用 `OnDeviceEngine` 对 `wordCard`（词 `replenishment`）生成一次，断言 `LLMClient.parseWordCard` 不抛错。若 MLX 在 XCTest 宿主里跑不起来，不要硬凑：把原始错误写进报告，改用下面 2.10 的手动冒烟。
+### 2.12 测试（`Tests/OnDeviceTests.swift`，不访问真实网络，不加载真实模型）
+1. 目录：见 2.4 的测试保证。
+2. 存储门槛：纯函数，覆盖够 / 不够。
+3. 下载（`URLProtocol` 桩 + 临时目录）：全部正确 → `.complete`；大小或 sha256 不对 → 失败、没有 `.complete`、错误文件不留在目标目录；重新开始时已校验的文件跳过（桩统计请求数）；拒绝 `http://`；同时第二个下载被拒绝；删除后目录消失，删 `Models` 之外的路径被拒绝；删除选中的模型会清空选中。
+4. 路由（给 `LLMClient` 传桩 `onDevice`）：`provider == .onDevice` 且已选模型 → **六类请求**都走桩，桩收到正确的 `task`，**网络桩 0 个请求**，`UsageLog` 不增加；没选模型 → 抛「请先选择」错误，网络 0 请求；桩抛错 → 抛「端侧模型不可用」，网络 0 请求；`.local` / `.openAI` 照旧走网络，桩不被调用。
+5. 设置：启动时失效的 `onDeviceModelID` 被清空。
+6. 日志：`generate` 事件字段齐全（用桩生成器）；不含 system 提示原文（测试里放一个特征字符串断言日志里没有）；写了标记后模拟重启 → 产生一条 `terminated` 事件且标记被删；正常结束后没有标记。
+7. think 段去除：`<think>x</think>{"a":1}` → `{"a":1}`，`hadThinkTags` 为真。
+8. 英文界面下新文字都有英文（加到 `LocalizationTests` 的检查里）。
+9. 已有测试全部保持通过。
+10. 真实模型冒烟（不进默认测试集）：`OnDeviceSmokeTests`，只有设置了 `ISC_ONDEVICE_SMOKE_DIR` 和 `ISC_ONDEVICE_SMOKE_ID` 才运行，否则 `XCTSkip`。若 MLX 在 XCTest 宿主里跑不起来，把原始错误写进报告，改用 2.13 的手动冒烟。
 
-### 2.10 验收
+### 2.13 验收
 - `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1/dd.noindex test` 全部通过。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1/dd.noindex build` 成功（不加任何签名绕过参数；若因签名失败，原样写进报告，不要改权限文件）。
-- 评测工程仍能编译：在 `tools/ondevice-eval` 里 `xcodegen generate` 后 `xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1/dd.noindex build` 成功。注意 `xcodegen generate` 会改写 `tools/ondevice-eval/OnDeviceEval.xcodeproj`，生成物如有变化，报告里说明；若没有变化则无需处理。
-- **Mac 上端到端冒烟（必做）**：用产品自己的下载器把 **Qwen3.5 4B** 下载到 `~/Project-work/isc-OD-1/smoke/`（或通过 2.9 第 7 条的环境变量；用 Qwen 因为它最小，2.9 GB），然后实际生成一次 `wordCard`，在报告里贴出：下载耗时与平均速度、sha256 校验通过、生成结果能被 `parseWordCard` 解析、网络没有为这次生成发出请求（抓不到就写没抓到）。冒烟完成后**删除** `~/Project-work/isc-OD-1/smoke/`（先打印字面路径）。
-- 不在真机上装；报告的「未验证」必须写明：iOS 上的下载、加载、内存、首 token 都没测；设置界面没在 iPhone 上看过；`increased-memory-limit` 权限没加。
-- 构建清理按 1.3，另外在报告里写 `~/Project-work/isc-OD-1/` 清理后还剩什么。
+- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-OD-1/dd.noindex build` 成功（**正常签名**，确认 `increased-memory-limit` 能签进去：对产物运行 `codesign -d --entitlements - <app>` 贴出结果）。签名失败就原样写进报告，不要去掉权限。
+- 评测工程仍能编译：`tools/ondevice-eval` 里 `xcodegen generate` 后 `xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1/dd.noindex build` 成功。
+- **Mac 上端到端冒烟（必做）**：用产品自己的下载器把 **Qwen3.5 2B**（`qwen3.5-2b-4bit`，1.72 GB）下载到临时的 Application Support 位置（或经 2.12 第 10 条的环境变量），然后用 `OnDeviceEngine` 经 `LLMClient`（provider `.onDevice`）实际生成一次 `wordCard`（词 `replenishment`）和一次 `evaluate`（用 `tools/ondevice-eval/fixtures/evaluate.json` 第 1 条的输入），报告里贴出：下载耗时与平均速度、sha256 校验通过、`wordCard` 能被 `parseWordCard` 解析、`evaluate` 能被产品解析（不能就贴原始输出）、两条 `generate` 日志的原文、网络没有为生成发请求（抓不到就写没抓到）。冒烟完成后删掉下载的模型和冒烟用的日志（先打印字面路径）。
+- 不在真机上装；报告的「未验证」写明：iOS 上的下载、加载、内存、首 token、后台中断、被系统终止的检测都没在真机上测；设置界面没在 iPhone 上看过。
+- 构建清理按 1.3，另外报告 `~/Project-work/isc-OD-1/` 清理后还剩什么。
 
 ---
 
@@ -174,7 +189,7 @@ HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断�
 
 OD-3a（工具和数据准备）已通过，代码在 `tools/ondevice-eval/`，审核见 `docs/handoffs/OD-3a-review.md`。
 
-**OD-3b：完整运行**
+**OD-3b：完整运行**（**已取消**，Fred 2026-11-09，改为 OD-1 之后真机实际使用；下面保留作记录，不要执行）
 - 用下面这条命令跑完 3.2 的阶段 A、B、C 和 3.10，按 3.9 写报告（行为说明见 `docs/handoffs/OD-3a-completed.md` 第 7 节）：
 
 ```bash
