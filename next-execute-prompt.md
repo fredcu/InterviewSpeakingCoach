@@ -11,7 +11,7 @@
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| 1 | EN-1 | 模型输出的反馈全部改成英文（单词卡提示、发音反馈、单词练习反馈、评分点评） | `docs/handoffs/EN-1-completed.md` |
+| 1 | EN-1 | **已通过**（`docs/handoffs/EN-1-review.md`） | `docs/handoffs/EN-1-completed.md` |
 | 2 | L10N-1 | 界面中英双语，设置里可选「跟随系统 / 中文 / English」 | `docs/handoffs/L10N-1-completed.md` |
 | 3 | OD-3 | 端侧模型筛选：13 个能装进 iPhone 17 Pro Max 的 MLX 模型，先测单词和发音三类轻量任务，再测评分（`evaluate`），最后对前两名做降低成本的对照（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
 
@@ -25,7 +25,7 @@ OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
 | OD-0 | 阶段 A 已通过。Fred 2026-11-09 决定：跳过 LM Studio 对照数据（他没有 token）；阶段 B 待定 | `docs/handoffs/OD-0-review.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -286,39 +286,6 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 - 完成报告：阶段 A 的摘要表（13 个候选，加 Mac 上的峰值内存一栏）；进入阶段 B 的候选和依据；阶段 B 每个候选一张指标表（3.7 全部项）；阶段 C 选出的两个和依据，以及 3.10 四个变体的对比表；所有「不可用」候选的原始错误；每个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
 - 「未验证」必须写明：iPhone 上的内存、首 token、发热没测；没有人工标准答案，分数是否"准"没验证；LM Studio 对照没做。
 - 构建清理按 1.3，路径用 `isc-OD-3`。
-
----
-
-## 4. EN-1：模型反馈改成英文
-
-### 4.1 目标
-Fred 2026-11-09：这是英语发音训练和面试 App，模型输出的反馈不需要中文。把所有**要求模型用中文输出**的提示改成要求英文输出。App 界面文字、错误提示（`LLMError` 等）、按钮文字**不改**，仍是中文。
-
-### 4.2 允许改动的路径
-`Services/LLMClient.swift`（只改提示词文本）、`Models/PracticeWord.swift`（只改 4.3 第 5 条的截断长度）、`Tests/` 下引用到这些提示或中文反馈样例的测试、`docs/handoffs/EN-1-completed.md`。
-
-### 4.3 改动
-1. `wordCardPrompt`：`tip` 改为英文，最多 15 个词；`pitfall` 改为英文，最多 10 个词，没有就省略。删掉 "for a Mandarin-speaking learner" 以外关于中文字数的说法（学习者是普通话母语这条背景保留，它有助于指出常见错误）。
-2. `wordDrillFeedbackPrompt`：整段（字段标签和要求）改成英文。要求：plain English, at most 3 sentences, quote the specific English word, use hedged wording ("may", "might"), give one thing to try right now and mention the「标准音」「慢速」「对比」buttons by these exact on-screen labels（L10N-1 会把这三个名字改成随界面语言变化），不给分数、不作确定判断、不评价口音、识别器没认出来不一定是发音错误。内容含义与现在一一对应，不增不减。
-3. `pronunciationFeedbackPrompt`：同上，整段改英文，最多 3 条，含义一一对应。
-4. `evaluate` 的 `notes` 字段说明改为英文（"Brief English feedback on the 2 most important issues; quote English fragments for grammar issues. Do not judge accent."）。其余字段说明本来就是英文，不动。
-5. `WordCard.validated` 里 `tip` 的截断长度从 80 改成 160 字符（英文比中文长）；`pitfall` 不截断，保持现状。
-6. 输入里的占位词（「（空）」「无」「不可用」「秒」等）改成英文（"(empty)"、"none"、"unavailable"、"s"）。
-7. `PromptLibrary.lightSystem()` 和 `system(job:)` 不动。
-8. 已缓存的单词卡（旧的中文 `tip`）不迁移、不清空；新生成的才是英文。
-
-### 4.4 测试
-1. 新测试：`wordCardPrompt`、`wordDrillFeedbackPrompt`、`pronunciationFeedbackPrompt`、`evaluate` 发出的 user 消息里**除「标准音」「慢速」「对比」这三个按钮名之外不含任何汉字**（用 Unicode 范围 `\u4E00-\u9FFF` 判断，桩抓请求）。
-2. `tip` 长度 150 的英文能完整保留，170 的被截到 160。
-3. 已有测试里的中文样例（如 `"tip":"重音在第二音节"`）可以保留：它们测的是解析，不是语言；只在因本次改动失败时才改。
-4. 已有测试全部通过。
-
-### 4.5 验收
-- `xcodebuild -scheme InterviewSpeakingCoach-macOS -derivedDataPath ~/Project-work/isc-EN-1/dd.noindex test` 全部通过。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -derivedDataPath ~/Project-work/isc-EN-1/dd.noindex build` 成功。
-- 报告里贴出四段提示改前改后的全文对照。
-- 「未验证」写明：没有用真实模型看过英文反馈的效果（OD-3 会用端侧模型跑）。
-- 构建清理按 1.3。
 
 ---
 
