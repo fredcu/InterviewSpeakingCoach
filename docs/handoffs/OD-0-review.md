@@ -1,6 +1,6 @@
 # OD-0 审核（阶段 A）
 
-- **结论**：阶段 A 通过，有一项数据待补（LM Studio 对照）
+- **结论**：阶段 A 通过；LM Studio 对照数据按 Fred 决定跳过
 - **审核方**：Claude 主会话
 
 ## 核对
@@ -22,5 +22,5 @@
 
 ## 待办
 
-1. **LM Studio 对照**：需要 Fred 提供 LM Studio 的 API token（`ISC_EVAL_LM_API_TOKEN`），执行端或审核方再跑一次 `OnDeviceEval --run-all --candidates reference --output-dir docs/handoffs/OD-0-data`。不改 LM Studio 设置。
+1. **LM Studio 对照**：Fred 2026-11-09 决定跳过（他没有 token）。`reference-*.json` 保持只有 `loadError`，不再补。
 2. **阶段 B**：iPhone 真机装评测工具，要先在开发者账号给 App ID 打开 Increased Memory Limit capability（否则签名失败）。真机安装需要 Fred 同意，审核方会单独提理由。
