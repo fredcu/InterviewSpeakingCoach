@@ -7,12 +7,13 @@
 
 ## 本次要做的
 
-按下表**顺序**做两个任务，每个任务单独写一份完成报告。第 1 个任务的报告写完后才开始第 2 个。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
+本次只做下表这一个任务。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
 
-| 顺序 | 任务 | 内容 | 完成报告 |
-|---|---|---|---|
-| 1 | OD-3 | 评分（`evaluate`）能不能在端侧做：在 Mac 上测 Gemma 4 E4B、Qwen3.5 4B、Qwen3-4B-Instruct-2507，含 4 种降低输入和输出成本的对照（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
-| 2 | OD-1 | 端侧模型：设置里的模型列表（Gemma 4 E4B、Qwen3.5 4B）、下载与删除、单词和发音三类请求在本机生成 | `docs/handoffs/OD-1-completed.md` |
+| 任务 | 内容 | 完成报告 |
+|---|---|---|
+| OD-3 | 端侧模型筛选：9 个能装进 iPhone 17 Pro Max 的 MLX 模型，先测单词和发音三类轻量任务，再测评分（`evaluate`），最后对前两名做降低成本的对照（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
+
+OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核方和 Fred 确定，确定前不要开始 OD-1。
 
 已通过任务的状态：
 
@@ -59,17 +60,12 @@
 
 ## 2. OD-1：端侧模型（列表、下载、本机生成）
 
-### 2.0 开工前先清理（Fred 2026-11-09 要求）
-OD-0 测试留下的模型文件（OD-3 开头已经删掉 Gemma 4 E2B，剩下 E4B、Qwen3.5 4B、Qwen3-4B-Instruct-2507，OD-3 用完了）先删，再开始写代码。按顺序：
-1. 打印并核对要删的路径：`/Users/fredcu/Project-work/isc-OD-0`（里面是 `models/`，应只剩 Gemma 4 E4B、Qwen3.5 4B、Qwen3-4B-Instruct-2507 三个目录；若 E2B 目录还在，一并删）。用 `du -sh` 记下大小。
-2. 对这个**字面路径**执行 `rm -rf`（不要用命令替换）。
-3. 只删这一处。`~/Project-work/` 下其他 `isc-*` 目录是更早任务的证据，不动；仓库里的 `tools/ondevice-eval/` 和 `docs/handoffs/OD-0-data/` 是交付物，不动。
-4. 按 1.3 再跑一次 `mdfind`，`~/Library/Developer/Xcode/DerivedData/InterviewSpeakingCoach-*` 只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删。
-5. 在完成报告里写：删了什么、多大、`mdfind` 结果。
+### 2.0 开工前先确认清理
+OD-3 结束时应已删除 `/Users/fredcu/Project-work/isc-OD-0`。开工前确认它不存在；若还在，先打印字面路径和 `du -sh`，再 `rm -rf` 这个字面路径，报告里写明。按 1.3 跑一次 `mdfind`。
 
 ### 2.1 目标
 Fred 2026-11-09 的决定：
-- 端侧列表里放两个模型：**Gemma 4 E4B** 和 **Qwen3.5 4B**（都是 MLX 4-bit，OD-0 已经选定的 repo id 和 revision，见下）。其他模型不放。
+- 端侧列表：Fred 最初定了 Gemma 4 E4B 和 Qwen3.5 4B；审核方调研后认为 E4B 普通版装不进 iPhone 的单 App 内存上限，**列表等 OD-3 审核后重新确定**，审核方会改写 2.4 的表。
 - 跳过 LM Studio 对照数据。
 - 不做 Hugging Face 导入（原先和列表放在一起，拆到后面单独立项；本任务不碰）。
 
@@ -164,18 +160,52 @@ HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断�
 
 ---
 
-## 3. OD-3：评分（`evaluate`）端侧可行性测试
+## 3. OD-3：端侧模型筛选与评分（`evaluate`）可行性测试
 
 ### 3.1 目标
-Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 的三个轻量任务不同：system 带完整 JD 和简历（各最多 9000 字符），user 带最近 5 题历史，输出是 11 个字段的严格 JSON，含 4–6 个分数、语法问题列表（`quote` 必须是转写原文的子串）、中文点评、建议回答、下一个问题。
+Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模型里选出合适的。目标设备是 Fred 的 **iPhone 17 Pro Max**（12 GB 内存）。
 
-本任务**只出工具和数据，不做选型结论**。测三个候选：Gemma 4 E4B、Qwen3.5 4B（这两个已在 `~/Project-work/isc-OD-0/models/`，不用重新下载），以及审核方 2026-11-09 调研后新加的 **Qwen3-4B-Instruct-2507**：`mlx-community/Qwen3-4B-Instruct-2507-4bit`，revision `50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b`，`model_type` `qwen3`（纯文字，不带图像模块，仓库约 2.28 GB；这是不带 thinking 的 instruct 版，模板没有 `enable_thinking`，按 Gemma 同样处理）。不测 Gemma 4 E2B、Apple Foundation Models，也不测 LM Studio。
+「端侧模型」在本任务里的定义（审核方定，候选都已按此核对过）：
+1. 厂商定位为小模型 / 端侧模型，稠密 ≤ 4B 或端侧专用架构；
+2. **装得进单个 App 的内存上限**：有开发者实测 iPhone 17 Pro Max 每个 App 约 6 GB，加 `increased-memory-limit` 也不变。所以权重文件 ≤ 约 3.5 GB，给长提示的 KV 缓存和运行时留 ≥ 2 GB；
+3. MLX 格式，`model_type` 在 `mlx-swift-lm` 3.32.3 支持列表里，不需要登录；
+4. 能输出中文（产品的反馈和点评是中文）。
 
-### 3.2 开工前
-1. 删除 Gemma 4 E2B：先打印字面路径 `/Users/fredcu/Project-work/isc-OD-0/models/gemma-4-e2b-it-4bit`，`du -sh` 记下大小，再 `rm -rf` 这个字面路径。它已不在候选列表里。
-2. **不要删** `gemma-4-e4b-it-4bit` 和 `Qwen3.5-4B-4bit` 两个目录，本任务要用；它们在 OD-1 开工前清理（见 2.0）。
-3. 用 `tools/ondevice-eval/download-models.sh`（或同等方式，固定上面的 revision，不带 token）把 Qwen3-4B-Instruct-2507 下载到 `~/Project-work/isc-OD-0/models/Qwen3-4B-Instruct-2507-4bit/`，在 `Sources/Candidates.swift` 里加这一项。若需要登录或加载报错，原始错误写进报告，标「不可用」，继续另外两个。
-4. Qwen3-4B-Instruct-2507 还要**补跑 OD-0 的三个轻量任务**（同样的 fixtures、参数和指标），结果存 `docs/handoffs/OD-3-data/qwen3-4b-2507-<任务>.json`，报告里给出和 OD-0 同格式的摘要表，方便和 E4B、Qwen3.5 4B 直接比。
+`evaluate` 和 OD-0 的三个轻量任务不同：system 带完整 JD 和简历（各最多 9000 字符），user 带最近 5 题历史，输出是 11 个字段的严格 JSON，含 4–6 个分数、语法问题列表（`quote` 必须是转写原文的子串）、中文点评、建议回答、下一个问题。
+
+本任务**只出工具和数据，不做选型结论**。
+
+### 3.2 候选与分阶段
+**开工前**：先打印字面路径 `/Users/fredcu/Project-work/isc-OD-0/models/gemma-4-e2b-it-4bit`，`du -sh` 记下大小，再 `rm -rf` 它（已不在候选里）。`gemma-4-e4b-it-4bit` 和 `Qwen3.5-4B-4bit` 两个目录保留，本任务要用。
+
+候选（9 个；revision 固定，不用 `main`；体积为仓库里 safetensors 的大小，审核方 2026-11-09 从 HF API 读取）：
+
+| id | repo | revision | 体积 | 已有 OD-0 数据 |
+|---|---|---|---|---|
+| `gemma-4-e4b-it-4bit` | `mlx-community/gemma-4-e4b-it-4bit` | `475b9088d29754a3379866cf5aeb6b41acd313c2` | 5.15 GB | 有 |
+| `gemma-4-e4b-it-qat-mobile` | `mlx-community/gemma-4-E4B-it-qat-mobile` | `659820526b0c35dc548eca973741b3efe8ae8a35` | 3.46 GB | 无 |
+| `qwen3.5-4b-4bit` | `mlx-community/Qwen3.5-4B-4bit` | `0e7ffd5c629ef7719d4cbc04069232580bfa9d9c` | 3.03 GB | 有 |
+| `qwen3-4b-2507-4bit` | `mlx-community/Qwen3-4B-Instruct-2507-4bit` | `50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b` | 2.26 GB | 无 |
+| `qwen3.5-2b-4bit` | `mlx-community/Qwen3.5-2B-4bit` | `674aaa7240b91e8012fcad5d791b7dfe5ba90207` | 1.72 GB | 无 |
+| `lfm2.5-2.6b-4bit` | `mlx-community/LFM2.5-2.6B-4bit` | `72a08228cf703cd7dc0187abf4edbbd8e935f864` | 1.52 GB | 无 |
+| `ministral-3-3b-4bit` | `mlx-community/Ministral-3-3B-Instruct-2512-4bit` | `a962dcb09eee4169c890e544c9eb938f1113fdee` | 2.75 GB | 无 |
+| `phi-4-mini-4bit` | `mlx-community/Phi-4-mini-instruct-4bit` | `ac1c269cb4222a4e136a3d09edad301056c1f36a` | 2.16 GB | 无 |
+| `granite-4.1-3b-4bit` | `mlx-community/granite-4.1-3b-4bit` | `b1b476b5a17c46b7d6cd663b4a8ed44b66720aef` | 2.13 GB | 无 |
+
+说明：
+- `gemma-4-e4b-it-4bit` 超出第 2 条（OD-0 在 Mac 上峰值 4.18 GiB），留作对照，看同一个模型的 `qat-mobile` 版能省多少、掉多少。
+- `gemma-4-e4b-it-qat-mobile` 的量化配置写法不常见（`quantization_config.module_quant_configs`，嵌入层 2 bit），`mlx-swift-lm` 3.32.3 可能加载不了。加载报错就把原始错误写进报告，标「不可用」，继续下一个，**不要自己改配置或换仓库**。
+- thinking：只有 Qwen3.5 系列的模板有 `enable_thinking`，传 `false`；其他候选模板里如果也有同名开关，同样传 `false`，在报告里写明哪些有；没有开关的按原样运行，报告里写明输出里有没有出现思考段。
+- 7 个新候选下载到 `~/Project-work/isc-OD-0/models/<id>/`（用 `download-models.sh` 或同等方式，固定 revision，不带 token），在 `Sources/Candidates.swift` 里加上。需要登录或许可的停下，报告是哪个。
+- 许可证记进报告（LFM2.5 是 Liquid 的 `lfm1.0` 许可，不是 Apache/MIT，要单独标出）。
+
+**阶段 A：轻量任务筛选。** 7 个新候选各跑 OD-0 的三个轻量任务（同样的 fixtures、参数、指标），结果存 `docs/handoffs/OD-3-data/<id>-<任务>.json`，报告里给出和 OD-0 同格式的摘要表；两个已有数据的直接引用 OD-0 的结果，不重跑。
+
+**阶段 B：评分。** 进入条件（机械判断，不要自己放宽）：阶段 A（或 OD-0）里 `wordCard` 一次通过率 ≥ 95%，且两个文字任务的检查通过率都 ≥ 90%。`gemma-4-e4b-it-4bit` 和 `qwen3.5-4b-4bit` 无论如何都进入。按 3.5–3.7 跑。
+
+**阶段 C：降低成本的对照（3.10）。** 只跑阶段 B 里排前两名的候选：先比 JSON 一次解析率，相同再比 strong 对 weak 的配对排序率，再相同取体积小的。报告里写出排序依据。
+
+**结束时**：报告写完后，先打印字面路径 `/Users/fredcu/Project-work/isc-OD-0`，`du -sh` 记下大小，再 `rm -rf` 它（Fred 要求不留测试文件；以后需要时重新下载）。
 
 ### 3.3 允许改动的路径
 `tools/ondevice-eval/`（含 fixtures）、`docs/handoffs/OD-3-completed.md`、`docs/handoffs/OD-3-data/`，以及 `Services/LLMClient.swift` 和 `Tests/ProviderTests.swift` 里下面 3.4 说的那一处**不改行为**的提取。不改其他产品代码。
@@ -196,7 +226,7 @@ Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 �
 - 转写要像语音识别结果（口语、小写、缺标点、偶有识别错误），不是书面文章。
 
 ### 3.6 评测工具改动
-- `EvalTask` 加 `evaluate`；候选跑上面三个 MLX 模型。
+- `EvalTask` 加 `evaluate`；候选按 3.2 的分阶段规则跑。
 - 参数：温度 0.35，**输出上限 1200 token**（轻量任务的 600 装不下这个 JSON），关闭 thinking（Qwen 用 `enable_thinking: false`，Gemma 没有开关，同 OD-0）。
 - 每条**跑两次**（用于稳定性）。第一次之前先预热丢弃 1 条。
 - 无头命令加一个选项运行 `--tasks evaluate`；结果写 `docs/handoffs/OD-3-data/<候选>-evaluate.json`，每条记：输入摘要（JD/简历/转写字符数、tier、各开关）、两次的原始输出、各项检查结果、提示 token 数、输出 token 数、首 token 延迟、总耗时、`phys_footprint`。
@@ -223,7 +253,7 @@ Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 �
 ### 3.10 第二部分：降低成本的对照（3.7 跑完之后再做）
 背景：Fred 2026-11-09 要求想办法优化"输入太长"。审核方查了 `mlx-swift-lm` 3.32.3 的源码，库里已经有这些能力：`ChatSession.saveCache(to:)` 保存预填充好的 KV 缓存、`loadPromptCacheSnapshot(url:)` 加上 `ChatSession` 带 `promptCache:` 的初始化器恢复它、`GenerateParameters` 的 `kvBits` / `kvGroupSize` / `quantizedKVStart` / `maxKVSize` / `prefill.stepSize`。先读这个版本的源码（SwiftPM 检出目录里）确认接口，再动手；接口和下面描述不符就停下，把原始情况写进报告。
 
-只用 **15 条**：30 条里全部 10 条"最长"加 5 条"普通"（普通的从 strong/mid/weak 各取 1–2 条，写死在 fixtures 里），每条每个变体**跑 1 次**。三个候选都跑。所有变体沿用 3.6 的参数，并复用 3.7 的逐次检查和质量代理指标；基线 = 3.7 里这 15 条的第一次生成。
+只用 **15 条**：30 条里全部 10 条"最长"加 5 条"普通"（普通的从 strong/mid/weak 各取 1–2 条，写死在 fixtures 里），每条每个变体**跑 1 次**。只跑 3.2 阶段 C 选出的两个候选。所有变体沿用 3.6 的参数，并复用 3.7 的逐次检查和质量代理指标；基线 = 3.7 里这 15 条的第一次生成。
 
 | 变体 | 做法 | 想知道什么 |
 |---|---|---|
@@ -240,7 +270,7 @@ Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 �
 ### 3.9 验收
 - 产品测试：`xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3/dd.noindex test` 全部通过（含 3.4 的新测试）。
 - 评测工具：`tools/ondevice-eval` 里 `xcodegen generate`，macOS 目标构建并无头运行完两个候选；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功。
-- 完成报告：每个候选一张指标表（3.7 全部项）；3.10 四个变体的对比表；每个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
+- 完成报告：阶段 A 的摘要表（9 个候选，含 OD-0 引用的两个，加 Mac 上的峰值内存一栏）；进入阶段 B 的候选和依据；阶段 B 每个候选一张指标表（3.7 全部项）；阶段 C 选出的两个和依据，以及 3.10 四个变体的对比表；所有「不可用」候选的原始错误；每个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
 - 「未验证」必须写明：iPhone 上的内存、首 token、发热没测；没有人工标准答案，分数是否"准"没验证；LM Studio 对照没做。
 - 构建清理按 1.3，路径用 `isc-OD-3`。
 
@@ -248,8 +278,8 @@ Fred 2026-11-09 要求：测评分能不能在端侧做。`evaluate` 和 OD-0 �
 
 ## 4. 审核方备注（执行端不用管）
 - **OD-2 预案（HF 导入，Fred 2026-11-09 要求过，OD-1 之后再写规格）**：输入 `owner/repo`，先请求 `https://huggingface.co/api/models/<id>` 看文件清单和大小。必须是 MLX 格式（`config.json`、`*.safetensors`、tokenizer 文件齐全）；`model_type` 要在所链接的 `mlx-swift-lm` 版本支持范围内；受限（需登录）仓库不支持；总大小超过内存门槛直接拒绝（iOS 因内存超限被系统杀掉无法捕获，必须在下载前拦）；只允许 `huggingface.co` 的 https，按 HF 给的 sha256 校验；启用前先跑一遍 OD-0 的自动检查，不过关不启用；显示许可证。导入的模型也只服务轻量任务。
-- **模型调研结论（审核方 2026-11-09）**：Bonsai 27B（1-bit）质量潜力最高，但要换成 PrismML 的 mlx-swift 分支，4K 上下文峰值约 5.9 GB，iPhone 上解码约 11 tok/s、预填充约 111 tok/s，评分一次要一分半钟，暂不接入，PrismML 的改动合回上游 MLX 后再看。Qwen3-8B 已被 Qwen3.5 9B 取代，内存档位和 Bonsai 相近但质量弱很多，不测。Ornith 9B 是写代码的 agent 模型，只有 GGUF，不符合规则 2，不测。Qwen3-4B-Instruct-2507 纯文字、体积更小，加进 OD-3；数据好于 Qwen3.5 4B 时，和 Fred 商量是否在 OD-1 列表里替换。
-- **OD-1 之后的待决事项**：(1) E4B 在 Mac 上峰值 4.18 GiB，没加 `increased-memory-limit` 权限时 iPhone 上可能被系统杀掉，且这种杀掉无法捕获。阶段 B 实测前，是否保留 E4B 这一项由审核方在审核 OD-1 时和 Fred 确认。(2) 需要 Fred 在开发者账号给 iOS App ID 打开 Increased Memory Limit capability，然后才能加权限、真机安装。(3) 下载速度：OD-0 时单连接约 1.5 MB/s，Qwen 2.9 GB 要约 30 分钟；OD-1 冒烟会给出产品下载器的真实速度，慢再另立项做分段并行。
+- **模型调研结论（审核方 2026-11-09）**：判断依据是 iPhone 17 Pro Max 单 App 约 6 GB（开发者论坛实测，`increased-memory-limit` 不提高；不是 Apple 官方数字）。排除：Bonsai 27B（1-bit，4K 上下文峰值约 5.9 GB，要换 PrismML 的 mlx-swift 分支，iPhone 上解码约 11 tok/s）、Qwen3-8B 和 Qwen3.5 9B（权重 4.6–6 GB）、LFM2.5 8B-A1B（4.76 GB）、Ornith 9B（写代码的 agent 模型，只有 GGUF）、SmolLM3 3B（不支持中文）、Gemma 4 E2B（OD-0 已测，wordDrill 66.7%）、Apple Foundation Models（OD-0 wordCard 26.7%）、LFM3（mlx-community 没有 MLX 版，且 3.32.3 不认这个架构）。
+- **OD-1 之后的待决事项**：(1) E4B 普通版在 Mac 上峰值 4.18 GiB，iPhone 单 App 上限约 6 GB，长提示时几乎没有余量，被系统杀掉无法捕获。OD-3 后看 `qat-mobile` 版能否替代。(2) 需要 Fred 在开发者账号给 iOS App ID 打开 Increased Memory Limit capability，然后才能加权限、真机安装。(3) 下载速度：OD-0 时单连接约 1.5 MB/s，Qwen 2.9 GB 要约 30 分钟；OD-1 冒烟会给出产品下载器的真实速度，慢再另立项做分段并行。
 - PV-1 已通过，但还需要 Fred 用真实 OpenAI key 试一次（模型 ID 由 Fred 填）；`temperature` 不发是我的保守选择，若 Fred 觉得输出太发散，再单独加。
 - `earlier.suffix(5)` 已经只带最近 5 题，`max_tokens` 只是上限不是花费，所以都不动；等 PV-1 的用量日志有真实数据再决定要不要精简 `evaluate` 的历史。
 - 旧备注：单词训练不打分的原因和边界见 `docs/SPEECH_ASSESSMENT_PLAN.md` 第 8 节。
