@@ -7,12 +7,13 @@
 
 ## 本次要做的
 
-按下表**顺序**做两个任务，每个任务单独写一份完成报告。第 1 个的报告写完后才开始第 2 个。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
+按下表**顺序**做三个任务，每个任务单独写一份完成报告。前一个的报告写完后才开始下一个。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
 | 1 | EN-1 | 模型输出的反馈全部改成英文（单词卡提示、发音反馈、单词练习反馈、评分点评） | `docs/handoffs/EN-1-completed.md` |
-| 2 | OD-3 | 端侧模型筛选：9 个能装进 iPhone 17 Pro Max 的 MLX 模型，先测单词和发音三类轻量任务，再测评分（`evaluate`），最后对前两名做降低成本的对照（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
+| 2 | L10N-1 | 界面中英双语，设置里可选「跟随系统 / 中文 / English」 | `docs/handoffs/L10N-1-completed.md` |
+| 3 | OD-3 | 端侧模型筛选：11 个能装进 iPhone 17 Pro Max 的 MLX 模型，先测单词和发音三类轻量任务，再测评分（`evaluate`），最后对前两名做降低成本的对照（只出工具和数据） | `docs/handoffs/OD-3-completed.md` |
 
 OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核方和 Fred 确定，确定前不要开始 OD-1。
 
@@ -178,11 +179,13 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 ### 3.2 候选与分阶段
 **开工前**：确认 `~/Project-work/isc-OD-0/models/` 下只剩 `Qwen3.5-4B-4bit`（审核方 2026-11-09 已删掉 Gemma 4 E2B 和 E4B 普通版，Fred 要求腾空间）。多出别的目录就停下报告，不要删。
 
-候选（9 个；revision 固定，不用 `main`；体积为仓库里 safetensors 的大小，审核方 2026-11-09 从 HF API 读取）：
+候选（11 个；revision 固定，不用 `main`；体积为仓库里 safetensors 的大小，审核方 2026-11-09 从 HF API 读取）：
 
 | id | repo | revision | 体积 |
 |---|---|---|---|
 | `gemma-4-e4b-it-qat-mobile` | `mlx-community/gemma-4-E4B-it-qat-mobile` | `659820526b0c35dc548eca973741b3efe8ae8a35` | 3.46 GB |
+| `gemma-4-e2b-it-4bit` | `mlx-community/gemma-4-e2b-it-4bit` | `238767527555cb75a05732a84dff5d6ba0dd6809` | 3.55 GB |
+| `gemma-4-e2b-it-qat-mobile` | `mlx-community/gemma-4-E2B-it-qat-mobile` | `0548ff6ddfb85b478bbb7d3294545e8974d47f1c` | 2.40 GB |
 | `qwen3.5-4b-4bit` | `mlx-community/Qwen3.5-4B-4bit` | `0e7ffd5c629ef7719d4cbc04069232580bfa9d9c` | 3.03 GB（已下载） |
 | `qwen3-4b-2507-4bit` | `mlx-community/Qwen3-4B-Instruct-2507-4bit` | `50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b` | 2.26 GB |
 | `qwen3.5-2b-4bit` | `mlx-community/Qwen3.5-2B-4bit` | `674aaa7240b91e8012fcad5d791b7dfe5ba90207` | 1.72 GB |
@@ -193,17 +196,24 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 | `smollm3-3b-4bit` | `mlx-community/SmolLM3-3B-4bit` | `d3a7e0594d6642dbcfb7d149bed8b0bdf49f95ce` | 1.73 GB |
 
 说明：
-- `gemma-4-e4b-it-qat-mobile` 的量化配置写法不常见（`quantization_config.module_quant_configs`，嵌入层 2 bit），`mlx-swift-lm` 3.32.3 可能加载不了。加载报错就把原始错误写进报告，标「不可用」，继续下一个，**不要自己改配置或换仓库**。
+- Gemma 4 E2B：Fred 2026-11-09 要求用英文提示重测（OD-0 用中文提示时 wordDrill 只有 66.7%）。普通版和 `qat-mobile` 版都测。
+- 两个 `qat-mobile` 的量化配置写法不常见（`quantization_config.module_quant_configs`，嵌入层 2 bit），`mlx-swift-lm` 3.32.3 可能加载不了。加载报错就把原始错误写进报告，标「不可用」，继续下一个，**不要自己改配置或换仓库**。
 - thinking：Qwen3.5 系列的模板有 `enable_thinking`，传 `false`；SmolLM3 的模板用 `/no_think` 或同名开关关闭思考，按它模板支持的方式关；其他候选模板里如果也有开关，同样关掉，在报告里写明哪些有；没有开关的按原样运行，报告里写明输出里有没有出现思考段。
-- 8 个新候选**一个一个来**：下载 → 跑完 → 结果写进 `OD-3-data` → 若它没进入阶段 B，立即删除它的模型目录（先打印字面路径和 `du -sh`）。Fred 的磁盘空间紧，任何时候 `models/` 下最多留阶段 B 需要的模型加当前正在测的一个。下载用 `download-models.sh` 或同等方式，固定 revision，不带 token；在 `Sources/Candidates.swift` 里加上。需要登录或许可的停下，报告是哪个。
+- **流水线**（Fred 2026-11-09）：测一个的同时下载下一个，测完立即删。具体：
+  1. 每个候选测完阶段 A 后，若符合阶段 B 条件，**马上**接着跑它的阶段 B，不等其他候选；
+  2. 测完后决定去留：只保留「阶段 B 目前排前两名」的模型（排名规则见阶段 C），其余立即删除它的模型目录（先打印字面路径和 `du -sh`）；没进阶段 B 的测完阶段 A 就删；
+  3. 当前候选在跑的时候，后台下载下一个候选。**同一时间只下载一个**（OD-0 时两个下载进程写同一批分段文件互相污染过），下载到各自独立的目录，下载完并校验后才算可用；
+  4. 所以任何时候 `models/` 下最多是：前两名 + 正在测的 + 正在下载的，共 4 个。
+  - 测试和下载同时进行会占用磁盘和 CPU，Mac 上的速度数字可能偏慢一点。每条 sample 记一个 `downloadInProgress` 布尔值，报告里分开给出有下载 / 无下载时的首 token 中位数，看影响大不大。Mac 速度本来就只是参考，iPhone 上的速度要阶段 B 真机测。
+- 下载用 `download-models.sh` 或同等方式，固定 revision，不带 token；在 `Sources/Candidates.swift` 里加上。需要登录或许可的停下，报告是哪个。
 - 开始每次下载前用 `df -h /` 看剩余空间，低于 15 GB 就停下报告，不要删其他东西腾空间。
 - 许可证记进报告（LFM2.5 是 Liquid 的 `lfm1.0` 许可，不是 Apache/MIT，要单独标出）。
 
-**阶段 A：轻量任务筛选。** 9 个候选全部用 EN-1 之后的英文提示跑 OD-0 的三个轻量任务（同样的 fixtures 和参数；OD-0 的数据是中文提示，不能沿用），结果存 `docs/handoffs/OD-3-data/<id>-<任务>.json`，报告里给出和 OD-0 同格式的摘要表，加 Mac 上峰值内存一栏。两个文字任务的检查把「含中文」改成「**不含汉字**」，「无口音判断」只查 `accent`；其余检查不变（3.3 允许改 `Sources/Checks.swift`）。
+**阶段 A：轻量任务筛选。** 11 个候选全部用 EN-1 之后的英文提示跑 OD-0 的三个轻量任务（同样的 fixtures 和参数；OD-0 的数据是中文提示，不能沿用），结果存 `docs/handoffs/OD-3-data/<id>-<任务>.json`，报告里给出和 OD-0 同格式的摘要表，加 Mac 上峰值内存一栏。两个文字任务的检查把「含中文」改成「**不含汉字**」，「无口音判断」只查 `accent`；其余检查不变（3.3 允许改 `Sources/Checks.swift`）。
 
-**阶段 B：评分。** 进入条件（机械判断，不要自己放宽）：阶段 A（或 OD-0）里 `wordCard` 一次通过率 ≥ 95%，且两个文字任务的检查通过率都 ≥ 90%。`qwen3.5-4b-4bit` 和 `gemma-4-e4b-it-qat-mobile`（若能加载）无论如何都进入。按 3.5–3.7 跑。
+**阶段 B：评分。** 进入条件（机械判断，不要自己放宽）：阶段 A（或 OD-0）里 `wordCard` 一次通过率 ≥ 95%，且两个文字任务的检查通过率都 ≥ 90%。`qwen3.5-4b-4bit`、`gemma-4-e4b-it-qat-mobile`、`gemma-4-e2b-it-qat-mobile`（后两个若能加载）无论如何都进入。按 3.5–3.7 跑。
 
-**阶段 C：降低成本的对照（3.10）。** 只跑阶段 B 里排前两名的候选：先比 JSON 一次解析率，相同再比 strong 对 weak 的配对排序率，再相同取体积小的。报告里写出排序依据。
+**阶段 C：降低成本的对照（3.10）。** 所有候选测完后，只对留下的前两名跑：先比 JSON 一次解析率，相同再比 strong 对 weak 的配对排序率，再相同取体积小的。报告里写出排序依据。
 
 **结束时**：报告写完后，先打印字面路径 `/Users/fredcu/Project-work/isc-OD-0`，`du -sh` 记下大小，再 `rm -rf` 它（Fred 要求不留测试文件；以后需要时重新下载）。
 
@@ -270,7 +280,7 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 ### 3.9 验收
 - 产品测试：`xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3/dd.noindex test` 全部通过（含 3.4 的新测试）。
 - 评测工具：`tools/ondevice-eval` 里 `xcodegen generate`，macOS 目标构建并无头运行完两个候选；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功。
-- 完成报告：阶段 A 的摘要表（9 个候选，加 Mac 上的峰值内存一栏）；进入阶段 B 的候选和依据；阶段 B 每个候选一张指标表（3.7 全部项）；阶段 C 选出的两个和依据，以及 3.10 四个变体的对比表；所有「不可用」候选的原始错误；每个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
+- 完成报告：阶段 A 的摘要表（11 个候选，加 Mac 上的峰值内存一栏）；进入阶段 B 的候选和依据；阶段 B 每个候选一张指标表（3.7 全部项）；阶段 C 选出的两个和依据，以及 3.10 四个变体的对比表；所有「不可用」候选的原始错误；每个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
 - 「未验证」必须写明：iPhone 上的内存、首 token、发热没测；没有人工标准答案，分数是否"准"没验证；LM Studio 对照没做。
 - 构建清理按 1.3，路径用 `isc-OD-3`。
 
@@ -286,7 +296,7 @@ Fred 2026-11-09：这是英语发音训练和面试 App，模型输出的反馈�
 
 ### 4.3 改动
 1. `wordCardPrompt`：`tip` 改为英文，最多 15 个词；`pitfall` 改为英文，最多 10 个词，没有就省略。删掉 "for a Mandarin-speaking learner" 以外关于中文字数的说法（学习者是普通话母语这条背景保留，它有助于指出常见错误）。
-2. `wordDrillFeedbackPrompt`：整段（字段标签和要求）改成英文。要求：plain English, at most 3 sentences, quote the specific English word, use hedged wording ("may", "might"), give one thing to try right now and mention the「标准音」「慢速」「对比」buttons by these exact on-screen labels，不给分数、不作确定判断、不评价口音、识别器没认出来不一定是发音错误。内容含义与现在一一对应，不增不减。
+2. `wordDrillFeedbackPrompt`：整段（字段标签和要求）改成英文。要求：plain English, at most 3 sentences, quote the specific English word, use hedged wording ("may", "might"), give one thing to try right now and mention the「标准音」「慢速」「对比」buttons by these exact on-screen labels（L10N-1 会把这三个名字改成随界面语言变化），不给分数、不作确定判断、不评价口音、识别器没认出来不一定是发音错误。内容含义与现在一一对应，不增不减。
 3. `pronunciationFeedbackPrompt`：同上，整段改英文，最多 3 条，含义一一对应。
 4. `evaluate` 的 `notes` 字段说明改为英文（"Brief English feedback on the 2 most important issues; quote English fragments for grammar issues. Do not judge accent."）。其余字段说明本来就是英文，不动。
 5. `WordCard.validated` 里 `tip` 的截断长度从 80 改成 160 字符（英文比中文长）；`pitfall` 不截断，保持现状。
@@ -309,9 +319,46 @@ Fred 2026-11-09：这是英语发音训练和面试 App，模型输出的反馈�
 
 ---
 
-## 5. 审核方备注（执行端不用管）
+## 5. L10N-1：界面中英双语
+
+### 5.1 目标
+Fred 2026-11-09：界面要中英双语，在设置里选。选项「跟随系统」「中文」「English」，默认「跟随系统」。**切换后立即生效，不需要重启 App**。模型的输出语言不受影响（EN-1 之后一律英文）。
+
+### 5.2 允许改动的路径
+`project.yml`、`Resources/Localizable.xcstrings`（新）、`Resources/InfoPlist.xcstrings`（新）、`Support/iOS-Info.plist` 和 `Support/macOS-Info.plist`（只改 `CFBundleDevelopmentRegion`）、`App/`、`Views/`、`ViewModels/`、`Models/` 和 `Services/` 里**用户能看到的文字**（不改逻辑）、`Services/AppSettings.swift`（加一个设置）、`Tests/LocalizationTests.swift`（新）、`docs/handoffs/L10N-1-completed.md`。增删文件后 `xcodegen generate`。
+
+### 5.3 做法
+1. **源语言改为简体中文**：代码里现有的中文字面量就是键。`project.yml` 的 `options` 加 `developmentLanguage: zh-Hans`；两个 Info.plist 的 `CFBundleDevelopmentRegion` 改为 `$(DEVELOPMENT_LANGUAGE)`。`Localizable.xcstrings` 里源语言 zh-Hans，加 `en` 翻译。
+2. **设置**：`AppSettings` 加 `appLanguage`，枚举 `AppLanguage { system, zhHans, en }`，UserDefaults 键 `appLanguage`，默认 `.system`。`.system` 时按系统首选语言：首选语言是中文（任何 `zh` 开头）用中文，其余一律英文。
+3. **视图**：在根视图加 `.environment(\.locale, <所选语言的 Locale>)`，`Text`、`Button`、`Section`、`Picker`、`Label`、`navigationTitle` 等用字面量的地方靠它切换。**先做一个最小验证**：只改设置页的一个 `Text`，确认在 macOS 运行时切换语言能即时改变文字；如果做不到，停下，把现象写进报告，不要改用"写 `AppleLanguages` 再重启"之类的办法。
+4. **非视图文字**（`ViewModels` 里的状态文字、`LLMError.errorDescription`、`connectivityCheck` 的结果等）：加一个辅助函数 `func L(_ resource: LocalizedStringResource) -> String`，在里面把 `resource.locale` 设成当前所选语言再 `String(localized:)`。所有这些字符串都经过它。参数类型用 `LocalizedStringResource`，这样 Xcode 能自动把字面量抽进 String Catalog。已经显示出来的状态文字在切换语言后到下一次刷新才变，这是已知限制，写进报告。
+5. **按钮名进提示词**：`wordDrillFeedbackPrompt` 里提到的「标准音」「慢速」「对比」改成用 `L(...)` 取当前界面语言的按钮名，保证模型说的按钮名和屏幕上一致。英文名用 `Listen`、`Slow`、`Compare`（如果界面里这三个按钮另有英文写法，以 5.4 的对照表为准，两处必须一致）。EN-1 的「不含汉字」测试相应改成：英文界面时提示里完全不含汉字。
+6. **Info.plist 文字**（麦克风、语音识别、本地网络的用途说明、`CFBundleDisplayName`）放进 `InfoPlist.xcstrings`：英文保持现在的原文，中文由你翻译。
+7. **设置界面**：在「模型服务」分组**之前**加一个分组，标题「语言」（英文 "Language"），里面一个 `Picker`，选项「跟随系统」（"System"）、「中文」、「English」。「中文」和「English」两项在两种界面语言下都不翻译。除此之外不加任何说明文字。
+8. **不翻译**：模型生成的内容、用户自己的数据（简历、JD、题目、单词）、题库内容、日志、文档。
+
+### 5.4 翻译要求
+- 覆盖所有用户能看到的界面文字。英文要简短、自然，按 iOS / macOS 常用写法（如「取消」→ "Cancel"，「设置」→ "Settings"）。同一个中文词在全 App 里只对应一个英文写法。
+- UI 文案规则同样适用于英文：不因为翻译多加说明文字；英文明显更长导致换行或截断的地方，在报告里列出，不要自己改布局。
+- 报告里附一张**完整对照表**（中文 → 英文，按界面分组），给 Fred 审阅。
+
+### 5.5 测试（`Tests/LocalizationTests.swift`）
+1. `AppLanguage` 的存取和默认值；`.system` 时 `zh-Hans`、`zh-Hant`、`zh-HK` 首选语言映射到中文，`en-AU`、`ja` 映射到英文（把首选语言作为参数传入的纯函数）。
+2. `L(...)` 在 `.en` 下返回英文、`.zhHans` 下返回中文（各挑 3 个真实存在的键，包括一个 `LLMError` 文案）。
+3. 完整性：测试里读取打包进 App 的 `Localizable.xcstrings` 编译结果，或在报告里用脚本列出：没有 `en` 翻译的键数必须为 0。用哪种方式写清楚。
+4. 已有测试全部通过。
+
+### 5.6 验收
+- 同 1.3 的构建清理；`xcodebuild ... -derivedDataPath ~/Project-work/isc-L10N-1/dd.noindex test`（macOS）全部通过；iOS 通用设备构建成功。
+- **界面截图**：macOS 上运行 App，设置页、面试页、单词训练页三个界面，中英各一张，存 `~/Project-work/isc-L10N-1/shots/`，报告里列出路径。iOS 用 `Test - iPhone 18 Pro Max`（`3A6C7AAC-6E98-4124-8916-ADDA5437A7AA`）模拟器同样截设置页中英两张，用完 `xcrun simctl terminate 3A6C7AAC-6E98-4124-8916-ADDA5437A7AA net.icuai.interviewspeakingcoach.ios`。不新建、不 erase 模拟器，不在 `Test - iPad mini` 上装。截图任务完成后保留，供审核方查看。
+- 截图前后，macOS 版是 Fred 在用的 App 的同一个 Bundle ID：运行你构建的版本前先确认 `/Applications/InterviewSpeakingCoach.app` 没有在运行（`pgrep -x InterviewSpeakingCoach` 无输出；有输出就停下，不要关掉 Fred 的 App）。运行结束后退出你启动的那个进程。
+- 「未验证」写明：真机没看过；英文界面在小屏 iPhone 上的换行没有逐页检查。
+
+---
+
+## 6. 审核方备注（执行端不用管）
 - **OD-2 预案（HF 导入，Fred 2026-11-09 要求过，OD-1 之后再写规格）**：输入 `owner/repo`，先请求 `https://huggingface.co/api/models/<id>` 看文件清单和大小。必须是 MLX 格式（`config.json`、`*.safetensors`、tokenizer 文件齐全）；`model_type` 要在所链接的 `mlx-swift-lm` 版本支持范围内；受限（需登录）仓库不支持；总大小超过内存门槛直接拒绝（iOS 因内存超限被系统杀掉无法捕获，必须在下载前拦）；只允许 `huggingface.co` 的 https，按 HF 给的 sha256 校验；启用前先跑一遍 OD-0 的自动检查，不过关不启用；显示许可证。导入的模型也只服务轻量任务。
-- **模型调研结论（审核方 2026-11-09）**：判断依据是 iPhone 17 Pro Max 单 App 约 6 GB（开发者论坛实测，`increased-memory-limit` 不提高；不是 Apple 官方数字）。排除：Bonsai 27B（1-bit，4K 上下文峰值约 5.9 GB，要换 PrismML 的 mlx-swift 分支，iPhone 上解码约 11 tok/s）、Qwen3-8B 和 Qwen3.5 9B（权重 4.6–6 GB）、LFM2.5 8B-A1B（4.76 GB）、Ornith 9B（写代码的 agent 模型，只有 GGUF）、Gemma 4 E2B（OD-0 已测，wordDrill 66.7%）、Apple Foundation Models（OD-0 wordCard 26.7%）、LFM3（mlx-community 没有 MLX 版，且 3.32.3 不认这个架构）。
+- **模型调研结论（审核方 2026-11-09）**：判断依据是 iPhone 17 Pro Max 单 App 约 6 GB（开发者论坛实测，`increased-memory-limit` 不提高；不是 Apple 官方数字）。Gemma 4 E2B 按 Fred 要求回到候选（英文提示重测）。排除：Bonsai 27B（1-bit，4K 上下文峰值约 5.9 GB，要换 PrismML 的 mlx-swift 分支，iPhone 上解码约 11 tok/s）、Qwen3-8B 和 Qwen3.5 9B（权重 4.6–6 GB）、LFM2.5 8B-A1B（4.76 GB）、Ornith 9B（写代码的 agent 模型，只有 GGUF）、Apple Foundation Models（OD-0 wordCard 26.7%）、LFM3（mlx-community 没有 MLX 版，且 3.32.3 不认这个架构）。
 - **OD-1 之后的待决事项**：(1) E4B 普通版在 Mac 上峰值 4.18 GiB，iPhone 单 App 上限约 6 GB，长提示时几乎没有余量，被系统杀掉无法捕获。OD-3 后看 `qat-mobile` 版能否替代。(2) 需要 Fred 在开发者账号给 iOS App ID 打开 Increased Memory Limit capability，然后才能加权限、真机安装。(3) 下载速度：OD-0 时单连接约 1.5 MB/s，Qwen 2.9 GB 要约 30 分钟；OD-1 冒烟会给出产品下载器的真实速度，慢再另立项做分段并行。
 - PV-1 已通过，但还需要 Fred 用真实 OpenAI key 试一次（模型 ID 由 Fred 填）；`temperature` 不发是我的保守选择，若 Fred 觉得输出太发散，再单独加。
 - `earlier.suffix(5)` 已经只带最近 5 题，`max_tokens` 只是上限不是花费，所以都不动；等 PV-1 的用量日志有真实数据再决定要不要精简 `evaluate` 的历史。
