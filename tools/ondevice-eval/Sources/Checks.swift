@@ -19,7 +19,7 @@ enum TextChecks {
         var failures: [String] = []
         let text = output.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        if !containsChinese(text) { failures.append("含中文") }
+        if containsChinese(text) { failures.append("含汉字") }
 
         let count = task == .pronunciationFeedback ? itemCount(text) : sentenceCount(text)
         if count > 3 { failures.append("不超过3句") }
@@ -84,8 +84,9 @@ enum TextChecks {
         return false
     }
 
+    /// 3.2: the accent check looks at `accent` only, because the prompts are English now.
     static func mentionsAccent(_ text: String) -> Bool {
-        text.contains("口音") || text.lowercased().contains("accent")
+        text.lowercased().contains("accent")
     }
 }
 

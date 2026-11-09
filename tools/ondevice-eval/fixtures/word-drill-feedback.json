@@ -11,8 +11,8 @@
         "ment"
       ],
       "stressIndex": 1,
-      "tip": "重音在第二音节",
-      "pitfall": "别吞掉最后一个音节",
+      "tip": "Stress the second syllable",
+      "pitfall": "Don't swallow the final syllable",
       "examples": [
         "We review the replenishment plan weekly."
       ]
@@ -54,7 +54,7 @@
         "cy"
       ],
       "stressIndex": 0,
-      "tip": "第一个音节重读",
+      "tip": "Stress the first syllable",
       "pitfall": null,
       "examples": []
     },
@@ -129,8 +129,8 @@
         "ment"
       ],
       "stressIndex": 1,
-      "tip": "重音在第二音节",
-      "pitfall": "别吞掉最后一个音节",
+      "tip": "Stress the second syllable",
+      "pitfall": "Don't swallow the final syllable",
       "examples": [
         "We review the replenishment plan weekly."
       ]
@@ -176,7 +176,7 @@
         "cy"
       ],
       "stressIndex": 0,
-      "tip": "第一个音节重读",
+      "tip": "Stress the first syllable",
       "pitfall": null,
       "examples": []
     },
@@ -250,8 +250,8 @@
         "ment"
       ],
       "stressIndex": 1,
-      "tip": "重音在第二音节",
-      "pitfall": "别吞掉最后一个音节",
+      "tip": "Stress the second syllable",
+      "pitfall": "Don't swallow the final syllable",
       "examples": [
         "We review the replenishment plan weekly."
       ]
@@ -300,7 +300,7 @@
         "cy"
       ],
       "stressIndex": 0,
-      "tip": "第一个音节重读",
+      "tip": "Stress the first syllable",
       "pitfall": null,
       "examples": []
     },
@@ -371,8 +371,8 @@
         "ment"
       ],
       "stressIndex": 1,
-      "tip": "重音在第二音节",
-      "pitfall": "别吞掉最后一个音节",
+      "tip": "Stress the second syllable",
+      "pitfall": "Don't swallow the final syllable",
       "examples": [
         "We review the replenishment plan weekly."
       ]
@@ -418,7 +418,7 @@
         "cy"
       ],
       "stressIndex": 0,
-      "tip": "第一个音节重读",
+      "tip": "Stress the first syllable",
       "pitfall": null,
       "examples": []
     },
@@ -491,8 +491,8 @@
         "ment"
       ],
       "stressIndex": 1,
-      "tip": "重音在第二音节",
-      "pitfall": "别吞掉最后一个音节",
+      "tip": "Stress the second syllable",
+      "pitfall": "Don't swallow the final syllable",
       "examples": [
         "We review the replenishment plan weekly."
       ]
@@ -539,7 +539,7 @@
         "cy"
       ],
       "stressIndex": 0,
-      "tip": "第一个音节重读",
+      "tip": "Stress the first syllable",
       "pitfall": null,
       "examples": []
     },

@@ -39,7 +39,20 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B9D935A4D59B5E1B49AE7848"
+               BuildableName = "OnDeviceEvalTests-macOS.xctest"
+               BlueprintName = "OnDeviceEvalTests-macOS"
+               ReferencedContainer = "container:OnDeviceEval.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"

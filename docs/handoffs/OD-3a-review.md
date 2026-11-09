@@ -102,3 +102,29 @@
 - 产品测试没有重跑（本轮没改产品代码，`git status` 确认）。
 - 读了 `PipelineOrchestrator.swift`、`PrefixCache.swift`、`Variants.swift` 的 V1、`ModelStore.beginDownload`、`EvaluateCase.inputNumbers`，以及 `smoke-r1` 里的 4 个 JSON（V1 分叉位置、`downloadInProgress`、`点评提到 accent` 的原文：`...with no phoneme accent concerns.`，属于真实失败）。
 - 没有下载模型，没有跑模型。
+
+---
+
+## 返工第 2 次的审核（2026-11-09）
+
+- **对象：** 覆盖后的 `docs/handoffs/OD-3a-completed.md`（返工第 2 次），`tools/ondevice-eval/` 未提交改动，`~/Project-work/isc-OD-3a/smoke-r2/`
+- **结论：** **通过**（返工 2 次后，执行端：外部执行端）。OD-3a 全部代码由审核方提交，下一步 OD-3b。
+
+### R1–R5 核对
+
+- **R1** `Step.isDownloading` 注入，`runPipeline` 传 `{ await store.isDownloading }`，不再用 `pending != nil`；新测试在测试步骤里轮询这个闭包，确认预下载结束后读到 false。✓
+- **R2** 第 5 步收割后 `stopped != nil` 就 `break`；当前候选下载失败那条路径收割后也检查了。`finish` 改用注入的 `dfLine`，测试能断言。✓
+- **R3** 当前候选下载失败后走注入的 `delete`（即 `ModelStore.remove`，先打印路径和 `du -sh`），记进 `deletions`。测试确认后面的预下载不再因目录上限失败，结束时 `models/` 为空。执行端第一次写的断言太窄，后来按 3.2「其他下载错误记下继续」放宽到「只允许 `two` 自己的预下载失败」，这是对的。✓
+- **R4** V1 温度 0 跑三条路径，`coldRepeatMatches` 落盘。✓
+- **R5** `fullPromptTokens` / `suffixTokens`；摘要中位数 4475。✓
+
+### 冒烟结论（给 OD-3b 读数用）
+
+冷对冷逐字一致，冷对热在第 292 个字符（一个逗号）分叉，和上一轮位置一样。所以分叉来自缓存路径，不是采样本身的不确定性。前 292 个字符一致、输出仍是合法 JSON、核心分相同，更像预填充分块边界不同（4474 + 1 对 4475 一次）带来的浮点差，在近似并列处翻转，而不是缓存内容错了（真错了会一开始就乱）。这一点要等 OD-3b 的 5 条和 15 条评分差来判断，现在不下结论。
+
+### 审核方实际运行
+
+- `xcodegen generate`；`xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3a-r2-review/dd.noindex test` → `Executed 19 tests, with 0 failures`，`** TEST SUCCEEDED **`。
+- iOS 构建没有重跑，采用执行端的结果（本轮只改了 `PipelineOrchestrator`、`EvalRunner`、`Variants` 和测试，上一轮我跑过 iOS 构建并通过）。产品测试没重跑（本轮没改产品代码）。
+- 读了 `PipelineOrchestrator.run` 全文和 `removeDirectory`；用脚本核对 `smoke-r2` 的 V1 JSON：`fullPromptTokens 4475`、`suffixTokens 1`、`matchesColdAtTemperatureZero false`、`coldRepeatMatches true`，两次冷输出逐字相同。
+- `~/Project-work/isc-OD-0/models/` 下只有 `Qwen3.5-4B-4bit`。没有下载模型、没有跑模型。

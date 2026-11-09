@@ -54,6 +54,8 @@ struct GenerationOutput {
     var totalSeconds: Double
     var promptTokens: Int?
     var completionTokens: Int?
+    /// Only set when the generation restored a saved prefix cache (3.10 V1).
+    var cacheRestoreSeconds: Double? = nil
 }
 
 enum SummaryBuilder {

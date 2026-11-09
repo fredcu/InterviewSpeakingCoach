@@ -1,0 +1,948 @@
+{
+ "pairs": [
+  {
+   "id": "pair-a",
+   "company": "Karragan Cold Chain Logistics",
+   "jobTitle": "Inventory and Replenishment Analyst",
+   "ordinary": {
+    "jobDescription": "Karragan Cold Chain Logistics delivers temperature-controlled freight to grocery and pharmacy customers across south-east Australia. We run four distribution centres, a fleet of 110 refrigerated vehicles and a customer portal that shows live stock positions for 380 stores.\n\nWe are hiring an Inventory and Replenishment Analyst for our Dandenong site. The role reports to the Inventory Planning Manager and works beside two replenishment planners, a demand analyst and the transport allocator. It is a permanent full-time position, Monday to Friday, with one rostered Saturday each month during peak season.\n\nThe analyst owns the weekly replenishment cycle for the ambient and chilled ranges supplied to 240 stores. That means reviewing the demand forecast, checking safety stock against the service target, raising purchase orders with suppliers and following them through to receipt. Orders are placed in the warehouse management system and in the supplier portal; anything above 40 pallets needs a written capacity note to the site operations manager.\n\nDay to day the work includes investigating lines that have fallen below safety stock, confirming whether the cause is forecast error, late inbound, a promotion or a data problem, and deciding whether to expedite, transfer between sites or accept a short delivery. The analyst keeps a log of every exception with the reason code and the recovery action so the weekly service review has evidence behind it.\n\nThe role also covers stock accuracy. Cycle counts run every Tuesday and Thursday on a rotating sample; variances above 1.5 percent of the counted quantity must be investigated the same week, with root cause recorded against the count. The analyst works with the warehouse team on put-away and picking errors and with the transport team when a delivery is short-landed.\n\nWe use a demand planning module inside the ERP, Excel for the weekly reconciliation and Power BI for the service dashboard. The analyst maintains the item master fields that drive replenishment, including lead time, order multiple, minimum order quantity and shelf life, and raises a change request whenever a supplier changes any of them.\n\nSuccess in the first six months looks like this: weekly purchase orders issued on time, safety stock parameters reviewed for the top 200 lines, exception log used consistently, and the store service level held at or above the agreed target. The analyst also needs to explain a stock decision in plain language to a customer service team that is answering store queries.\n\nThe successful candidate has at least three years in inventory, replenishment or supply planning, is comfortable with large spreadsheets, and can explain why a number moved. Experience with a cold chain or short shelf-life range is an advantage. Please describe in your application a time you found the cause of a service failure and what you changed afterwards.\n\nKarragan is an equal opportunity employer. The Dandenong site is accessible by public transport and has on-site parking.",
+    "resumeNotes": "Priya Raman\nDandenong VIC 3175 | priya.raman@example.com\n\nPROFILE\nInventory and replenishment analyst with five years in grocery distribution. Works on the weekly order cycle, safety stock settings and stock accuracy investigations. Comfortable with ERP replenishment modules, large reconciliations and store-level service reporting.\n\nEXPERIENCE\nInventory Analyst, Harlow Grocery Distribution, Clayton VIC — March 2022 to present\n- Owns the weekly replenishment cycle for 180 stores across the ambient range, issuing 260 purchase orders a month worth about 4.1 million dollars a year.\n- Rebuilt the safety stock settings for 140 slow-moving lines after a review of 12 months of demand; stockouts on those lines fell from 41 a month to 9 a month over two quarters.\n- Runs the Tuesday and Thursday cycle counts with the warehouse team, investigates variances above 1.5 percent and records a root cause code for each one. Reduced unexplained variances from 22 a quarter to 6 by tracing them to put-away errors on three aisles.\n- Maintains item master fields for lead time, order multiple and minimum order quantity; processes supplier change requests and checks the effect on the next two order cycles.\n- Built the weekly service dashboard in Power BI that the operations manager uses in the Monday review; it shows fill rate by store cluster, late inbound lines and exception reasons.\n- Worked with the transport allocator during a dairy supplier outage in 2023, transferring stock from two sites and keeping 96 percent of stores within their delivery window.\n\nSupply Planning Assistant, Harlow Grocery Distribution, Clayton VIC — February 2020 to March 2022\n- Prepared the weekly demand review pack, reconciled forecast against actual sales and flagged lines with more than 15 percent error.\n- Raised purchase orders for the chilled range and followed late deliveries with suppliers, keeping a daily log during the winter peak.\n- Supported the move to a new warehouse management system by testing put-away and replenishment rules for eight weeks before go-live.\n\nEDUCATION\nBachelor of Business (Logistics and Supply Chain), RMIT University, 2019\n\nSKILLS\nERP replenishment and purchasing modules, Excel including pivot tables and Power Query, Power BI, stock count variance analysis, supplier follow-up, plain-English reporting to store operations.\n\nCERTIFICATIONS\nCertificate IV in Transport and Logistics (Warehouse Operations), 2021"
+   },
+   "longest": {
+    "jobDescription": "Karragan Cold Chain Logistics delivers temperature-controlled freight to grocery and pharmacy customers across south-east Australia. We run four distribution centres, a fleet of 110 refrigerated vehicles and a customer portal that shows live stock positions for 380 stores.\n\nWe are hiring an Inventory and Replenishment Analyst for our Dandenong site. The role reports to the Inventory Planning Manager and works beside two replenishment planners, a demand analyst and the transport allocator. It is a permanent full-time position, Monday to Friday, with one rostered Saturday each month during peak season.\n\nThe analyst owns the weekly replenishment cycle for the ambient and chilled ranges supplied to 240 stores. That means reviewing the demand forecast, checking safety stock against the service target, raising purchase orders with suppliers and following them through to receipt. Orders are placed in the warehouse management system and in the supplier portal; anything above 40 pallets needs a written capacity note to the site operations manager.\n\nDay to day the work includes investigating lines that have fallen below safety stock, confirming whether the cause is forecast error, late inbound, a promotion or a data problem, and deciding whether to expedite, transfer between sites or accept a short delivery. The analyst keeps a log of every exception with the reason code and the recovery action so the weekly service review has evidence behind it.\n\nThe role also covers stock accuracy. Cycle counts run every Tuesday and Thursday on a rotating sample; variances above 1.5 percent of the counted quantity must be investigated the same week, with root cause recorded against the count. The analyst works with the warehouse team on put-away and picking errors and with the transport team when a delivery is short-landed.\n\nWe use a demand planning module inside the ERP, Excel for the weekly reconciliation and Power BI for the service dashboard. The analyst maintains the item master fields that drive replenishment, including lead time, order multiple, minimum order quantity and shelf life, and raises a change request whenever a supplier changes any of them.\n\nSuccess in the first six months looks like this: weekly purchase orders issued on time, safety stock parameters reviewed for the top 200 lines, exception log used consistently, and the store service level held at or above the agreed target. The analyst also needs to explain a stock decision in plain language to a customer service team that is answering store queries.\n\nThe successful candidate has at least three years in inventory, replenishment or supply planning, is comfortable with large spreadsheets, and can explain why a number moved. Experience with a cold chain or short shelf-life range is an advantage. Please describe in your application a time you found the cause of a service failure and what you changed afterwards.\n\nKarragan is an equal opportunity employer. The Dandenong site is accessible by public transport and has on-site parking.\n\nOrganisational context\nKarragan Cold Chain Logistics was founded in 1998 as a single refrigerated warehouse in Dandenong and now operates four sites: Dandenong, Geelong, Truganina and Pooraka. The business holds three temperature bands: ambient, chilled at 2 to 4 degrees Celsius and frozen at minus 18 degrees. Around 62 percent of revenue comes from grocery retail, 24 percent from pharmacy distribution and the remainder from food service. The planning function sits inside operations, not finance, and the Inventory Planning Manager reports to the General Manager Operations. Planning has a shared mailbox for supplier confirmations, a weekly service review on Monday morning and a monthly stock accuracy review with the site managers.\n\nScope of the replenishment cycle\n- The analyst owns 6,400 active stock keeping units across ambient and chilled ranges; frozen is planned by a separate team at Truganina.\n- The order cycle runs Monday to Wednesday for delivery Thursday to Saturday, with a secondary cycle for urgent lines on Thursday morning.\n- Safety stock is set as a number of days of cover against the forecast, with a separate rule for promotional lines and for new lines in their first eight weeks.\n- Service level is measured as fill rate at store level in cases, not in dollars; the agreed target is 97.5 percent for the top 200 lines and 96 percent across the remainder.\n- Any order above 40 pallets needs a written capacity note because the Dandenong dock can only take six inbound trailers between 6am and 2pm.\n- Supplier lead times are recorded in working days from order confirmation, not from order placement, because two of the larger suppliers confirm the next morning.\n- Shelf life rules are enforced at receipt: chilled lines must arrive with at least 70 percent of their total shelf life remaining, and the analyst raises a rejection note when they do not.\n\nSystems and data\n- The ERP replenishment module holds the forecast, the order suggestion and the supplier record. It exports to Excel, and the weekly reconciliation is done there before orders are released.\n- The warehouse management system owns receipts, put-away, pick and dispatch. Discrepancies between the ERP receipt and the warehouse receipt are logged as a short-landed delivery and investigated with the transport allocator.\n- The supplier portal is used by 31 of the 48 active suppliers; the rest confirm by email and the analyst records the confirmation manually.\n- Power BI pulls from the ERP nightly. The service dashboard shows fill rate by store cluster, late inbound lines, exception reasons, days of cover and the count variance trend.\n- Item master changes go through a change request in the ERP with an approval step by the Inventory Planning Manager; the analyst is responsible for the supporting evidence, including the last 13 weeks of demand and any supplier notice.\n\nWeekly and monthly rhythm\n- Monday: service review pack, exception log close-out from the previous week, confirmation of weekend inbound.\n- Tuesday: cycle count, variance investigation, order release for the first half of the range.\n- Wednesday: remaining order release, capacity notes for large orders, supplier confirmation follow-up.\n- Thursday: urgent cycle, short-landed delivery reconciliation, count variance follow-up.\n- Friday: forecast exceptions for the next cycle, safety stock parameter review for three to five lines, update of the exception log summary.\n- Monthly: stock accuracy review, supplier scorecard input, review of the top 50 lines by value and by volatility.\n\nCompliance and safety\n- All staff complete cold chain handling induction, food safety awareness training and manual handling training.\n- Temperature excursions are recorded by the site quality team; the analyst supplies stock movement data when an excursion affects a delivery batch.\n- Supplier non-conformance is logged with evidence and reviewed quarterly; repeated short deliveries trigger a formal improvement request.\n- The analyst must follow the records retention rule: exception logs and count sheets are kept for seven years because customers audit them.\n\nWhat the first six months look like\n- Month one: learn the order cycle, shadow both planners, review the exception log history and meet the store customer service team.\n- Month two: take ownership of two supplier groups, issue orders with review, and complete the item master audit for the chilled range.\n- Month three: own the full ambient and chilled cycle, run the count variance investigation without support, and present one improvement to the Monday review.\n- Month four to six: review safety stock settings for the top 200 lines, propose a change to the promotional rule, and document the exception reason codes so the log can be reported consistently.\n\nHow we assess applications\n- Shortlisted candidates have a 30 minute conversation with the Inventory Planning Manager and a 20 minute case exercise using a sample forecast and service report.\n- The case exercise asks the candidate to find the three lines most likely to fail service next week and explain the reasoning.\n- References are checked for the two most recent roles. A national police check is required before the start date.\n- Questions about flexible hours, part-time arrangements or accessibility adjustments are welcome at any stage.",
+    "resumeNotes": "Priya Raman\nDandenong VIC 3175 | priya.raman@example.com\n\nPROFILE\nInventory and replenishment analyst with five years in grocery distribution. Works on the weekly order cycle, safety stock settings and stock accuracy investigations. Comfortable with ERP replenishment modules, large reconciliations and store-level service reporting.\n\nEXPERIENCE\nInventory Analyst, Harlow Grocery Distribution, Clayton VIC — March 2022 to present\n- Owns the weekly replenishment cycle for 180 stores across the ambient range, issuing 260 purchase orders a month worth about 4.1 million dollars a year.\n- Rebuilt the safety stock settings for 140 slow-moving lines after a review of 12 months of demand; stockouts on those lines fell from 41 a month to 9 a month over two quarters.\n- Runs the Tuesday and Thursday cycle counts with the warehouse team, investigates variances above 1.5 percent and records a root cause code for each one. Reduced unexplained variances from 22 a quarter to 6 by tracing them to put-away errors on three aisles.\n- Maintains item master fields for lead time, order multiple and minimum order quantity; processes supplier change requests and checks the effect on the next two order cycles.\n- Built the weekly service dashboard in Power BI that the operations manager uses in the Monday review; it shows fill rate by store cluster, late inbound lines and exception reasons.\n- Worked with the transport allocator during a dairy supplier outage in 2023, transferring stock from two sites and keeping 96 percent of stores within their delivery window.\n\nSupply Planning Assistant, Harlow Grocery Distribution, Clayton VIC — February 2020 to March 2022\n- Prepared the weekly demand review pack, reconciled forecast against actual sales and flagged lines with more than 15 percent error.\n- Raised purchase orders for the chilled range and followed late deliveries with suppliers, keeping a daily log during the winter peak.\n- Supported the move to a new warehouse management system by testing put-away and replenishment rules for eight weeks before go-live.\n\nEDUCATION\nBachelor of Business (Logistics and Supply Chain), RMIT University, 2019\n\nSKILLS\nERP replenishment and purchasing modules, Excel including pivot tables and Power Query, Power BI, stock count variance analysis, supplier follow-up, plain-English reporting to store operations.\n\nCERTIFICATIONS\nCertificate IV in Transport and Logistics (Warehouse Operations), 2021\n\nPROJECT DETAIL\nSafety stock rebuild for slow-moving lines, Harlow Grocery Distribution, 2023\n- Pulled 12 months of store-level demand for 140 lines with fewer than two cases a week, then grouped them by demand pattern rather than by category.\n- Found that 38 lines were set to a fixed order multiple that was double their monthly demand, which forced overstock and hid the real stockout risk.\n- Proposed a cover-based rule with a lower minimum order quantity, tested it for eight weeks in a simulated order run before switching it on.\n- Result: stockouts on those lines fell from 41 a month to 9 a month, and the value of stock held on the same lines fell by 11 percent.\n- Documented the rule and trained the two planners who covered the range during leave.\n\nCycle count root cause review, Harlow Grocery Distribution, 2022\n- Reviewed 12 months of count variances and sorted them by aisle, shift and reason code.\n- Found that 61 percent of unexplained variances came from three aisles where put-away was being done without scanning the location label.\n- Worked with the warehouse supervisor on a short refresher and a daily spot check for four weeks.\n- Unexplained variances dropped from 22 a quarter to 6 a quarter and stayed at that level for the following three quarters.\n\nDairy supplier outage response, Harlow Grocery Distribution, 2023\n- When a dairy supplier missed three deliveries in one week, built a daily stock position by store cluster and identified 44 stores at risk within two days.\n- Coordinated with two other sites to transfer 18 pallets of chilled stock and re-sequenced the Friday delivery run.\n- Kept 96 percent of stores within their delivery window and recorded every transfer against the exception log.\n\nEARLIER ROLES\nWarehouse Administrator, Harlow Grocery Distribution, Clayton VIC - January 2019 to February 2020\n- Processed inbound paperwork for 40 to 60 trailers a week, checked receipt quantities against purchase orders and raised discrepancy notes.\n- Maintained the goods received register and helped the supervisor prepare the daily labour plan.\n- Learned the warehouse management system from the floor, which is why I later tested put-away rules during the system upgrade.\n\nCasual Inventory Assistant, Bright Field Produce, Hallam VIC - March 2018 to December 2018\n- Counted stock for a fresh produce wholesaler three mornings a week and entered counts into a spreadsheet.\n- Flagged a recurring shortfall on two herb lines that turned out to be a supplier paperwork error.\n\nSYSTEMS AND TOOLS\n- ERP: purchasing, replenishment, item master and stock adjustment modules. Daily user for five years; completed the vendor's advanced purchasing course in 2022.\n- Warehouse management system: receipt, put-away and dispatch enquiry screens; participated in user acceptance testing for the 2021 upgrade.\n- Excel: pivot tables, Power Query, XLOOKUP, conditional formatting and simple macros for the weekly reconciliation.\n- Power BI: builds and maintains one service dashboard; comfortable with DAX measures for fill rate and days of cover.\n- Supplier portal: order confirmation, delivery booking and non-conformance logging for the three largest suppliers.\n- Shared mailbox and Teams channels for supplier follow-up; keeps a written trail for every expedite decision.\n\nTRAINING AND CERTIFICATIONS\n- Certificate IV in Transport and Logistics (Warehouse Operations), 2021.\n- Vendor advanced purchasing course, 2022 (24 hours, ERP item master and order rules).\n- Food safety awareness training, refreshed 2024.\n- Manual handling training, refreshed 2024.\n- Internal course on cold chain handling and temperature excursion reporting, 2024.\n\nEDUCATION DETAIL\nBachelor of Business (Logistics and Supply Chain), RMIT University, completed 2019.\n- Subjects included demand forecasting, warehouse design, transport economics and operations analytics.\n- Final-year project modelled replenishment rules for a simulated grocery range and compared three safety stock methods.\n\nWORKING STYLE\n- Keeps a written exception log with the reason code, the action and the owner; the weekly review uses it as the record of what happened.\n- Prefers to fix the data before changing a parameter, because a wrong lead time produces a wrong order no matter how the safety stock is set.\n- Explains a stock decision in plain language: what happened, what it means for stores, and what is being done now.\n- Comfortable raising a short delivery with a supplier directly and documenting the response.\n\nREFERENCES\nAvailable on request: Inventory Planning Manager and Warehouse Supervisor at Harlow Grocery Distribution.\n\nSUPPLIER MANAGEMENT DETAIL\n- Holds the weekly confirmation call with four suppliers: two chilled dairy, one bakery and one ambient dry goods supplier. Each call covers the next two delivery windows, any quantity changes and any packaging change that affects the order multiple.\n- Maintains a one-page supplier note for each of the twelve largest suppliers with lead time, order days, minimum order quantity, pallet configuration and the name of the person who confirms orders.\n- Tracks short deliveries by supplier and by month; raised three formal improvement requests in 2023 and two of the three improved within a quarter.\n- Checks supplier price and packaging change notices against the item master before the next order cycle, and asks for the change to be dated so the order rule matches the stock that actually arrives.\n- During a packaging change on a detergent line, found that the new carton held 12 units instead of 10, which would have over-ordered by 20 percent; the order multiple was corrected before the first delivery.\n\nDATA AND REPORTING DETAIL\n- Builds the Monday pack from three sources: the ERP order suggestion, the warehouse receipt file and the store delivery confirmation. Reconciles the three before the pack is sent.\n- Keeps a forecast error view by category: mean absolute percentage error for the top 200 lines, reviewed monthly with the demand analyst.\n- Maintains a simple capacity calendar for the Dandenong dock so large orders are booked before they are released.\n- Uses reason codes consistently: forecast error, late inbound, promotion, data error, supplier short, transport delay. The log only works if the codes mean the same thing every week.\n- Writes a short handover note every Friday so the planner covering leave can pick up open exceptions without a call.\n\nWHAT I WOULD BRING TO THIS ROLE\n- A working method for the order cycle that starts with the data check, then the forecast exception, then the order release, so small errors are fixed before they become service failures.\n- Experience with short shelf-life ranges and the receipt rules that go with them, including rejection notes and supplier follow-up.\n- A habit of writing down the reason for a decision, which makes the weekly service review faster and the audit trail complete.\n- Willingness to spend the first month learning the site, the dock constraints and the customer service team's questions before changing any parameter."
+   }
+  },
+  {
+   "id": "pair-b",
+   "company": "Northline Medical Supplies",
+   "jobTitle": "Supply Chain Coordinator",
+   "ordinary": {
+    "jobDescription": "Northline Medical Supplies distributes consumables and small equipment to 260 clinics, day hospitals and aged care sites across Victoria and southern New South Wales. We keep 9,000 active items across three warehouses and deliver on a next-day cycle to metropolitan customers and a two-day cycle to regional customers.\n\nWe are looking for a Supply Chain Coordinator to join the planning team at our Somerton warehouse. The role reports to the Planning Supervisor, works with two other coordinators, the purchasing officer and the customer service team, and covers a portfolio of product categories including wound care, incontinence, sterile procedure packs and diagnostic consumables.\n\nThe coordinator owns the purchase order cycle for the assigned categories: reviewing the stock report, checking reorder points against demand, placing orders in the ERP, and confirming delivery dates with suppliers. Orders are reviewed against supplier minimum order quantities and freight rules; where an order would attract an uneconomic freight charge, the coordinator consolidates it with the next cycle and records the decision.\n\nThe role also monitors backorders. When a supplier cannot ship in full, the coordinator records the confirmed quantity and date, checks whether an alternative product can cover the clinical need, and tells customer service what to promise. Substitutions must follow the approved product list and must never change the clinical specification without approval from the category manager.\n\nStock accuracy and shelf life are part of the job. The coordinator reviews short-dated stock every fortnight, proposes transfers, returns or markdowns within the agreed rules, and keeps the batch and expiry records current. Recalls and stock withdrawals are actioned the same day using the recall procedure: identify affected batches, quarantine, notify customers who received them, and record the outcome.\n\nThe coordinator maintains item master data for the portfolio, including unit of measure, order multiple, lead time, minimum order quantity and storage condition. New items are set up only after the category manager approves the supplier, the price and the product documentation.\n\nWe are looking for someone with two or more years in purchasing, inventory or distribution planning, strong spreadsheet skills and clear written communication. Experience in healthcare distribution, with regulated products or with batch-controlled stock is highly regarded.\n\nNorthline supports flexible start and finish times and offers training in the ERP and in medical device quality requirements. A national police check and a working with children check are required for site access.",
+    "resumeNotes": "Daniel Okafor\nCraigieburn VIC 3064 | daniel.okafor@example.com\n\nPROFILE\nSupply chain coordinator with four years in healthcare distribution. Runs purchase orders for three product categories, manages backorders and substitutions, and keeps batch and expiry records accurate. Comfortable with ERP purchasing, supplier follow-up and recall procedures.\n\nEXPERIENCE\nSupply Chain Coordinator, Meridian Health Distribution, Tullamarine VIC - June 2022 to present\n- Places weekly purchase orders for wound care, continence and procedure packs, about 180 orders a quarter across 22 suppliers.\n- Manages backorders for the portfolio: records confirmed dates, checks approved alternatives and gives customer service a written answer within one business day.\n- Reviews short-dated stock every fortnight and proposes transfers between the three warehouses; reduced write-offs on the continence range by 18 percent in the first year.\n- Maintains item master fields for 1,100 items, including unit of measure, order multiple, lead time and storage condition.\n- Actioned two supplier recalls in 2024 using the recall procedure: quarantined 14 cartons, notified 9 customers and recorded the outcome within the same day.\n\nPurchasing Assistant, Meridian Health Distribution, Tullamarine VIC - January 2020 to June 2022\n- Raised purchase orders for diagnostic consumables and matched invoices to receipts for the purchasing officer.\n- Followed late deliveries with suppliers and updated the expected date in the ERP so customer service could see the change.\n- Helped test the ERP upgrade in 2021, checking purchase order, receipt and batch fields before go-live.\n- Kept the daily backorder file for the customer service team during a supplier shutdown in 2021, updating confirmed dates twice a day.\n\nAWARDS AND TRAINING\n- Meridian Health Distribution internal award for accuracy, 2023.\n- Manual handling and cold chain awareness training, refreshed 2024.\n\nEDUCATION\nDiploma of Logistics, Kangan Institute, 2021\n\nSKILLS\nERP purchasing and inventory modules, Excel including pivot tables and VLOOKUP, backorder reporting, batch and expiry control, supplier follow-up, recall documentation.\n\nCERTIFICATIONS\nCertificate III in Supply Chain Operations, 2019"
+   },
+   "longest": {
+    "jobDescription": "Northline Medical Supplies distributes consumables and small equipment to 260 clinics, day hospitals and aged care sites across Victoria and southern New South Wales. We keep 9,000 active items across three warehouses and deliver on a next-day cycle to metropolitan customers and a two-day cycle to regional customers.\n\nWe are looking for a Supply Chain Coordinator to join the planning team at our Somerton warehouse. The role reports to the Planning Supervisor, works with two other coordinators, the purchasing officer and the customer service team, and covers a portfolio of product categories including wound care, incontinence, sterile procedure packs and diagnostic consumables.\n\nThe coordinator owns the purchase order cycle for the assigned categories: reviewing the stock report, checking reorder points against demand, placing orders in the ERP, and confirming delivery dates with suppliers. Orders are reviewed against supplier minimum order quantities and freight rules; where an order would attract an uneconomic freight charge, the coordinator consolidates it with the next cycle and records the decision.\n\nThe role also monitors backorders. When a supplier cannot ship in full, the coordinator records the confirmed quantity and date, checks whether an alternative product can cover the clinical need, and tells customer service what to promise. Substitutions must follow the approved product list and must never change the clinical specification without approval from the category manager.\n\nStock accuracy and shelf life are part of the job. The coordinator reviews short-dated stock every fortnight, proposes transfers, returns or markdowns within the agreed rules, and keeps the batch and expiry records current. Recalls and stock withdrawals are actioned the same day using the recall procedure: identify affected batches, quarantine, notify customers who received them, and record the outcome.\n\nThe coordinator maintains item master data for the portfolio, including unit of measure, order multiple, lead time, minimum order quantity and storage condition. New items are set up only after the category manager approves the supplier, the price and the product documentation.\n\nWe are looking for someone with two or more years in purchasing, inventory or distribution planning, strong spreadsheet skills and clear written communication. Experience in healthcare distribution, with regulated products or with batch-controlled stock is highly regarded.\n\nNorthline supports flexible start and finish times and offers training in the ERP and in medical device quality requirements. A national police check and a working with children check are required for site access.\n\nAbout the business\nNorthline Medical Supplies has supplied clinics and aged care since 2007. The Somerton warehouse holds 9,000 active items in ambient storage, with a small temperature-controlled room for items that must stay below 25 degrees. Two smaller sites in Bendigo and Wagga Wagga hold regional stock. The planning team sits within operations and works closely with the category managers, who own supplier contracts and product approvals, and with customer service, who answer clinical and delivery questions from the sites we supply.\n\nRegulatory and quality context\n- Northline is a sponsor and distributor of medical devices and is audited against the medical device quality standard every two years.\n- Products are batch controlled. Every receipt is recorded with batch number, expiry date and quantity, and every dispatch is traceable to the customer and the batch.\n- Recalls and stock withdrawals follow a written procedure with defined time frames: quarantine within two hours of notification, customer notification within one business day, reconciliation of affected stock within five business days.\n- The coordinator does not approve substitutes. A same-or-similar product may be offered only from the approved product list, and only when the clinical specification is unchanged.\n- Documentation for new items must include the supplier agreement, the product label, the storage condition and the unit of measure before the item is created in the ERP.\n\nOrdering and inventory rules\n- Reorder points are set in the ERP as a number of days of cover against the trailing eight-week average, with a separate rule for seasonal lines and for items on a customer contract.\n- Minimum order quantity and order multiple are supplier specific and must match the unit of measure on the purchase order; a mismatch causes a receipt error that takes a week to correct.\n- Freight is charged per consignment below a value threshold, so orders for the same supplier are consolidated onto one purchase order where the delivery date allows.\n- Backorders are reviewed every morning. The coordinator records the confirmed quantity and date from the supplier, then either holds the line, offers an approved alternative or splits the order.\n- Short-dated stock is defined as less than 90 days of shelf life remaining for consumables, or less than 25 percent of total shelf life for items with a shorter dating rule.\n- Stock transfers between sites are raised in the ERP and must show the reason; transfers are not used to hide a purchasing error.\n\nReporting and meetings\n- Daily: backorder and late delivery list, updated before 9am for customer service.\n- Weekly: open purchase order review, supplier confirmation status, short-dated stock list.\n- Fortnightly: substitution and short-dated decisions reviewed with the category manager.\n- Monthly: supplier delivery performance, stock accuracy by warehouse, write-off report.\n- Quarterly: item master audit for the portfolio, including unit of measure and lead time.\n- The coordinator presents the monthly performance summary for their categories at the planning meeting.\n\nSystems\n- ERP purchasing, inventory and batch enquiry modules; purchase order approval workflow; supplier master.\n- Warehouse management system for receipt, put-away and dispatch; batch and expiry capture at receipt.\n- Customer service ticketing system, where every backorder answer is recorded against the customer query.\n- Excel for the daily backorder file and the fortnightly short-dated review; Power BI for the monthly performance summary.\n- Recall register and quarantine log, kept as controlled records.\n\nFirst three months\n- Week one: site induction, quality induction, shadow the other two coordinators.\n- Week two to four: take ownership of one category with review, learn the recall procedure and the quarantine process.\n- Month two: own the full portfolio, run the daily backorder review and the fortnightly short-dated review.\n- Month three: complete the item master audit, propose one improvement to the ordering rules, and present the monthly summary for the portfolio.\n\nSelection process\n- A 30 minute interview with the Planning Supervisor and the category manager for the portfolio.\n- A short written exercise: given a stock report and a supplier notice, decide what to order and what to tell customer service.\n- Two reference checks and a national police check. A working with children check is required for aged care site access.\n- Northline welcomes applications from people returning to work, and can discuss part-time hours for the right candidate.\n\nCategories and customer context\n- Wound care: dressings, tapes, cleansing solutions. High line count, low value per line, frequent small orders from clinics.\n- Continence: pads, pants and bedding protection. Pallet-heavy, with strict storage rules and a small number of very large customers.\n- Procedure packs: single-use sets assembled by the supplier. Long lead times, and a substitute is almost never acceptable because the pack is specified by the clinician.\n- Diagnostic consumables: swabs, specimen containers and rapid tests. Dating rules are tighter and batch traceability is critical.\n- Aged care customers order on a weekly cycle and are sensitive to short deliveries; clinics order less often but expect next-day delivery when they do.\n\nCommon problems and how we handle them\n- Supplier ships short without notice: record the confirmed quantity, hold the line, tell customer service, and check whether an approved alternative is in stock.\n- Forecast spike after a customer contract starts: check the contract volume, speak to the category manager, and raise the reorder point for the contract lines only.\n- Item set up with the wrong unit of measure: raise a correction request with evidence, check open purchase orders, and confirm with the supplier that the next receipt will match.\n- Late inbound holding up a customer order: split the consignment where the freight rule allows, and record the split so the cost is visible.\n- Short-dated stock discovered after a packaging change: stop ordering the old pack, agree a transfer or return with the category manager, and update the item master.\n- Recall: follow the procedure, do not improvise, and record every step with a time.\n\nWhat good looks like\n- No customer learns about a delay from the delivery driver.\n- The backorder list is current before customer service opens.\n- Batch and expiry data on every receipt is correct the first time.\n- Every substitution is documented and approved.\n- The monthly summary explains the numbers rather than just listing them.",
+    "resumeNotes": "Daniel Okafor\nCraigieburn VIC 3064 | daniel.okafor@example.com\n\nPROFILE\nSupply chain coordinator with four years in healthcare distribution. Runs purchase orders for three product categories, manages backorders and substitutions, and keeps batch and expiry records accurate. Comfortable with ERP purchasing, supplier follow-up and recall procedures.\n\nEXPERIENCE\nSupply Chain Coordinator, Meridian Health Distribution, Tullamarine VIC - June 2022 to present\n- Places weekly purchase orders for wound care, continence and procedure packs, about 180 orders a quarter across 22 suppliers.\n- Manages backorders for the portfolio: records confirmed dates, checks approved alternatives and gives customer service a written answer within one business day.\n- Reviews short-dated stock every fortnight and proposes transfers between the three warehouses; reduced write-offs on the continence range by 18 percent in the first year.\n- Maintains item master fields for 1,100 items, including unit of measure, order multiple, lead time and storage condition.\n- Actioned two supplier recalls in 2024 using the recall procedure: quarantined 14 cartons, notified 9 customers and recorded the outcome within the same day.\n\nPurchasing Assistant, Meridian Health Distribution, Tullamarine VIC - January 2020 to June 2022\n- Raised purchase orders for diagnostic consumables and matched invoices to receipts for the purchasing officer.\n- Followed late deliveries with suppliers and updated the expected date in the ERP so customer service could see the change.\n- Helped test the ERP upgrade in 2021, checking purchase order, receipt and batch fields before go-live.\n- Kept the daily backorder file for the customer service team during a supplier shutdown in 2021, updating confirmed dates twice a day.\n\nAWARDS AND TRAINING\n- Meridian Health Distribution internal award for accuracy, 2023.\n- Manual handling and cold chain awareness training, refreshed 2024.\n\nEDUCATION\nDiploma of Logistics, Kangan Institute, 2021\n\nSKILLS\nERP purchasing and inventory modules, Excel including pivot tables and VLOOKUP, backorder reporting, batch and expiry control, supplier follow-up, recall documentation.\n\nCERTIFICATIONS\nCertificate III in Supply Chain Operations, 2019\n\nPROJECT DETAIL\nShort-dated stock reduction, Meridian Health Distribution, 2023\n- Built a fortnightly short-dated report from the ERP batch enquiry, showing batch, expiry, site and quantity.\n- Found that most write-offs on the continence range came from ordering full pallets for low-volume items, which left the last few cartons to expire on the shelf.\n- Proposed splitting two suppliers' order multiples into half pallets where the supplier allowed it, and transferring slow stock to the site with the highest use.\n- Result: write-offs on the continence range fell by 18 percent in the first year, and the number of short-dated cartons fell from 210 to 96 in the same period.\n\nRecall response, Meridian Health Distribution, 2024\n- Received a supplier notice for a wound dressing batch with a packaging defect.\n- Used the ERP batch enquiry to find every customer receipt for the batch, quarantined 14 cartons within two hours and notified 9 customers the same day.\n- Reconciled the affected quantity against receipts and returns within four business days and recorded the outcome in the recall register.\n- Wrote a short note afterwards on what slowed the response down, which led to adding the customer contact list to the recall folder.\n\nERP upgrade testing, Meridian Health Distribution, 2021\n- Tested purchase order creation, receipt with batch and expiry, and stock adjustment for the purchasing module.\n- Found that the receipt screen accepted a date in the wrong format, which would have produced incorrect expiry data; the issue was fixed before go-live.\n- Wrote a one-page test summary that the purchasing officer used for the retest.\n\nEARLIER ROLES\nWarehouse Storeperson, Meridian Health Distribution, Tullamarine VIC - March 2019 to January 2020\n- Picked and packed customer orders, including cold room items, and checked batch numbers against the picking slip.\n- Performed weekly cycle counts in the bulk aisles and reported variances to the supervisor.\n- Learned the warehouse management system from the floor, which helped later when testing the ERP upgrade.\n\nCustomer Service Assistant, Brightline Insurance, Melbourne VIC - November 2017 to February 2019\n- Handled inbound calls about claims and policy documents and wrote clear follow-up emails.\n- This is where I learned to give a customer a specific date instead of a general answer.\n\nSYSTEMS AND TOOLS DETAIL\n- ERP: purchase order creation, approval workflow, receipt enquiry, batch enquiry, item master, supplier master. Daily user for four years.\n- Warehouse management system: receipt, put-away, pick and dispatch enquiries; batch and expiry capture.\n- Customer service ticketing: adds a written backorder update to each customer query.\n- Excel: pivot tables, VLOOKUP, IF and COUNTIF formulas, simple dashboards for the daily backorder file.\n- Power BI: monthly performance summary with delivery on time, backorder count and write-off value.\n- Shared mailbox: keeps supplier confirmations filed by supplier and month.\n\nTRAINING AND CERTIFICATIONS\n- Certificate III in Supply Chain Operations, 2019.\n- Diploma of Logistics, Kangan Institute, 2021.\n- Medical device quality awareness training, 2022 and refreshed 2024.\n- Recall and withdrawal procedure training, 2023.\n- Manual handling and cold chain awareness training, refreshed 2024.\n- Excel intermediate course, 2022 (16 hours).\n\nEDUCATION DETAIL\nDiploma of Logistics, Kangan Institute, completed 2021.\n- Subjects included inventory management, purchasing, warehouse operations and transport planning.\n- Assessment project compared reorder point methods for a simulated medical consumables range.\n\nHOW I WORK\n- Writes every supplier commitment down with a date and a name; an undated promise is not a plan.\n- Checks the unit of measure and order multiple before placing an order, because a mismatch at receipt takes longer to fix than the order takes to place.\n- Tells customer service what is confirmed and what is still uncertain, in separate sentences, so the customer is not given a promise the supplier has not made.\n- Keeps the recall folder current, because the procedure only works if the contact list and the batch data are ready before the notice arrives.\n\nREFERENCES\nAvailable on request: Planning Supervisor and Purchasing Officer at Meridian Health Distribution.\n\nSUPPLIER DETAIL\n- Works with 22 suppliers across three categories. The four largest are a wound care manufacturer, two continence suppliers and a procedure pack assembler.\n- Keeps a one-page note for each large supplier: order days, lead time, minimum order quantity, order multiple, pallet configuration, freight threshold and the name of the person who confirms orders.\n- Confirms delivery dates by email for every order above 5,000 dollars, and records the confirmation in the ERP note field.\n- Tracks supplier delivery performance by line and by month; shares the result with the category manager before the quarterly review.\n- Raises a supplier non-conformance when a delivery arrives short, late or with the wrong batch documentation, and follows it until the supplier responds.\n\nDATA AND RECORD KEEPING\n- Maintains the daily backorder file with customer, item, ordered quantity, confirmed quantity, confirmed date and the action taken.\n- Checks the batch and expiry fields on every receipt and corrects errors with the warehouse team the same day.\n- Keeps the short-dated report and the transfer decisions together so the monthly write-off number can be explained.\n- Files supplier confirmations by supplier and month; the recall procedure relies on being able to find a delivery quickly.\n- Reviews the item master for the portfolio quarterly: unit of measure, order multiple, lead time, storage condition and approved alternative.\n\nWHAT I WOULD BRING TO THIS ROLE\n- A routine for the purchase order cycle that starts with the stock report and the open order list, not with the supplier email.\n- Experience with batch-controlled stock and recall procedures, including what to do in the first two hours.\n- A written backorder habit that gives customer service a specific date and a clear next step.\n- Willingness to learn the product categories properly, because a coordinator who does not understand the clinical use will make the wrong call on a substitute."
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "strong",
+   "question": "how do you run the weekly replenishment cycle from monday to friday",
+   "transcript": "monday i close out the exception log and build the service review pack tuesday i do the cycle count and release the first half of the orders wednesday i release the rest and send capacity notes for anything over forty pallets thursday is the urgent cycle and short landed reconciliation and friday i review the forecast exceptions and check the safety stock for three to five lines at harlow i owned the weekly cycle for a hundred and eighty stores so the order of those steps matters because the data check has to come before the order release",
+   "earlier": [],
+   "metrics": {
+    "speechStartSeconds": 0.4,
+    "wordsPerMinute": 128,
+    "averagePauseSeconds": 0.6,
+    "longPauses": [
+     {
+      "afterWord": "wednesday",
+      "seconds": 1.7
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "reconciliation",
+      "confidence": 0.42
+     }
+    ],
+    "averageConfidence": 0.86
+   },
+   "hasNext": false
+  },
+  {
+   "id": 2,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "strong",
+   "question": "how do you decide whether a stockout is a forecast problem or a supplier problem",
+   "transcript": "i check the three inputs in order first the forecast against the last four weeks of store demand then the inbound receipt file and then the item master if the forecast was close and the delivery was late it is a supplier issue if the forecast missed by more than fifteen percent it is a forecast issue and i log it with that reason code i rebuilt safety stock for a hundred and forty slow moving lines and stockouts fell from forty one a month to nine a month so i have seen both causes on the same range",
+   "earlier": [
+    {
+     "question": "walk me through how you run the weekly replenishment cycle",
+     "transcript": "so i start monday with the service review pack i check what missed over the weekend and why then i look at the stock report for the lines below safety stock before i touch any order"
+    },
+    {
+     "question": "tell me about a time you found the cause of a service failure",
+     "transcript": "yeah there was a dairy supplier that missed three deliveries in one week so i built a daily stock position by store cluster and found forty four stores at risk within two days"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.5,
+    "wordsPerMinute": 132,
+    "averagePauseSeconds": 0.5,
+    "longPauses": [],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.91
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 3,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "strong",
+   "question": "tell me how you handle a backorder when the supplier cannot ship in full",
+   "transcript": "i record the confirmed quantity and the confirmed date in the erp note field then i check the approved product list for an alternative and if the clinical specification is the same i offer it to customer service with the batch and expiry of the stock we have i never change the specification myself that is the category manager decision i give customer service one written answer within one business day and i put the action in the daily backorder file so the next person can see what was promised",
+   "earlier": [
+    {
+     "question": "what does your daily routine look like",
+     "transcript": "i update the backorder and late delivery list before nine for customer service then i work the open purchase orders"
+    },
+    {
+     "question": "how do you keep the item master accurate",
+     "transcript": "i check unit of measure and order multiple before every order and i audit the portfolio quarterly"
+    },
+    {
+     "question": "describe a recall you handled",
+     "transcript": "a wound dressing batch with a packaging defect i quarantined fourteen cartons within two hours and notified nine customers the same day"
+    },
+    {
+     "question": "how do you work with the warehouse",
+     "transcript": "i correct batch and expiry errors with the warehouse team the same day"
+    },
+    {
+     "question": "what do you do when a delivery is short landed",
+     "transcript": "i raise a discrepancy note and follow it with the transport team until the quantity is settled"
+    }
+   ],
+   "metrics": null,
+   "hasNext": true
+  },
+  {
+   "id": 4,
+   "pair": "pair-a",
+   "length": "longest",
+   "tier": "strong",
+   "question": "a supplier tells you they cannot deliver next week what do you do in the first hour",
+   "transcript": "i get the confirmed quantity and date in writing then i check which stores are exposed using days of cover not total stock because total stock hides the problem in the wrong cluster after that i have three options expedite a part load transfer from another site or accept a short delivery and i cost each one against the freight rule if an order is over forty pallets i also need a capacity note for the dandenong dock so i check the dock calendar before i promise anything the last time this happened with dairy i kept ninety six percent of stores inside their delivery window by transferring eighteen pallets from two sites",
+   "earlier": [
+    {
+     "question": "what does the weekly service review look like",
+     "transcript": "monday morning we go through fill rate by store cluster and the exception reasons from the previous week"
+    },
+    {
+     "question": "how do you set safety stock",
+     "transcript": "as days of cover against the forecast with a separate rule for promotions and new lines"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.6,
+    "wordsPerMinute": 121,
+    "averagePauseSeconds": 0.7,
+    "longPauses": [
+     {
+      "afterWord": "exposed",
+      "seconds": 2.1
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "expedite",
+      "confidence": 0.38
+     },
+     {
+      "word": "cluster",
+      "confidence": 0.47
+     }
+    ],
+    "averageConfidence": 0.79
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 5,
+   "pair": "pair-b",
+   "length": "longest",
+   "tier": "strong",
+   "question": "what would you do in your first month here",
+   "transcript": "week one i would do the site and quality induction and shadow the other two coordinators week two to four i would take one category with review and learn the recall and quarantine procedure properly because that is not something you improvise in month two i would own the full portfolio and run the daily backorder review and the fortnightly short dated review and by month three i would have completed the item master audit for the portfolio and proposed one change to the ordering rules in my last role the equivalent audit found two suppliers whose order multiple did not match the new carton configuration which would have over ordered by twenty percent",
+   "earlier": [],
+   "metrics": {
+    "speechStartSeconds": 0.3,
+    "wordsPerMinute": 118,
+    "averagePauseSeconds": 0.8,
+    "longPauses": [
+     {
+      "afterWord": "properly",
+      "seconds": 1.9
+     }
+    ],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.88
+   },
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 6,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "strong",
+   "question": "how do you keep stock accuracy under control",
+   "transcript": "we count tuesday and thursday on a rotating sample and anything above one and a half percent of the counted quantity gets investigated the same week i sort the variances by aisle shift and reason code because the pattern tells you more than the number last time i did that review sixty one percent of the unexplained variances came from three aisles where put away was done without scanning the location label we did a four week refresher with the supervisor and unexplained variances went from twenty two a quarter to six a quarter",
+   "earlier": [
+    {
+     "question": "how do you use the exception log",
+     "transcript": "every exception gets a reason code the action and an owner so the monday review has evidence behind it"
+    },
+    {
+     "question": "what do you do when a count variance is small",
+     "transcript": "i still record it if it is above the threshold and i look at whether the same item keeps coming up"
+    },
+    {
+     "question": "how do you work with the transport allocator",
+     "transcript": "we check short landed deliveries together and i log the outcome against the delivery"
+    },
+    {
+     "question": "what systems do you use",
+     "transcript": "the erp replenishment module excel for the weekly reconciliation and power bi for the service dashboard"
+    },
+    {
+     "question": "how do you explain a stock decision to stores",
+     "transcript": "what happened what it means for them and what is being done now in that order"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.45,
+    "wordsPerMinute": 126,
+    "averagePauseSeconds": 0.55,
+    "longPauses": [],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.9
+   },
+   "hasNext": true
+  },
+  {
+   "id": 7,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "strong",
+   "question": "how would you make sure a new item is set up correctly",
+   "transcript": "the item only gets created after the category manager approves the supplier the price and the documentation so i start from the approval then i check the unit of measure the order multiple and the storage condition against the supplier paperwork after that i walk the first purchase order through with the warehouse so the receipt matches the batch and expiry captured at goods in i found a packaging change on a detergent line once where the carton went from ten units to twelve and if nobody had checked the order multiple we would have over ordered by twenty percent",
+   "earlier": [],
+   "metrics": null,
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 8,
+   "pair": "pair-a",
+   "length": "longest",
+   "tier": "strong",
+   "question": "tell me about an improvement you made and how you measured it",
+   "transcript": "the safety stock rebuild is the clearest one i pulled twelve months of store demand for a hundred and forty lines that sold fewer than two cases a week and grouped them by demand pattern instead of category thirty eight of those lines were set to a fixed order multiple that was double their monthly demand which caused overstock and hid the risk we moved them to a cover based rule with a lower minimum order quantity tested it for eight weeks in a simulated order run before switching it on stockouts went from forty one a month to nine a month and the stock value on the same lines dropped by eleven percent i documented the rule and trained the two planners who cover the range",
+   "earlier": [
+    {
+     "question": "what was the hardest part of that project",
+     "transcript": "convincing the category team that a lower order quantity would not cause more stockouts"
+    },
+    {
+     "question": "how did you test it before go live",
+     "transcript": "eight weeks of simulated order runs against the real demand history"
+    },
+    {
+     "question": "who else was involved",
+     "transcript": "the demand analyst and the two planners who cover leave"
+    },
+    {
+     "question": "what would you do differently",
+     "transcript": "i would have brought the supplier into the conversation earlier because one order multiple change needed their agreement"
+    },
+    {
+     "question": "how did you document it",
+     "transcript": "a one page rule sheet plus a walkthrough for the planners"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.7,
+    "wordsPerMinute": 115,
+    "averagePauseSeconds": 0.9,
+    "longPauses": [
+     {
+      "afterWord": "category",
+      "seconds": 2.4
+     },
+     {
+      "afterWord": "demand",
+      "seconds": 1.6
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "simulated",
+      "confidence": 0.44
+     }
+    ],
+    "averageConfidence": 0.81
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 9,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "strong",
+   "question": "how do you write a backorder update for customer service",
+   "transcript": "i separate what is confirmed from what is not so the first sentence is the confirmed quantity and date from the supplier and the second is the action i am taking if we do not have a confirmed date i say that rather than giving a general answer i also add the alternative if one is approved and in stock and i put the same note in the ticket so the next person does not have to call the supplier again",
+   "earlier": [
+    {
+     "question": "what does a normal tuesday look like in your current role",
+     "transcript": "tuesday i check the backorder list before nine then i work the open purchase orders and confirm dates with the four big suppliers"
+    },
+    {
+     "question": "how do you handle short dated stock",
+     "transcript": "every fortnight i run the batch enquiry report and then i either transfer the stock to the site with the highest use or propose a return within the rules"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.55,
+    "wordsPerMinute": 134,
+    "averagePauseSeconds": 0.45,
+    "longPauses": [],
+    "lowConfidenceWords": [
+     {
+      "word": "confirmed",
+      "confidence": 0.48
+     }
+    ],
+    "averageConfidence": 0.87
+   },
+   "hasNext": false
+  },
+  {
+   "id": 10,
+   "pair": "pair-b",
+   "length": "longest",
+   "tier": "strong",
+   "question": "a supplier recall notice arrives at four in the afternoon what happens next",
+   "transcript": "i follow the procedure and i write the time down for each step first i identify the affected batch in the erp batch enquiry and quarantine the stock that is on site within two hours then i find every customer receipt for that batch and notify them within one business day after that i reconcile the affected quantity against receipts and returns within five business days and record the outcome in the recall register when i did this in twenty twenty four the batch was a wound dressing with a packaging defect i quarantined fourteen cartons and notified nine customers the same day the recount afterwards showed that our contact list was out of date so i added it to the recall folder",
+   "earlier": [],
+   "metrics": {
+    "speechStartSeconds": 0.35,
+    "wordsPerMinute": 112,
+    "averagePauseSeconds": 1.0,
+    "longPauses": [
+     {
+      "afterWord": "step",
+      "seconds": 2.6
+     }
+    ],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.83
+   },
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 11,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "how do you work out why a line keeps going below safety stock",
+   "transcript": "usually i look at the stock report and then i check if the supplier was late and if the forecast changed it depends on the line sometimes it is the promotion sometimes it is a data problem i had a few lines where the lead time in the item master was wrong so it kept ordering late after we fixed the lead time it was better i try to write the reason in the log but i am not always consistent with the codes",
+   "earlier": [
+    {
+     "question": "walk me through how you run the weekly replenishment cycle",
+     "transcript": "so i start monday with the service review pack i check what missed over the weekend and why then i look at the stock report for the lines below safety stock before i touch any order"
+    },
+    {
+     "question": "tell me about a time you found the cause of a service failure",
+     "transcript": "yeah there was a dairy supplier that missed three deliveries in one week so i built a daily stock position by store cluster and found forty four stores at risk within two days"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.9,
+    "wordsPerMinute": 104,
+    "averagePauseSeconds": 0.8,
+    "longPauses": [
+     {
+      "afterWord": "changed",
+      "seconds": 1.8
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "consistent",
+      "confidence": 0.41
+     }
+    ],
+    "averageConfidence": 0.76
+   },
+   "hasNext": true
+  },
+  {
+   "id": 12,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "how would you decide between holding a backorder and offering an alternative",
+   "transcript": "if the supplier gives a confirmed date soon i would hold it and tell customer service the date if it is a long wait i would look at the alternatives on the approved list but i would need the category manager to confirm if it is clinically the same because i do not want to make that call myself i think that is the safe way to do it",
+   "earlier": [
+    {
+     "question": "what does a normal tuesday look like in your current role",
+     "transcript": "tuesday i check the backorder list before nine then i work the open purchase orders and confirm dates with the four big suppliers"
+    },
+    {
+     "question": "how do you handle short dated stock",
+     "transcript": "every fortnight i run the batch enquiry report and then i either transfer the stock to the site with the highest use or propose a return within the rules"
+    }
+   ],
+   "metrics": null,
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 13,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "what do you do in the first ten minutes of your day",
+   "transcript": "i check the emails from suppliers and the overnight receipts then i look at the stock report for anything urgent i used to do the exception log first but now i do the report first because the planners need it early it is not very structured in the morning to be honest it depends what came in overnight",
+   "earlier": [
+    {
+     "question": "how do you plan the week",
+     "transcript": "monday is the review and the rest of the week is the order cycle"
+    },
+    {
+     "question": "how do you handle leave cover",
+     "transcript": "i write a handover note on friday so the other planner can pick up the open items"
+    },
+    {
+     "question": "what do you do when two things are urgent",
+     "transcript": "i ask the supervisor which one to do first"
+    },
+    {
+     "question": "how do you keep suppliers informed",
+     "transcript": "i send a weekly email with the open orders"
+    },
+    {
+     "question": "what did you change after a mistake",
+     "transcript": "i started checking the item master before the order release"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 1.1,
+    "wordsPerMinute": 96,
+    "averagePauseSeconds": 1.2,
+    "longPauses": [
+     {
+      "afterWord": "urgent",
+      "seconds": 2.2
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "overnight",
+      "confidence": 0.36
+     }
+    ],
+    "averageConfidence": 0.68
+   },
+   "hasNext": false
+  },
+  {
+   "id": 14,
+   "pair": "pair-b",
+   "length": "longest",
+   "tier": "mid",
+   "question": "how do you handle a supplier who is consistently late",
+   "transcript": "first i check if the lead time in the system matches what is really happening because sometimes the lead time is just wrong and then i talk to the supplier about the deliveries i keep a record of the late ones and i share it with the category manager in the monthly review if it keeps going i would raise a non conformance and ask for an improvement plan i have not done a formal one myself but i have seen the process and i helped collect the delivery data for it",
+   "earlier": [
+    {
+     "question": "how do you confirm delivery dates",
+     "transcript": "by email for the big orders and i put the confirmation in the erp note"
+    },
+    {
+     "question": "what happens when the confirmation changes",
+     "transcript": "i update the date and tell customer service the same day"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.8,
+    "wordsPerMinute": 108,
+    "averagePauseSeconds": 0.9,
+    "longPauses": [
+     {
+      "afterWord": "happening",
+      "seconds": 1.9
+     }
+    ],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.79
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 15,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "how do you keep the short dated report under control",
+   "transcript": "every fortnight i print the report from the batch enquiry and sort it by expiry i look at the big quantities first and then i decide if a transfer makes sense or if we should stop ordering the item for a while sometimes i ask the category manager for a return but the suppliers only accept some items so it is not always possible last year the write offs went down but i cannot remember the exact number",
+   "earlier": [
+    {
+     "question": "what does your current portfolio include",
+     "transcript": "wound care continence and procedure packs"
+    },
+    {
+     "question": "how many suppliers do you deal with",
+     "transcript": "about twenty two"
+    },
+    {
+     "question": "how do you record a transfer",
+     "transcript": "in the erp with the reason"
+    },
+    {
+     "question": "who approves a return",
+     "transcript": "the category manager"
+    },
+    {
+     "question": "how often do you review expiry",
+     "transcript": "every two weeks"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.65,
+    "wordsPerMinute": 112,
+    "averagePauseSeconds": 0.7,
+    "longPauses": [],
+    "lowConfidenceWords": [
+     {
+      "word": "quantities",
+      "confidence": 0.45
+     }
+    ],
+    "averageConfidence": 0.82
+   },
+   "hasNext": true
+  },
+  {
+   "id": 16,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "what would you do if you found a big count variance on a fast moving line",
+   "transcript": "i would recount it first with someone else and if it is still wrong i would look at the transactions for that aisle and that shift because it is usually a scanning problem or a put away problem i would tell the supervisor the same day and hold the stock adjustment until we know the reason i am not sure how long the investigation takes here but at my last place it was about a week",
+   "earlier": [],
+   "metrics": null,
+   "hasNext": true
+  },
+  {
+   "id": 17,
+   "pair": "pair-a",
+   "length": "longest",
+   "tier": "mid",
+   "question": "tell me about a time you had to explain a stock decision to someone outside planning",
+   "transcript": "there was a week where a supplier was late and i had to explain to customer service why some stores would get a short delivery i showed them the days of cover by cluster and the delivery plan for the week and i said which stores were at risk they were not happy but at least they understood it afterwards i wrote a short note for the next time so the explanation did not start from zero i think i could have spoken to them earlier in the week though",
+   "earlier": [],
+   "metrics": {
+    "speechStartSeconds": 0.5,
+    "wordsPerMinute": 117,
+    "averagePauseSeconds": 0.75,
+    "longPauses": [],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.84
+   },
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 18,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "what is the difference between safety stock and a reorder point in your work",
+   "transcript": "safety stock is the buffer we keep so we do not go out of stock if demand or supply moves and the reorder point is when the system tells us to order it includes the lead time i set both of them but i mostly follow the system suggestion and change it when i see a problem in the review last month i changed a few of them but i did not document all of the changes",
+   "earlier": [
+    {
+     "question": "how do you use the demand forecast",
+     "transcript": "i compare it with the last four weeks and i flag anything above fifteen percent error"
+    },
+    {
+     "question": "what do you do with promotional lines",
+     "transcript": "i set a separate rule for the promotion period"
+    },
+    {
+     "question": "how do you review slow moving lines",
+     "transcript": "i look at them in the monthly review not every week"
+    },
+    {
+     "question": "what data do you check first",
+     "transcript": "the receipt file because a late inbound explains a lot"
+    },
+    {
+     "question": "how do you know a parameter change worked",
+     "transcript": "i look at the service level for those lines over the next two months"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.9,
+    "wordsPerMinute": 101,
+    "averagePauseSeconds": 1.0,
+    "longPauses": [],
+    "lowConfidenceWords": [
+     {
+      "word": "reorder",
+      "confidence": 0.49
+     }
+    ],
+    "averageConfidence": 0.74
+   },
+   "hasNext": true
+  },
+  {
+   "id": 19,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "mid",
+   "question": "how do you check batch and expiry data at receipt",
+   "transcript": "the warehouse scans the batch and expiry at goods in and i check the enquiry screen for anything that looks wrong normally it is the date format or the batch being typed with a letter missing i fix it with the warehouse team the same day if i see it but sometimes i only see it at the short dated review which is too late i would like to check it every day but there is not always time",
+   "earlier": [],
+   "metrics": {
+    "speechStartSeconds": 0.75,
+    "wordsPerMinute": 106,
+    "averagePauseSeconds": 0.85,
+    "longPauses": [
+     {
+      "afterWord": "wrong",
+      "seconds": 2.0
+     }
+    ],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.8
+   },
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 20,
+   "pair": "pair-b",
+   "length": "longest",
+   "tier": "mid",
+   "question": "how would you improve the ordering rules for a category you have never worked on",
+   "transcript": "i would start by reading the last three months of orders and stockouts and talk to the coordinator who owns the category because there is always a reason a rule looks strange after that i would check the lead time and the supplier terms against what is really happening and then i would test one change on a small group of lines before changing the whole category i think the biggest risk is changing too many parameters at once because then you cannot tell what worked",
+   "earlier": [
+    {
+     "question": "how do you prioritise your work",
+     "transcript": "by service risk first and then by the order cycle deadline"
+    },
+    {
+     "question": "what do you do when the erp suggestion looks wrong",
+     "transcript": "i check the item master and the demand history before i override it"
+    },
+    {
+     "question": "how do you record an override",
+     "transcript": "in the note field with the reason"
+    },
+    {
+     "question": "how do you work with a new supplier",
+     "transcript": "i ask for their order days lead time and minimum order quantity in writing"
+    },
+    {
+     "question": "what training would you want here",
+     "transcript": "the erp and the quality requirements for medical devices"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 0.6,
+    "wordsPerMinute": 110,
+    "averagePauseSeconds": 0.8,
+    "longPauses": [],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.78
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 21,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "tell me about your experience with replenishment and purchasing",
+   "transcript": "yes i have done replenishment for many years i know the system very well and i am a fast learner i did the ordering every week and i fixed many problems the team was happy with my work i think i can do this job good because i am hard working and i like supply chain",
+   "earlier": [
+    {
+     "question": "what does a normal tuesday look like in your current role",
+     "transcript": "tuesday i check the backorder list before nine then i work the open purchase orders and confirm dates with the four big suppliers"
+    },
+    {
+     "question": "how do you confirm a delivery date",
+     "transcript": "i call them or send an email"
+    }
+   ],
+   "metrics": null,
+   "hasNext": false
+  },
+  {
+   "id": 22,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "how do you handle a substitution request from customer service",
+   "transcript": "i just give them the other one if we have stock because they need to send something it is usually fine if the product is close enough i do not always check the approved list because the customer service team knows what the clinic wants",
+   "earlier": [
+    {
+     "question": "what does a normal tuesday look like in your current role",
+     "transcript": "tuesday i check the backorder list before nine then i work the open purchase orders and confirm dates with the four big suppliers"
+    },
+    {
+     "question": "how do you handle short dated stock",
+     "transcript": "every fortnight i run the batch enquiry report and then i either transfer the stock to the site with the highest use or propose a return within the rules"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 1.4,
+    "wordsPerMinute": 92,
+    "averagePauseSeconds": 1.5,
+    "longPauses": [
+     {
+      "afterWord": "stock",
+      "seconds": 2.9
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "approved",
+      "confidence": 0.31
+     },
+     {
+      "word": "substitution",
+      "confidence": 0.28
+     }
+    ],
+    "averageConfidence": 0.58
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 23,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "what do you do when the forecast is wrong",
+   "transcript": "i tell the planner to fix the forecast and then i order more stock so we do not run out i do not really check why it was wrong because the demand team owns the forecast",
+   "earlier": [
+    {
+     "question": "walk me through how you run the weekly replenishment cycle",
+     "transcript": "so i start monday with the service review pack i check what missed over the weekend and why then i look at the stock report for the lines below safety stock before i touch any order"
+    },
+    {
+     "question": "tell me about a time you found the cause of a service failure",
+     "transcript": "yeah there was a dairy supplier that missed three deliveries in one week so i built a daily stock position by store cluster and found forty four stores at risk within two days"
+    }
+   ],
+   "metrics": null,
+   "hasNext": true
+  },
+  {
+   "id": 24,
+   "pair": "pair-a",
+   "length": "longest",
+   "tier": "weak",
+   "question": "how would you improve service to stores in your first year",
+   "transcript": "i would work very hard and talk to the stores every day and make sure they get the stock they need i think communication is the key and also the system should be better i would increase the service level to ninety nine point nine percent by ordering more stock every week and i would fix everything in three months because i am quick",
+   "earlier": [
+    {
+     "question": "what do you know about cold chain",
+     "transcript": "it is cold i have not worked with it but i can learn"
+    },
+    {
+     "question": "how do you run a count",
+     "transcript": "i count the stock and tell the supervisor"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 1.6,
+    "wordsPerMinute": 88,
+    "averagePauseSeconds": 1.8,
+    "longPauses": [
+     {
+      "afterWord": "need",
+      "seconds": 3.4
+     }
+    ],
+    "lowConfidenceWords": [
+     {
+      "word": "communication",
+      "confidence": 0.29
+     },
+     {
+      "word": "everything",
+      "confidence": 0.33
+     }
+    ],
+    "averageConfidence": 0.51
+   },
+   "hasNext": false,
+   "costStudy": true
+  },
+  {
+   "id": 25,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "describe how you would raise a purchase order here",
+   "transcript": "i open the system and put the numbers in and send it to the supplier it is not complicated i do it fast so the stock comes and then i wait for the delivery i do not usually check the order multiple because the system remembers it",
+   "earlier": [
+    {
+     "question": "what does a normal tuesday look like in your current role",
+     "transcript": "tuesday i check the backorder list before nine then i work the open purchase orders and confirm dates with the four big suppliers"
+    },
+    {
+     "question": "how do you handle short dated stock",
+     "transcript": "every fortnight i run the batch enquiry report and then i either transfer the stock to the site with the highest use or propose a return within the rules"
+    },
+    {
+     "question": "how do you confirm a delivery date",
+     "transcript": "i call them or send an email"
+    },
+    {
+     "question": "what report do you use every day",
+     "transcript": "the stock report"
+    },
+    {
+     "question": "how do you record a problem",
+     "transcript": "i tell my supervisor"
+    }
+   ],
+   "metrics": null,
+   "hasNext": true
+  },
+  {
+   "id": 26,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "what do you do about a short landed delivery",
+   "transcript": "i email the transport company and i ask them where is the rest of it and then i adjust the stock in the system so it matches sometimes i do not log it because it is faster to just fix the number",
+   "earlier": [
+    {
+     "question": "how do you use the exception log",
+     "transcript": "i write in it sometimes when there is time"
+    },
+    {
+     "question": "how do you set safety stock",
+     "transcript": "the system does it"
+    },
+    {
+     "question": "how do you work with the warehouse",
+     "transcript": "we talk in the morning"
+    },
+    {
+     "question": "what is your experience with cycle counts",
+     "transcript": "we did counts on tuesday"
+    },
+    {
+     "question": "how do you explain a decision to a customer",
+     "transcript": "i tell them what happened"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 1.2,
+    "wordsPerMinute": 95,
+    "averagePauseSeconds": 1.3,
+    "longPauses": [],
+    "lowConfidenceWords": [
+     {
+      "word": "adjust",
+      "confidence": 0.4
+     }
+    ],
+    "averageConfidence": 0.63
+   },
+   "hasNext": false
+  },
+  {
+   "id": 27,
+   "pair": "pair-a",
+   "length": "longest",
+   "tier": "weak",
+   "question": "a supplier changes their lead time without telling you what do you do",
+   "transcript": "i would be angry because that is not professional and i would call them and tell them they have to keep the same lead time i would not change the system because the lead time is fixed by the contract and if we run out it is the supplier fault i do not need to check the item master because the planner set it up",
+   "earlier": [
+    {
+     "question": "how do you check the item master",
+     "transcript": "i look at it when there is a problem"
+    },
+    {
+     "question": "how do you handle a late inbound",
+     "transcript": "i wait for it"
+    },
+    {
+     "question": "what do you do when two orders arrive together",
+     "transcript": "i put them away later"
+    },
+    {
+     "question": "how do you plan leave cover",
+     "transcript": "i do not take leave in the peak"
+    },
+    {
+     "question": "how do you measure your work",
+     "transcript": "my manager tells me"
+    }
+   ],
+   "metrics": {
+    "speechStartSeconds": 1.5,
+    "wordsPerMinute": 90,
+    "averagePauseSeconds": 1.6,
+    "longPauses": [
+     {
+      "afterWord": "professional",
+      "seconds": 3.1
+     }
+    ],
+    "lowConfidenceWords": [],
+    "averageConfidence": 0.55
+   },
+   "hasNext": true,
+   "costStudy": true
+  },
+  {
+   "id": 28,
+   "pair": "pair-b",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "how do you keep track of open purchase orders",
+   "transcript": "i remember them mostly and i check the emails when the supplier sends something if there is a lot i write a list on paper but i do not use a report",
+   "earlier": [],
+   "metrics": null,
+   "hasNext": false
+  },
+  {
+   "id": 29,
+   "pair": "pair-a",
+   "length": "ordinary",
+   "tier": "weak",
+   "question": "why do you want this role",
+   "transcript": "because i need a job closer to my house and i like the company name it looks big and i think i can learn the system in two weeks i do not know much about cold chain but it sounds interesting",
+   "earlier": [],
+   "metrics": null,
+   "hasNext": false
+  },
+  {
+   "id": 30,
+   "pair": "pair-b",
+   "length": "longest",
+   "tier": "weak",
+   "question": "how would you stop short dated write offs in this business",
+   "transcript": "i would tell the warehouse to use the old stock first and i would stop buying so much i think the suppliers should take the stock back because it is their product and i would write off less than two percent like my last company did i do not remember exactly how we did it but the number was very good",
+   "earlier": [],
+   "metrics": null,
+   "hasNext": false,
+   "costStudy": true
+  }
+ ]
+}

@@ -41,10 +41,42 @@ enum EvalArguments {
         return value.split(separator: ",").map { String($0).trimmingCharacters(in: .whitespaces) }
     }
 
+    /// `--tasks wordCard,evaluate`; omitted means every task.
+    static var tasks: [EvalTask] {
+        guard let value = value(for: "--tasks") else { return EvalTask.allCases }
+        let wanted = Set(value.split(separator: ",").map { String($0).trimmingCharacters(in: .whitespaces) })
+        let tasks = EvalTask.allCases.filter { wanted.contains($0.rawValue) }
+        return tasks.isEmpty ? EvalTask.allCases : tasks
+    }
+
+    /// `--variants v1,v2,v3,v4`; omitted means no cost variants.
+    static var variants: [VariantKind] {
+        guard let value = value(for: "--variants") else { return [] }
+        let wanted = Set(value.split(separator: ",").map { String($0).trimmingCharacters(in: .whitespaces).lowercased() })
+        return VariantKind.allCases.filter { wanted.contains($0.rawValue) }
+    }
+
     static var options: EvalRunner.Options {
         EvalRunner.Options(modelsDirectory: modelsDirectory,
                            outputDirectory: outputDirectory,
-                           candidateIDs: candidateIDs)
+                           candidateIDs: candidateIDs,
+                           tasks: tasks,
+                           itemLimit: intValue(for: "--limit"),
+                           evaluateIDs: intList(for: "--evaluate-ids"),
+                           evaluateRuns: intValue(for: "--runs") ?? 2,
+                           variants: variants,
+                           variantLimit: intValue(for: "--variant-limit"),
+                           pipeline: CommandLine.arguments.contains("--pipeline"))
+    }
+
+    private static func intValue(for flag: String) -> Int? {
+        value(for: flag).flatMap(Int.init)
+    }
+
+    private static func intList(for flag: String) -> [Int]? {
+        guard let value = value(for: flag) else { return nil }
+        let ids = value.split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
+        return ids.isEmpty ? nil : ids
     }
 
     private static func value(for flag: String) -> String? {
@@ -56,6 +88,14 @@ enum EvalArguments {
     }
 }
 
+/// EN-1 moved the product prompts to English; the eval tool must not pick up a Chinese system
+/// language, because `L(...)` would then put Chinese button names inside the prompts.
+enum EvalRuntime {
+    static func forceEnglish() {
+        UserDefaults.standard.set("en", forKey: "appLanguage")
+    }
+}
+
 @main
 enum EvalMain {
     static func main() {
@@ -63,6 +103,7 @@ enum EvalMain {
             OnDeviceEvalApp.main()
             return
         }
+        EvalRuntime.forceEnglish()
         let runner = EvalRunner()
         let options = EvalArguments.options
         let finished = DispatchSemaphore(value: 0)
@@ -83,6 +124,10 @@ enum EvalMain {
 
 struct OnDeviceEvalApp: App {
     @StateObject private var runner = EvalRunner()
+
+    init() {
+        EvalRuntime.forceEnglish()
+    }
 
     var body: some Scene {
         WindowGroup {

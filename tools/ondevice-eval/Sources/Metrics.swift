@@ -51,3 +51,16 @@ enum Statistics {
         return sorted[lower] * (1 - weight) + sorted[upper] * weight
     }
 }
+
+extension Statistics {
+    static func mean(_ values: [Double]) -> Double? {
+        values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
+    }
+
+    /// Sample standard deviation (n-1); nil when there are fewer than two values.
+    static func standardDeviation(_ values: [Double]) -> Double? {
+        guard values.count > 1, let mean = mean(values) else { return nil }
+        let variance = values.reduce(0) { $0 + pow($1 - mean, 2) } / Double(values.count - 1)
+        return sqrt(variance)
+    }
+}

@@ -30,6 +30,9 @@ targets:
       - path: Sources
       - path: fixtures
         buildPhase: resources
+      # The product string catalogue, so `L(...)` resolves the English button names EN-1 uses.
+      - path: ../../Resources/Localizable.xcstrings
+        buildPhase: resources
       - path: ../../Models
       - path: ../../Services/AppSettings.swift
       - path: ../../Services/DocumentTextImporter.swift
@@ -61,6 +64,9 @@ targets:
       - path: Sources
       - path: fixtures
         buildPhase: resources
+      # The product string catalogue, so `L(...)` resolves the English button names EN-1 uses.
+      - path: ../../Resources/Localizable.xcstrings
+        buildPhase: resources
       - path: ../../Models
       - path: ../../Services/AppSettings.swift
       - path: ../../Services/DocumentTextImporter.swift
@@ -87,6 +93,23 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Support/iOS.entitlements
         TARGETED_DEVICE_FAMILY: '1'
         SWIFT_EMIT_LOC_STRINGS: NO
+  OnDeviceEvalTests-macOS:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      - path: fixtures
+        buildPhase: resources
+      - path: ../../Resources/Localizable.xcstrings
+        buildPhase: resources
+    dependencies:
+      - target: OnDeviceEval-macOS
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: OnDeviceEvalTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/OnDeviceEval.app/Contents/MacOS/OnDeviceEval"
+        BUNDLE_LOADER: "$(TEST_HOST)"
 schemes:
   OnDeviceEval-macOS:
     build:
@@ -94,6 +117,8 @@ schemes:
         OnDeviceEval-macOS: all
     run:
       config: Debug
+    test:
+      targets: [OnDeviceEvalTests-macOS]
   OnDeviceEval-iOS:
     build:
       targets:

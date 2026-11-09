@@ -7,14 +7,13 @@
 
 ## 本次要做的
 
-按下表**顺序**做两个任务，每个任务单独写一份完成报告。**OD-3a 返工交接、审核方审核通过之后**才开始 OD-3b（Fred 会另行派发 OD-3b；本次只做第 1 行）。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
+本次只做 **OD-3b** 一个任务。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| 1 | OD-3a 返工第 2 次 | 编排里的 3 处修正和 V1 的 2 处补充（3.0b，审核见 `docs/handoffs/OD-3a-review.md`「返工第 1 次的审核」） | `docs/handoffs/OD-3a-completed.md`（覆盖） |
-| 2 | OD-3b | 13 个候选的完整流水线实测和 3.10 对照（第 3 节，按 3.0 的拆分），**无人值守长时间运行**；OD-3a 通过后再派发 | `docs/handoffs/OD-3b-completed.md` |
+| 1 | OD-3b | 13 个候选的完整流水线实测和 3.10 对照（3.0 的「OD-3b」），**无人值守长时间运行** | `docs/handoffs/OD-3b-completed.md` |
 
-开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只允许出现 OD-3a 前两轮的未提交改动（`tools/ondevice-eval/` 下的文件和 `docs/handoffs/OD-3a-completed.md`）；`OD-3a-review.md` 和本文件已由审核方提交。出现别的路径就停下报告。
+开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 应为空（OD-3a 已由审核方提交）。出现任何路径就停下报告。
 
 OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核方和 Fred 确定，确定前不要开始 OD-1。
 
@@ -25,13 +24,13 @@ OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核
 | EN-1 | 已通过 | `docs/handoffs/EN-1-review.md` |
 | L10N-1 | 已通过（运行中切换语言待 Fred 手动确认） | `docs/handoffs/L10N-1-review.md` |
 | OD-3 | 3.4 已通过；其余拆成 OD-3a / OD-3b | `docs/handoffs/OD-3-review.md` |
-| OD-3a | 需返工（返工第 2 次，执行端：外部执行端；第 1 次的 1–10 条已落实） | `docs/handoffs/OD-3a-review.md` |
+| OD-3a | 已通过（返工 2 次后） | `docs/handoffs/OD-3a-review.md` |
 | FX-1 | 已通过 | `docs/handoffs/FX-1-review.md` |
 | PV-1 | 已通过 | `docs/handoffs/PV-1-review.md` |
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
 | OD-0 | 阶段 A 已通过。Fred 2026-11-09 决定：跳过 LM Studio 对照数据（他没有 token）；阶段 B 待定 | `docs/handoffs/OD-0-review.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -173,39 +172,31 @@ HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断�
 ### 3.0 拆分（审核方 2026-11-09）
 3.4 已完成并通过（`LLMClient.evaluatePrompt` 和快照测试已提交），**不要再改**。剩下的拆成两个任务：
 
-**OD-3a：工具和数据准备**（不下载新模型）
-- 3.2 的 13 个候选全部写进 `Sources/Candidates.swift`（repo、revision、thinking 开关）；流水线逻辑（3.2「流水线」各条）写进工具，包括下载、校验、删除、`df -h /` 检查、`downloadInProgress` 记录，以及阶段 A → B 的进入条件、阶段 C 的排名。
-- 3.5 的 `fixtures/evaluate.json`（30 条，两套虚构 JD+简历的普通版和最长版）。
-- 3.6：`EvalTask.evaluate`、`--tasks` 选项、输出上限 1200、每条跑两次。
-- 3.7 的全部检查；阶段 A 的检查按 3.2 改成「不含汉字」。
-- 3.10 四个变体的代码（V1 前缀缓存的保存/恢复、V2 摘要、V3 精简输出、V4 KV 量化）。
-- **冒烟**：只用磁盘上已有的 `~/Project-work/isc-OD-0/models/Qwen3.5-4B-4bit`：三个轻量任务各 3 条、`evaluate` 2 条（一条普通、一条最长）、四个变体各 1 条，确认每条路径都能跑通、JSON 都能写出。结果放 `~/Project-work/isc-OD-3a/smoke/`，**不放进** `docs/handoffs/`。V1 的温度 0 逐字相同检查也在冒烟里做 1 条。
-- 用小模型跑流水线逻辑本身的测试：下载器用本地桩（例如一个本地目录假装 HF），验证「测完即删」「同时最多 2 个目录」「空间不足停下」三条，不要真去下载。
-- 不跑全量。Qwen3.5 4B 冒烟后**保留**（OD-3b 第一个测它，省一次下载）。
-- 完成报告写清：OD-3b 的一条完整运行命令（无人值守跑完全部阶段并写数据），以及预估总时长（用冒烟实测的每条耗时推算）。
+OD-3a（工具和数据准备）已通过，代码在 `tools/ondevice-eval/`，审核见 `docs/handoffs/OD-3a-review.md`。
 
 **OD-3b：完整运行**
-- 用 OD-3a 写好的命令跑完 3.2 的阶段 A、B、C 和 3.10，按 3.9 写报告。
+- 用下面这条命令跑完 3.2 的阶段 A、B、C 和 3.10，按 3.9 写报告（行为说明见 `docs/handoffs/OD-3a-completed.md` 第 7 节）：
+
+```bash
+mkdir -p ~/Project-work/isc-OD-3b
+cd /Users/fredcu/Project/InterviewSpeakingCoach/tools/ondevice-eval
+xcodegen generate
+xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation \
+  -derivedDataPath ~/Project-work/isc-OD-3b/dd.noindex build
+df -h /            # 低于 15 GB 不要开始
+
+~/Project-work/isc-OD-3b/dd.noindex/Build/Products/Debug/OnDeviceEval.app/Contents/MacOS/OnDeviceEval \
+  --run-all --pipeline \
+  --models-dir ~/Project-work/isc-OD-0/models \
+  --output-dir /Users/fredcu/Project/InterviewSpeakingCoach/docs/handoffs/OD-3-data \
+  --tasks wordCard,pronunciationFeedback,wordDrillFeedback,evaluate \
+  --variants v1,v2,v3,v4 2>&1 | tee ~/Project-work/isc-OD-3b/pipeline.log
+```
+- 报告里 V1 的温度 0 对照要同时给 `matchesColdAtTemperatureZero` 和 `coldRepeatMatches` 的条数，提示 token 用 `fullPromptTokens`；V2 给每份摘要的 token 数和是否触顶；V3 的检查 4、5 是「不适用」。
+- 允许改动的路径：`docs/handoffs/OD-3-data/`、`docs/handoffs/OD-3b-completed.md`。**不改** `tools/ondevice-eval/` 的代码；运行中发现工具有问题就停下报告，不要边跑边改。
 - 阶段 A 每条只跑 **1 次**（加每个候选 1 条预热）；只有阶段 B 的 `evaluate` 每条跑 2 次。
 - 运行中不要动 LM Studio，不要做别的构建。中途失败（网络、某个模型加载报错）就记下继续下一个，不要整体重来。
 - 开工前确认剩余空间 ≥ 15 GB；结束时按 3.2「结束时」删除 `~/Project-work/isc-OD-0`。
-
-### 3.0b OD-3a 返工第 2 次（审核方 2026-11-09）
-第 1 次返工的 1–10 条已落实（原文见 `docs/handoffs/OD-3a-review.md`），本轮只做下面 5 条，在工作区现有代码上改。原因见 review 里「返工第 1 次的审核」的同编号。
-
-1. **R1** `downloadInProgress` 改成问 `ModelStore.isDownloading`（作为 `PipelineOrchestrator.Step` 的注入项），不要用 `pending != nil`。编排测试：预下载结束后、测试结束前读到 false。
-2. **R2** 第 5 步收割预下载后，`result.stopped != nil` 就 `break`。编排测试：预下载报空间不足后不再测任何候选。
-3. **R3** 当前候选下载失败后，按删除规则（先打印字面路径和 `du -sh`）删掉它的目录。编排测试：一个候选下载失败后，下一个的预下载照常成功，结束时 `models/` 为空。
-4. **R4** V1 温度 0 的 5 条，冷路径再跑第二次，记 `coldRepeatMatches`。
-5. **R5** V1 每条记 `fullPromptTokens`（共享前缀 + 剩余）和 `suffixTokens`；摘要的提示 token 中位数用 `fullPromptTokens`。
-
-允许改动的路径：`tools/ondevice-eval/`、`docs/handoffs/OD-3a-completed.md`。不改产品代码。
-
-验收：
-- `tools/ondevice-eval` 里 `xcodegen generate`；macOS 测试全部通过（含 R1–R3 的新断言）；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功。产品测试不用重跑。
-- 冒烟只跑 V1 1 条（含 R4），用磁盘上的 Qwen3.5 4B，结果放 `~/Project-work/isc-OD-3a/smoke-r2/`。**不下载任何模型**，Qwen3.5 4B 保留给 OD-3b。
-- 报告覆盖 `docs/handoffs/OD-3a-completed.md`，开头写「返工第 2 次」，逐条写 R1–R5 改了什么、怎么验证；保留上一轮报告第 7 节的 OD-3b 命令和预估（有变化就更新）。
-- 构建清理按 1.3，路径用 `isc-OD-3a`。总结用中文，最后一行 `完成时间：HH:MM`（先运行 `date '+%H:%M'`）。
 
 ### 3.1 目标
 Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模型里选出合适的。目标设备是 Fred 的 **iPhone 17 Pro Max**（12 GB 内存）。
