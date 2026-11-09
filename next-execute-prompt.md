@@ -7,15 +7,14 @@
 
 ## 本次要做的
 
-按下表**顺序**做三个任务，每个任务单独写一份完成报告。前一个的报告写完后才开始下一个。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
+按下表**顺序**做两个任务，每个任务单独写一份完成报告。**OD-3a 返工交接、审核方审核通过之后**才开始 OD-3b（Fred 会另行派发 OD-3b；本次只做第 1 行）。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
 
 | 顺序 | 任务 | 内容 | 完成报告 |
 |---|---|---|---|
-| 1 | FX-1 | 三处小修：英文界面的列表分隔符、一条译文、提示词里的中文书名号（第 4 节） | `docs/handoffs/FX-1-completed.md` |
-| 2 | OD-3a | 端侧评测的工具和数据准备，用已下载的 Qwen3.5 4B 冒烟（第 3 节，按 3.0 的拆分） | `docs/handoffs/OD-3a-completed.md` |
-| 3 | OD-3b | 13 个候选的完整流水线实测和 3.10 对照（第 3 节，按 3.0 的拆分），**无人值守长时间运行** | `docs/handoffs/OD-3b-completed.md` |
+| 1 | OD-3a 返工第 1 次 | 修流水线编排和 V1/V3 等 10 条（3.0a，审核见 `docs/handoffs/OD-3a-review.md`） | `docs/handoffs/OD-3a-completed.md`（覆盖） |
+| 2 | OD-3b | 13 个候选的完整流水线实测和 3.10 对照（第 3 节，按 3.0 的拆分），**无人值守长时间运行**；OD-3a 通过后再派发 | `docs/handoffs/OD-3b-completed.md` |
 
-本批开工时工作区里有 EN-1、L10N-1、OD-3（3.4）未提交的改动以外的文件出现，就停下报告；这三项审核方会在派发前提交，正常情况下工作区是干净的。
+开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只允许出现 OD-3a 上一轮的未提交改动（`tools/ondevice-eval/` 下的文件和 `docs/handoffs/OD-3a-completed.md`）、`docs/handoffs/OD-3a-review.md` 和本文件；FX-1 已由审核方提交。出现别的路径就停下报告。
 
 OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核方和 Fred 确定，确定前不要开始 OD-1。
 
@@ -26,11 +25,13 @@ OD-1（第 2 节）**暂停**：端侧模型列表要等 OD-3 审核后由审核
 | EN-1 | 已通过 | `docs/handoffs/EN-1-review.md` |
 | L10N-1 | 已通过（运行中切换语言待 Fred 手动确认） | `docs/handoffs/L10N-1-review.md` |
 | OD-3 | 3.4 已通过；其余拆成 OD-3a / OD-3b | `docs/handoffs/OD-3-review.md` |
+| OD-3a | 需返工（返工第 1 次，执行端：外部执行端） | `docs/handoffs/OD-3a-review.md` |
+| FX-1 | 已通过 | `docs/handoffs/FX-1-review.md` |
 | PV-1 | 已通过 | `docs/handoffs/PV-1-review.md` |
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
 | OD-0 | 阶段 A 已通过。Fred 2026-11-09 决定：跳过 LM Studio 对照数据（他没有 token）；阶段 B 待定 | `docs/handoffs/OD-0-review.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -189,6 +190,32 @@ HF 导入、其他模型、Apple Foundation Models、GGUF、后台下载、断�
 - 运行中不要动 LM Studio，不要做别的构建。中途失败（网络、某个模型加载报错）就记下继续下一个，不要整体重来。
 - 开工前确认剩余空间 ≥ 15 GB；结束时按 3.2「结束时」删除 `~/Project-work/isc-OD-0`。
 
+### 3.0a OD-3a 返工第 1 次（审核方 2026-11-09）
+上一轮的代码在工作区里，**在它上面改**，不要重写。每条的原因和细节见 `docs/handoffs/OD-3a-review.md` 同编号。
+
+必须修：
+1. 流水线每轮先把**当前**候选下载并校验完，之后才启动下一个的预下载；`ModelStore.beginDownload` 在已有下载进行中时报错，不覆盖。磁盘上已有的候选（Qwen3.5 4B）排第一个测，其余按 3.2 表顺序。
+2. 不再用「目录非空」判断可用：每个候选测试前都调用 `downloader.download(candidate:)`（已校验的目录直接复用，Qwen 这种没有 `.verified.json` 的按清单的大小和 sha256 校验）。
+3. `notEnoughSpace` 立即结束整个流水线，`pipeline-summary.json` 写明停在哪个候选和 `df -h /` 原文；其他下载错误记下继续下一个。
+4. 编排提成可注入「测试一个候选」的函数，`runPipeline` 和测试共用；新增编排测试，断言 review 第 4 条列的 6 项（下载并发 ≤ 1、目录 ≤ 2 含开头已有一个、已有的先测、测完即删、预下载失败后重下、空间不足整体停下）。桩下载源加延迟，让重叠真的发生。
+5. V1 按下面 3.10 表里**改过的 V1 一行**重写。
+6. V3 精简提示：去掉 `notes` 行末尾的逗号；测试断言精简后 `notes` 行不以逗号结尾。
+7. V3 的检查 4、5 记为「不适用」，不计入通过率；报告按 JSON 原文写（上一轮漏了 `分数范围(fluency)`）。
+8. `fixtures/word-drill-feedback.json` 的中文改成英文：「重音在第二音节」→ `Stress the second syllable`，「别吞掉最后一个音节」→ `Don't swallow the final syllable`，「第一个音节重读」→ `Stress the first syllable`。测试断言 `fixtures/` 下所有文件不含汉字。这条覆盖 3.2 里「同样的 fixtures」的要求。
+
+建议修（同一轮做）：
+9. 检查 5 允许的数字加上当前问题和历史问题的文本。
+10. V2 每份摘要记 `completionTokens` 和是否达到上限；上限不改。
+
+允许改动的路径：同 3.3（`tools/ondevice-eval/`、`docs/handoffs/OD-3a-completed.md`）。不改产品代码。
+
+验收：
+- `tools/ondevice-eval` 里 `xcodegen generate`；macOS 测试全部通过（含新编排测试）；iOS 目标 `CODE_SIGNING_ALLOWED=NO` 构建成功；产品 `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-3a/dd.noindex test` 通过。
+- 冒烟只用磁盘上的 Qwen3.5 4B，结果放 `~/Project-work/isc-OD-3a/smoke-r1/`：新 V1 跑 1 条并做 1 条温度 0 有缓存 / 无缓存逐字对比（不一致写原始差异）；V3 跑 1 条；阶段 A 的 wordDrillFeedback 跑 3 条。其余不用重跑。
+- **不下载任何模型**；Qwen3.5 4B 继续保留给 OD-3b。
+- 报告覆盖 `docs/handoffs/OD-3a-completed.md`，开头写「返工第 1 次」，逐条对应上面 1–10 写改了什么、怎么验证；第 9 节的 OD-3b 命令和时长按改后的行为更新。
+- 构建清理按 1.3，路径用 `isc-OD-3a`。总结用中文，最后一行 `完成时间：HH:MM`（先运行 `date '+%H:%M'`）。
+
 ### 3.1 目标
 Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模型里选出合适的。目标设备是 Fred 的 **iPhone 17 Pro Max**（12 GB 内存）。
 
@@ -295,7 +322,7 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 
 | 变体 | 做法 | 想知道什么 |
 |---|---|---|
-| V1 前缀缓存 | JD 和简历所在的 system 提示是每次都一样的前缀。每份 JD+简历配对第一次预填充一次，用 `saveCache(to:)` 存到临时目录；之后每条用 `loadPromptCacheSnapshot` 恢复再发 user 提示。**关于缓存保存的前提**：库的说明是缓存要在生成之后才能保存，且只存原始 KV，所以做法是先用该配对的 system 提示加一个很短的固定 user 提示（如 "OK"）生成 1 token，再保存。测：恢复缓存的耗时、缓存文件大小、首 token 延迟与基线对比。**正确性检查**：同一条用温度 0 生成，有缓存与无缓存的输出必须逐字相同，5 条抽查；不相同就写原始差异，不要调参数掩盖。 | 重复的 JD/简历前缀能不能只付一次预填充 |
+| V1 前缀缓存 | （审核方 2026-11-09 改：原来的「system + "OK" 生成 1 token 再存」会在上下文里多一轮假对话，作废。）在 token 层面做，不经过 `ChatSession`：每条按产品的 system + user 两条消息、同样的 thinking 开关，用模型的处理器（`context.processor.prepare`）渲染成完整 token；同一份 JD+简历配对（同一长度版本）的所有条目取**最长公共 token 前缀**。用新建的缓存只预填充这段前缀，`savePromptCache(url:cache:state:)` 存到临时目录。每条用 `loadPromptCacheSnapshot` 恢复，把**剩余 token** 交给库的 `generate(input:cache:state:...)` 续写。无缓存的对照用同一个 `generate`、新缓存、完整 token，两条路径只差前缀是否来自缓存。如果库只能边预填充边生成，就生成后用 `trimPromptCache` 退回到前缀长度；缓存不能裁剪（Qwen3.5 这类混合架构可能如此）又找不到只预填充的办法，就停下，把原始情况写进报告。测：恢复缓存的耗时、缓存文件大小、共享前缀 token 数、首 token 延迟与基线对比。**正确性检查**：温度 0，5 条，有缓存与无缓存的输出逐字比较；不相同就写原始差异（预填充分块边界不同可能有浮点差），不要调参数掩盖。 | 重复的 JD/简历前缀能不能只付一次预填充 |
 | V2 摘要 | 对每份 JD 和简历，让**同一个候选模型**生成一份摘要（JD 摘要 ≤ 800 字符、简历事实摘要 ≤ 1200 字符；摘要提示由你写，要求只保留原文里有的事实，不新增任何数字；记下摘要提示全文）。然后 system 提示改用摘要版本。测：摘要生成耗时和长度、摘要里出现的数字有没有不在原文里的（编造检查）、system 提示 token 数下降多少、评分各项指标与基线对比。 | 把长文本压成短文本后，输入成本降多少、评分质量掉多少 |
 | V3 精简输出 | 同一输入，评分提示只要求 `relevance`、`specificity`、`structure`、`grammar`、`fluency`、`clarity`、`grammarIssues`、`notes`，不要 `suggestedAnswer`、`nextQuestion`、`isFollowUp`。提示文本由你基于产品的 `evaluatePrompt` 删减，不改其余句子。测：输出 token 数、总耗时、各分数与基线（同一条）的差。 | 每次评分的解码时间主要花在哪，砍掉长字段能省多少 |
 | V4 KV 缓存量化 | 只在 10 条"最长"上，`kvBits` 设 8 和 4（`kvGroupSize` 64，`quantizedKVStart` 0）。测：`phys_footprint` 峰值、首 token、总耗时、评分各项与基线的差。 | 长提示时内存能省多少、质量掉多少 |
@@ -314,25 +341,7 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 
 ---
 
-## 4. FX-1：三处小修
-
-### 4.1 允许改动的路径
-`Views/`、`ViewModels/` 里拼列表的那几处、`Resources/Localizable.xcstrings`、`Services/LLMClient.swift`（只改 4.2 第 3 条）、相关测试、`docs/handoffs/FX-1-completed.md`。
-
-### 4.2 改动
-1. **列表分隔符**：英文界面里用中文顿号「、」拼的列表（L10N-1 报告举的例子：`Unclear: sink (30%)、thing (12%)`）改成随界面语言：中文用「、」，英文用 `, `。用 `ListFormatter` 或一个按 `AppLanguage.current` 选分隔符的小函数都可以，选更短的那种。先 `grep -rn "、" Views ViewModels Models Services` 列出所有拼接处，报告里给出清单。
-2. **译文**：「本地模型处理中…」的英文从 "Processing on this device…" 改为 "Waiting for the model…"（本地模型跑在 Mac 的 LM Studio 上，在 iPhone 上看不是"this device"）。
-3. **提示词里的书名号**：`wordDrillFeedbackPrompt` 里按钮名外面的「」改为英文双引号，如 `the "Listen", "Slow" and "Compare" buttons`（按钮名仍用 `L(...)` 取）。同步更新 EN-1 的测试和 `EvaluatePromptSnapshotTests`（如果它受影响；正常不受影响，因为评分提示里没有按钮名）。
-
-### 4.3 验收
-- macOS 测试全部通过；iOS 通用设备构建成功（命令同 1.3，目录 `isc-FX-1`）。
-- 新测试：英文界面下拼出来的列表用 `, `，中文界面用「、」。
-- 不需要截图，不需要运行 App。
-- 构建清理按 1.3。
-
----
-
-## 5. 审核方备注（执行端不用管）
+## 4. 审核方备注（执行端不用管）
 - **OD-2 预案（HF 导入，Fred 2026-11-09 要求过，OD-1 之后再写规格）**：输入 `owner/repo`，先请求 `https://huggingface.co/api/models/<id>` 看文件清单和大小。必须是 MLX 格式（`config.json`、`*.safetensors`、tokenizer 文件齐全）；`model_type` 要在所链接的 `mlx-swift-lm` 版本支持范围内；受限（需登录）仓库不支持；总大小超过内存门槛直接拒绝（iOS 因内存超限被系统杀掉无法捕获，必须在下载前拦）；只允许 `huggingface.co` 的 https，按 HF 给的 sha256 校验；启用前先跑一遍 OD-0 的自动检查，不过关不启用；显示许可证。导入的模型也只服务轻量任务。
 - **模型调研结论（审核方 2026-11-09）**：判断依据是 iPhone 17 Pro Max 单 App 约 6 GB（开发者论坛实测，`increased-memory-limit` 不提高；不是 Apple 官方数字）。Gemma 4 E2B 按 Fred 要求回到候选（英文提示重测）。Ternary Bonsai 8B / 4B（第一代，标准 MLX 2-bit）加入候选。排除：Bonsai 2 系列（含 Fred 在 LM Studio 手机版看到的 Ternary Bonsai 2 4B；`model_type` `prism_hadamard_qwen35`，需要激活值 Hadamard 变换，`mlx-swift-lm` 3.32.3 和 2026-11-09 的 main 都不支持，只有 Python 的 mlx-vlm 0.7.8 支持，等上游 Swift 支持再加）、1-bit Bonsai（4B/8B/27B，都要 PrismML 的 mlx-swift 分支）、Bonsai 27B（1-bit，4K 上下文峰值约 5.9 GB，要换 PrismML 的 mlx-swift 分支，iPhone 上解码约 11 tok/s）、Qwen3-8B 和 Qwen3.5 9B（权重 4.6–6 GB）、LFM2.5 8B-A1B（4.76 GB）、Ornith 9B（写代码的 agent 模型，只有 GGUF）、Apple Foundation Models（OD-0 wordCard 26.7%）、LFM3（mlx-community 没有 MLX 版，且 3.32.3 不认这个架构）。
 - **OD-1 之后的待决事项**：(1) E4B 普通版在 Mac 上峰值 4.18 GiB，iPhone 单 App 上限约 6 GB，长提示时几乎没有余量，被系统杀掉无法捕获。OD-3 后看 `qat-mobile` 版能否替代。(2) 需要 Fred 在开发者账号给 iOS App ID 打开 Increased Memory Limit capability，然后才能加权限、真机安装。(3) 下载速度：OD-0 时单连接约 1.5 MB/s，Qwen 2.9 GB 要约 30 分钟；OD-1 冒烟会给出产品下载器的真实速度，慢再另立项做分段并行。

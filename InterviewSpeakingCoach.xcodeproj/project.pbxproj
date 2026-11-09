@@ -46,6 +46,7 @@
 		58539858F019396E39F3EB14 /* InterviewCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD26D98D4840F3388FFE2BE1 /* InterviewCoach.swift */; };
 		5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10B321EA45C76594C6E0CB02 /* InterviewSpeakingCoachApp.swift */; };
 		5FBAF4B02245DE68035D566B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBCA17883E602AD75CFEAA0 /* SettingsView.swift */; };
+		61237904ECB902CFCC1115EF /* LocalizedList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D31BE43595906D7B5A840A /* LocalizedList.swift */; };
 		63243A09360DD7B3FB180A6D /* WeakPointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1CC1ADB128C6146DE93012 /* WeakPointsView.swift */; };
 		6398048B6C8D9399D7E8FE8C /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D515CB5C7C960A86F482453 /* LocalizationTests.swift */; };
 		6848EFB0F870DFF26841FA93 /* WeakPointSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B176E2BC1CBEF54491054AA /* WeakPointSummary.swift */; };
@@ -73,6 +74,7 @@
 		9FEA8833C11BDD4D7F3863E4 /* PracticeWordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EAA9CC8C45DB42FE997280 /* PracticeWordTests.swift */; };
 		A75539EBD22D2383C017A862 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05B5A95F029F4791DC0CCB16 /* AppSettings.swift */; };
 		B022B655F1D887A3F3729DD3 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A863FDA944B890ADC1EAD592 /* RootView.swift */; };
+		B52EDB657167474C1F693C21 /* LocalizedList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D31BE43595906D7B5A840A /* LocalizedList.swift */; };
 		B657E389502B805052604FC8 /* QuestionBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72553395742F2485D10DE20 /* QuestionBankView.swift */; };
 		B9EA0CD19C9B11B9652F4529 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */; };
 		C11A219DDFF16A2E4BB8A063 /* DocumentTextImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA28B47A63E534AFC986B0A6 /* DocumentTextImporter.swift */; };
@@ -122,6 +124,7 @@
 		239C70AC6CD98705E21C6D3A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		27EAA9CC8C45DB42FE997280 /* PracticeWordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeWordTests.swift; sourceTree = "<group>"; };
 		3B97EC39D9F3D276B920F715 /* PronunciationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PronunciationView.swift; sourceTree = "<group>"; };
+		53D31BE43595906D7B5A840A /* LocalizedList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedList.swift; sourceTree = "<group>"; };
 		584EF1EB1C93B3FADBDA4126 /* WordDrillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordDrillView.swift; sourceTree = "<group>"; };
 		5F1CC1ADB128C6146DE93012 /* WeakPointsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeakPointsView.swift; sourceTree = "<group>"; };
 		644D3974A9D85680874BAE81 /* QuestionPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionPickerView.swift; sourceTree = "<group>"; };
@@ -162,6 +165,7 @@
 			children = (
 				0F7EA4BBE5A8382E6B01FBCE /* HistoryView.swift */,
 				692AACF9A5342AD123B047A6 /* InterviewView.swift */,
+				53D31BE43595906D7B5A840A /* LocalizedList.swift */,
 				3B97EC39D9F3D276B920F715 /* PronunciationView.swift */,
 				F72553395742F2485D10DE20 /* QuestionBankView.swift */,
 				644D3974A9D85680874BAE81 /* QuestionPickerView.swift */,
@@ -433,6 +437,7 @@
 				5D6C094EC7DC02E01A9D08B4 /* InterviewSpeakingCoachApp.swift in Sources */,
 				9E31E73D1D141BD735533F9E /* InterviewView.swift in Sources */,
 				D951E94E9B68A914D4225FAF /* LLMClient.swift in Sources */,
+				61237904ECB902CFCC1115EF /* LocalizedList.swift in Sources */,
 				3E8B2F9CBA59042E50881B25 /* PracticeWord.swift in Sources */,
 				E172B1AE4C8230B9B62EBB34 /* PracticeWordStore.swift in Sources */,
 				6DA438728A2D9B33A5697F70 /* PronunciationCoach.swift in Sources */,
@@ -485,6 +490,7 @@
 				574FE183CEB54729CD41EBDB /* InterviewSpeakingCoachApp.swift in Sources */,
 				6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */,
 				687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */,
+				B52EDB657167474C1F693C21 /* LocalizedList.swift in Sources */,
 				54CF100716FBBA4825380536 /* PracticeWord.swift in Sources */,
 				6DC1DB6961BA82517F43218F /* PracticeWordStore.swift in Sources */,
 				7F24E178A9BB1A47BDBFEB82 /* PronunciationCoach.swift in Sources */,

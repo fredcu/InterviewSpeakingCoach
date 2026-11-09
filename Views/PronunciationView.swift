@@ -181,9 +181,9 @@ struct PronunciationView: View {
         if metrics.lowConfidenceWords.isEmpty {
             return metrics.averageConfidence == 0 ? L("识别不清不可用") : L("识别不清：无")
         }
-        let words = metrics.lowConfidenceWords.map {
+        let words = joinedList(metrics.lowConfidenceWords.map {
             "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
-        }.joined(separator: "、")
+        })
         return L("识别不清：\(words)")
     }
 }

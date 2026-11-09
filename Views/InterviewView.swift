@@ -363,9 +363,9 @@ struct ExchangeCard: View {
                    metrics.averageConfidence > 0,
                    !metrics.lowConfidenceWords.isEmpty {
                     HStack {
-                        Text(L("识别不清：") + metrics.lowConfidenceWords.map {
+                        Text(L("识别不清：") + joinedList(metrics.lowConfidenceWords.map {
                             "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
-                        }.joined(separator: "、"))
+                        }))
                             .font(.subheadline)
                         Spacer(minLength: 4)
                         if hasPracticeableWords, let onPracticeUnclearWords {

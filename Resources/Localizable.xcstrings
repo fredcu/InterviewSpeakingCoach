@@ -1166,7 +1166,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Processing on this device…"
+            "value": "Waiting for the model…"
           }
         }
       }

@@ -54,12 +54,12 @@ final class WordDrillTests: XCTestCase {
                                                        confidence: 0.3,
                                                        alternatives: ["sink", "thing"],
                                                        recentResults: [.clear, .missed, .missed, .missed])
-        for text in ["think", "I think so", "I sink so", "missed", "sink", "0.30", "thing", "clear, missed, missed, missed", "「\(L("标准音"))」「\(L("慢速"))」「\(L("对比"))」"] {
+        for text in ["think", "I think so", "I sink so", "missed", "sink", "0.30", "thing", "clear, missed, missed, missed", "\"\(L("标准音"))\", \"\(L("慢速"))\" and \"\(L("对比"))\""] {
             XCTAssertTrue(prompt.contains(text))
         }
         XCTAssertTrue(prompt.contains("You cannot judge phonemes or accent from this text; do not score accent and do not describe what the user's accent sounds like. The recogniser not catching a word only means it did not understand it; it is not necessarily a pronunciation error."))
         XCTAssertTrue(prompt.contains("Only give advice when the result is unclear or missed. Use plain English, at most 3 sentences, and quote the specific English word."))
-        XCTAssertTrue(prompt.contains("Suggest listening to the「\(L("标准音"))」a few times and using「\(L("对比"))」before recording again."))
+        XCTAssertTrue(prompt.contains("Suggest listening to the \"\(L("标准音"))\" a few times and using \"\(L("对比"))\" before recording again."))
 
         let withoutSuggestion = LLMClient.wordDrillFeedbackPrompt(word: "think", card: nil,
                                                                   targetText: "think", transcript: "sink",
@@ -102,8 +102,19 @@ final class WordDrillTests: XCTestCase {
                                                        targetText: "think", transcript: "sink",
                                                        result: .missed, heardAs: "sink", confidence: nil,
                                                        alternatives: [], recentResults: [.missed, .missed, .missed])
-        XCTAssertTrue(prompt.contains("「标准音」「慢速」「对比」"))
+        XCTAssertTrue(prompt.contains("\"标准音\", \"慢速\" and \"对比\""))
         XCTAssertFalse(prompt.contains("Listen"))
+    }
+
+    func testDisplayedListsUseTheSeparatorOfTheInterfaceLanguage() {
+        UserDefaults.standard.set("en", forKey: "appLanguage")
+        XCTAssertEqual(joinedList(["sink (30%)", "thing (12%)"]), "sink (30%), thing (12%)")
+        XCTAssertEqual(joinedList(["sink"]), "sink")
+        XCTAssertEqual(joinedList([]), "")
+
+        UserDefaults.standard.set("zh-Hans", forKey: "appLanguage")
+        XCTAssertEqual(joinedList(["sink (30%)", "thing (12%)"]), "sink (30%)、thing (12%)")
+        UserDefaults.standard.removeObject(forKey: "appLanguage")
     }
 
     func testWordCardTipKeepsLongEnglishAndTruncatesOnlyBeyond160() {

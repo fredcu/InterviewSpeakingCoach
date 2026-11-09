@@ -232,7 +232,7 @@ struct LLMClient {
         let slow = L("慢速")
         let compare = L("对比")
         let missedSuggestion = recentResults.filter { $0 == .missed }.count >= 3
-            ? "Suggest listening to the「\(listen)」a few times and using「\(compare)」before recording again.\n"
+            ? "Suggest listening to the \"\(listen)\" a few times and using \"\(compare)\" before recording again.\n"
             : ""
         return """
         Target word: \(word)
@@ -245,7 +245,7 @@ struct LLMClient {
         Recogniser alternatives: \(alternatives.isEmpty ? "none" : alternatives.joined(separator: ", "))
         Last five results: \(recentResults.isEmpty ? "none" : recentResults.map(\.rawValue).joined(separator: ", "))
 
-        Only give advice when the result is unclear or missed. Use plain English, at most 3 sentences, and quote the specific English word. Use hedged wording such as "may" or "might". Give one thing to try right now and mention that the user can use the「\(listen)」「\(slow)」「\(compare)」buttons. Do not give a score or make a definite judgement.
+        Only give advice when the result is unclear or missed. Use plain English, at most 3 sentences, and quote the specific English word. Use hedged wording such as "may" or "might". Give one thing to try right now and mention that the user can use the "\(listen)", "\(slow)" and "\(compare)" buttons. Do not give a score or make a definite judgement.
         You cannot judge phonemes or accent from this text; do not score accent and do not describe what the user's accent sounds like. The recogniser not catching a word only means it did not understand it; it is not necessarily a pronunciation error.
         \(missedSuggestion)
         Output plain English text only, no Markdown.
