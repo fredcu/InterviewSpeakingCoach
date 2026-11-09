@@ -32,6 +32,45 @@ Failures retain pending recordings when feedback-generation fails, and offer ret
 
 Switching to OpenAI requires one-time consent, because the JD, resume and answer transcripts leave the device. A successful response whose `usage` is present appends one line to `Application Support/InterviewSpeakingCoach/usage-log.jsonl` (`time`, `provider`, `model`, `task`, `promptTokens`, `cachedTokens`, `completionTokens`); no request or response text and no key are logged. JSON response parsing allows content wrapped in ```json fences.
 
+## On-device models (OD-1)
+
+A third provider, **本机 / On device**, runs an MLX model inside the app and is chosen in Settings
+→ 模型服务. It serves all six tasks (`firstQuestion`, `modelAnswer`, `evaluate`, `wordCard`,
+`pronunciationFeedback`, `wordDrillFeedback`) and makes no network request for any of them; a
+failure is reported, never silently retried against LM Studio or OpenAI.
+
+```
+OnDeviceCatalog  -> 13 fixed MLX repos at pinned revisions (+ file sizes for the UI)
+OnDeviceStore    -> Application Support/InterviewSpeakingCoach/Models/<directory>/
+                    manifest + https downloads from huggingface.co, SHA-256, .complete marker
+OnDeviceEngine   -> mlx-swift-lm (MLXLLM/MLXLMCommon/MLXHuggingFace) actor: one loaded model,
+                    one generation at a time, ChatSession per request
+OnDeviceLog      -> Application Support/InterviewSpeakingCoach/ondevice-log.jsonl
+OnDeviceModels   -> @MainActor UI state (download progress, errors, selection), owned by the app
+LLMClient        -> calls OnDeviceHook.generator (installed by the app) when provider == .onDevice
+```
+
+`LLMClient.swift` and `AppSettings.swift` stay free of MLX imports and of the new types, because
+`tools/ondevice-eval` compiles them directly. The hook is the seam:
+`OnDeviceHook.generator` is a `@Sendable (modelID, task, system, user) async throws -> String`
+that the app entry points at `OnDeviceEngine`.
+
+Downloads are explicit: nothing is bundled, only one runs at a time, each file lands in a
+temporary file and is moved into place only after its size and (when the API provides one)
+SHA-256 match. `.complete` containing the pinned revision is the only definition of "downloaded",
+so an interrupted download never looks finished. `Models/` is excluded from backups.
+
+The log records every load, generate, download and delete, plus `memoryWarning`, `backgrounded`,
+and a `terminated` event reconstructed from `ondevice-inflight.json` when the previous run was
+killed mid-load or mid-generation. It stores prompts and outputs (output quality has to be
+reviewable) but never the system prompt, only its character count.
+
+iOS-only behaviour: `increased-memory-limit` entitlement (`Support/iOS.entitlements`), the
+screen stays awake during downloads and generation, generation is cancelled when the app goes to
+the background (GPU work cannot be submitted from there), and a memory warning frees an idle
+model without interrupting a running one. Picking a model that does not fit the free space shows
+「存储不足」 instead of starting the download.
+
 ## Future interface seams
 
 - `LLMClient`: can be abstracted to a protocol for `mlx-swift-lm` in-process model or remote cloud provider.

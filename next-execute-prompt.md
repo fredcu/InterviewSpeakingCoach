@@ -7,13 +7,7 @@
 
 ## 本次要做的
 
-本次只做 **OD-1** 一个任务（第 2 节）。不做表外的事；规格没写到的地方先停下，在报告里说明，不要自行扩大范围。
-
-| 顺序 | 任务 | 内容 | 完成报告 |
-|---|---|---|---|
-| 1 | OD-1 返工第 1 次 | 修 think 段正则、屏幕常亮计数、删除失败、加载中进入后台（2.00，审核见 `docs/handoffs/OD-1-review.md`） | `docs/handoffs/OD-1-completed.md`（覆盖） |
-
-开工时 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只允许出现 OD-1 上一轮的未提交改动（报告 §1 列出的那些文件）。`OD-1-review.md`、本文件和 `Package.resolved` 已由审核方提交。出现别的路径就停下报告。
+**目前没有派给执行端的任务。** OD-1 已通过（2026-11-10）；下一步是审核方把产品装到 Fred 的 iPhone 上，Fred 实际使用 13 个本机模型，之后审核方读本机日志审核，再定下一批任务。
 
 OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 OD-1 通过后装到 Fred 的 iPhone 上，由 Fred 实际使用 13 个模型，审核方读本机日志审核。
 
@@ -26,13 +20,13 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 | OD-3 | 3.4 已通过；其余拆成 OD-3a / OD-3b | `docs/handoffs/OD-3-review.md` |
 | OD-3a | 已通过（返工 2 次后） | `docs/handoffs/OD-3a-review.md` |
 | OD-3b | 取消（Fred 2026-11-09）：改为 OD-1 之后真机实际使用 | — |
-| OD-1 | 需返工（返工第 1 次，执行端：外部执行端） | `docs/handoffs/OD-1-review.md` |
+| OD-1 | 已通过（返工 1 次后） | `docs/handoffs/OD-1-review.md` |
 | FX-1 | 已通过 | `docs/handoffs/FX-1-review.md` |
 | PV-1 | 已通过 | `docs/handoffs/PV-1-review.md` |
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
 | OD-0 | 阶段 A 已通过。Fred 2026-11-09 决定：跳过 LM Studio 对照数据（他没有 token）；阶段 B 待定 | `docs/handoffs/OD-0-review.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a、OD-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -68,15 +62,6 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 ---
 
 ## 2. OD-1：「本机」模型服务（真机实测用）
-
-### 2.00 OD-1 返工第 1 次（审核方 2026-11-10）
-上一轮的代码在工作区里，**在它上面改**，不要重写。只做 `docs/handoffs/OD-1-review.md` 里的 R1–R4，原因、修法、测试和验收都写在那里，照着做：
-1. **R1** think 段正则改成 `<think>[\s\S]*?</think>`，并处理只有开标签的情况；测试用真正的 `<think>`；用 `grep -c '<think>'` 和 `od -c` 确认文件里的字符，原文贴进报告。
-2. **R2** 下载和生成共用一个屏幕常亮计数器。
-3. **R3** 删除失败时保留这一行、显示错误、日志记 `error`。
-4. **R4** 加载中进入后台也算中断，加载完不开始生成。
-
-允许改动的路径同 2.2。不重跑 Mac 冒烟，不下载模型。报告覆盖 `docs/handoffs/OD-1-completed.md`，开头写「返工第 1 次」。构建清理按 1.3。总结用中文，最后一行 `完成时间：HH:MM`（先运行 `date '+%H:%M'`）。
 
 ### 2.0 开工前先清理
 Mac 上的 OD-3b 已取消，`/Users/fredcu/Project-work/isc-OD-0` 不再需要。先打印字面路径和 `du -sh`，再 `rm -rf` 这个字面路径，报告里写明。按 1.3 跑一次 `mdfind`。

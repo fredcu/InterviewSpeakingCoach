@@ -3,6 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
+    @EnvironmentObject private var onDevice: OnDeviceModels
     @State private var importing = false
     @State private var importedToResume = false
     @State private var alertMessage: String?
@@ -24,10 +25,31 @@ struct SettingsView: View {
                 Picker("模型服务", selection: providerSelection) {
                     Text("本地").tag(ModelProvider.local)
                     Text("OpenAI").tag(ModelProvider.openAI)
+                    Text("本机").tag(ModelProvider.onDevice)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
-                if settings.provider == .local {
+                if settings.provider == .onDevice {
+                    NavigationLink {
+                        OnDeviceModelsView()
+                    } label: {
+                        HStack {
+                            Text("本机模型")
+                            Spacer()
+                            if onDevice.isDownloading {
+                                ProgressView(value: onDevice.progress)
+                                    .progressViewStyle(.circular)
+                            } else if let name = onDevice.selectedModel?.displayName {
+                                Text(verbatim: name)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    Button("检查模型连接") { coach.checkConnection(settings: settings) }
+                    Text(coach.connectionStatus)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else if settings.provider == .local {
                     TextField("API URL (以 /v1 结尾)", text: $settings.serverURL)
                         #if os(iOS)
                         .textInputAutocapitalization(.never)
@@ -233,3 +255,148 @@ struct SettingsView: View {
         var title: String { self == .jobDescription ? L("招聘描述（JD）") : L("简历要点") }
     }
 }
+
+/// 「本机模型」 page: downloaded models first, then everything still available. Tapping a
+/// downloaded row selects it; only one model can be selected at a time.
+struct OnDeviceModelsView: View {
+    @EnvironmentObject private var onDevice: OnDeviceModels
+    @State private var pendingDelete: OnDeviceModel?
+    @State private var pendingCellular: OnDeviceModel?
+
+    private var downloaded: [OnDeviceModel] {
+        OnDeviceCatalog.all.filter { onDevice.downloadedIDs.contains($0.id) }
+    }
+
+    private var available: [OnDeviceModel] {
+        OnDeviceCatalog.all.filter { !onDevice.downloadedIDs.contains($0.id) }
+    }
+
+    var body: some View {
+        List {
+            if !downloaded.isEmpty {
+                Section("已下载") {
+                    ForEach(downloaded) { model in
+                        Button {
+                            onDevice.select(model)
+                        } label: {
+                            row(model, isDownloaded: true)
+                        }
+                        .buttonStyle(.plain)
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                pendingDelete = model
+                            } label: {
+                                Text("删除")
+                            }
+                        }
+                    }
+                }
+            }
+            Section("可下载") {
+                ForEach(available) { model in
+                    row(model, isDownloaded: false)
+                }
+            }
+        }
+        .navigationTitle("本机模型")
+        .onAppear { onDevice.refreshStorage() }
+        .alert(deleteTitle, isPresented: deletePrompt) {
+            Button("删除", role: .destructive) {
+                if let model = pendingDelete { onDevice.delete(model) }
+                pendingDelete = nil
+            }
+            Button("取消", role: .cancel) { pendingDelete = nil }
+        }
+        #if os(iOS)
+        .alert("使用蜂窝网络下载？", isPresented: cellularPrompt) {
+            Button("下载") {
+                if let model = pendingCellular { onDevice.download(model) }
+                pendingCellular = nil
+            }
+            Button("取消", role: .cancel) { pendingCellular = nil }
+        } message: {
+            Text("需要下载 \(sizeText(pendingCellular?.downloadBytes ?? 0))。")
+        }
+        #endif
+    }
+
+    private func row(_ model: OnDeviceModel, isDownloaded: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: model.displayName)
+                        .foregroundStyle(greyed(model) ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
+                    Text(verbatim: sizeText(model.downloadBytes))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                if isDownloaded {
+                    if onDevice.isSelected(model) {
+                        Image(systemName: "checkmark")
+                    }
+                } else {
+                    downloadControl(model)
+                }
+            }
+            if let error = onDevice.error(for: model) {
+                Text(verbatim: error)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+        }
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private func downloadControl(_ model: OnDeviceModel) -> some View {
+        if onDevice.downloadingID == model.id {
+            HStack(spacing: 8) {
+                ProgressView(value: onDevice.progress(for: model))
+                    .frame(width: 90)
+                Button("取消") { onDevice.cancelDownload() }
+                    .buttonStyle(.borderless)
+            }
+        } else if greyed(model) {
+            Text("存储不足")
+                .foregroundStyle(.secondary)
+        } else {
+            Button("下载") { startDownload(model) }
+                .buttonStyle(.borderless)
+                .disabled(onDevice.isDownloading)
+        }
+    }
+
+    private func greyed(_ model: OnDeviceModel) -> Bool {
+        !onDevice.downloadedIDs.contains(model.id) && onDevice.isStorageBlocked(model)
+    }
+
+    private func startDownload(_ model: OnDeviceModel) {
+        #if os(iOS)
+        if onDevice.store.isOnMeteredNetwork {
+            pendingCellular = model
+            return
+        }
+        #endif
+        onDevice.download(model)
+    }
+
+    private func sizeText(_ bytes: Int64) -> String {
+        String(format: "%.1f GB", Double(bytes) / 1_000_000_000)
+    }
+
+    private var deleteTitle: LocalizedStringKey {
+        "删除 \(pendingDelete?.displayName ?? "")？"
+    }
+
+    private var deletePrompt: Binding<Bool> {
+        Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } })
+    }
+
+    #if os(iOS)
+    private var cellularPrompt: Binding<Bool> {
+        Binding(get: { pendingCellular != nil }, set: { if !$0 { pendingCellular = nil } })
+    }
+    #endif
+}
+

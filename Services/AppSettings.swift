@@ -12,6 +12,8 @@ private let recommendedServerURL = "http://127.0.0.1:1234/v1"
 enum ModelProvider: String, CaseIterable, Identifiable {
     case local
     case openAI
+    /// Weights live in the app; no network request is made for any task.
+    case onDevice
 
     var id: String { rawValue }
 }
@@ -75,6 +77,8 @@ final class AppSettings: ObservableObject {
     @Published var modelID: String { didSet { save("modelID", modelID) } }
     @Published var accessToken: String { didSet { KeychainSecret.store(accessToken) } }
     @Published var openAIModelID: String { didSet { save("openAIModelID", openAIModelID) } }
+    /// Catalog id of the downloaded model `.onDevice` runs; empty means nothing selected.
+    @Published var onDeviceModelID: String { didSet { save("onDeviceModelID", onDeviceModelID) } }
     @Published var openAIKey: String { didSet { KeychainSecret.store(openAIKey, account: KeychainSecret.openAIAccount) } }
     @Published var openAIConsent: Bool { didSet { save("openAIConsent", openAIConsent) } }
     @Published var jobTitle: String { didSet { save("jobTitle", jobTitle) } }
@@ -99,6 +103,7 @@ final class AppSettings: ObservableObject {
         modelID = d.string(forKey: "modelID") ?? ""
         accessToken = KeychainSecret.read() ?? ""
         openAIModelID = d.string(forKey: "openAIModelID") ?? ""
+        onDeviceModelID = d.string(forKey: "onDeviceModelID") ?? ""
         openAIKey = KeychainSecret.read(account: KeychainSecret.openAIAccount) ?? ""
         openAIConsent = d.object(forKey: "openAIConsent") as? Bool ?? false
         jobTitle = d.string(forKey: "jobTitle") ?? "IKEA Country Replenishment & Inventory Leader"

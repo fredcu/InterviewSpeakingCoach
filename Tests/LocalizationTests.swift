@@ -62,6 +62,23 @@ final class LocalizationTests: XCTestCase {
                        "模型返回空内容。请加载 Instruct/非 Thinking 模型后重试。")
     }
 
+    func testOnDeviceStringsHaveEnglishText() {
+        UserDefaults.standard.set("en", forKey: "appLanguage")
+        XCTAssertEqual(L("本机"), "On device")
+        XCTAssertEqual(L("本机模型"), "On-device models")
+        XCTAssertEqual(L("已下载"), "Downloaded")
+        XCTAssertEqual(L("可下载"), "Available")
+        XCTAssertEqual(L("下载"), "Download")
+        XCTAssertEqual(L("存储不足"), "Not enough storage")
+        XCTAssertEqual(L("使用蜂窝网络下载？"), "Download over cellular?")
+        XCTAssertEqual(L("端侧生成被中断：应用进入后台"),
+                       "On-device generation was interrupted: the app went to the background")
+
+        UserDefaults.standard.set("zh-Hans", forKey: "appLanguage")
+        XCTAssertEqual(L("本机"), "本机")
+        XCTAssertEqual(L("存储不足"), "存储不足")
+    }
+
     func testEnglishStringsTableCoversTheCatalogWithoutUntranslatedValues() throws {
         let bundle = Bundle.main
         let table = try XCTUnwrap(bundle.url(forResource: "Localizable",

@@ -25,6 +25,17 @@ enum LLMTask: String {
     case wordDrillFeedback
 }
 
+/// Runs one request on a model that lives in the app. Installed by the app at launch so
+/// `LLMClient` (also compiled by `tools/ondevice-eval`) never references the MLX layer.
+typealias OnDeviceGenerator = @Sendable (_ modelID: String,
+                                         _ task: LLMTask,
+                                         _ system: String,
+                                         _ user: String) async throws -> String
+
+enum OnDeviceHook {
+    nonisolated(unsafe) static var generator: OnDeviceGenerator?
+}
+
 struct LLMConfiguration {
     static let openAIBaseURL = "https://api.openai.com/v1"
 
@@ -63,6 +74,11 @@ struct LLMConfiguration {
             serverURL = Self.openAIBaseURL
             modelID = settings.openAIModelID
             token = settings.openAIKey
+        case .onDevice:
+            // No URL and no token: the model runs in-process and never touches the network.
+            serverURL = ""
+            modelID = settings.onDeviceModelID
+            token = ""
         }
         jobTitle = settings.jobTitle
         jobDescription = settings.jobDescription
@@ -74,13 +90,17 @@ struct LLMClient {
     let configuration: LLMConfiguration
     let session: URLSession
     let usageLogURL: URL?
+    /// Non-nil only for `.onDevice`; nil means the MLX layer was never wired up.
+    let onDevice: OnDeviceGenerator?
 
     init(configuration: LLMConfiguration,
          session: URLSession = .shared,
-         usageLogURL: URL? = nil) {
+         usageLogURL: URL? = nil,
+         onDevice: OnDeviceGenerator? = OnDeviceHook.generator) {
         self.configuration = configuration
         self.session = session
         self.usageLogURL = usageLogURL
+        self.onDevice = onDevice
     }
 
     private var baseURL: URL? {
@@ -92,12 +112,18 @@ struct LLMClient {
     }
 
     func connectivityCheck() async throws -> String {
-        let items = try await availableModels()
         switch configuration.provider {
+        case .onDevice:
+            // Never touches the network: the "connection" is the selected local model.
+            let model = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !model.isEmpty else { throw LLMError.serverError(L("请先在设置里选择一个本机模型")) }
+            return L("已选择 \(model)")
         case .local:
+            let items = try await availableModels()
             guard let first = items.first else { throw LLMError.serverError(L("未发现已加载/可用模型")) }
             return L("已连接：\(items.count) 个模型；首选 \(first)")
         case .openAI:
+            let items = try await availableModels()
             var text = L("已连接 OpenAI")
             let model = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
             if !model.isEmpty {
@@ -386,6 +412,10 @@ struct LLMClient {
     }
 
     private func complete(system: String, user: String, task: LLMTask) async throws -> String {
+        // The on-device path never builds a URL, sends no request and writes no usage line.
+        if configuration.provider == .onDevice {
+            return try await completeOnDevice(system: system, user: user, task: task)
+        }
         guard let url = baseURL?.appendingPathComponent("chat").appendingPathComponent("completions") else {
             throw LLMError.invalidServerURL
         }
@@ -406,6 +436,9 @@ struct LLMClient {
                 throw LLMError.serverError(L("请填写 OpenAI 模型 ID"))
             }
             selected = model
+        case .onDevice:
+            // Routed to `completeOnDevice` above; on-device work never reaches the network.
+            throw LLMError.serverError(L("端侧模型不走网络请求"))
         }
         let messages: [ChatMessage] = [.init(role: "system", content: system),
                                       .init(role: "user", content: user)]
@@ -419,6 +452,8 @@ struct LLMClient {
             // Some OpenAI models reject temperature and max_tokens.
             payload = ChatCompletionRequest(model: selected, messages: messages,
                                             max_completion_tokens: 3000)
+        case .onDevice:
+            throw LLMError.serverError(L("端侧模型不走网络请求"))
         }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -438,6 +473,30 @@ struct LLMClient {
         guard !trimmed.isEmpty else { throw LLMError.emptyResponse }
         recordUsage(decoded.usage, model: selected, task: task)
         return content
+    }
+
+    /// One request against the selected on-device model. Failures are reported, never papered over
+    /// by falling back to LM Studio or OpenAI.
+    private func completeOnDevice(system: String, user: String, task: LLMTask) async throws -> String {
+        let modelID = configuration.modelID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !modelID.isEmpty else {
+            throw LLMError.serverError(L("请先在设置里选择一个本机模型"))
+        }
+        guard let onDevice else {
+            throw LLMError.serverError(L("端侧模型不可用：未接线"))
+        }
+        do {
+            let text = try await onDevice(modelID, task, system, user)
+            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw LLMError.emptyResponse
+            }
+            return text
+        } catch let error as LLMError {
+            // Includes the background interruption, which the caller shows unchanged.
+            throw error
+        } catch {
+            throw LLMError.serverError(L("端侧模型不可用：\(error.localizedDescription)"))
+        }
     }
 
     private func recordUsage(_ usage: ChatCompletionResponse.Usage?, model: String, task: LLMTask) {

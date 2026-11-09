@@ -14,11 +14,32 @@ settings:
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: GAFSTKL3RH
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+packages:
+  mlx-swift-lm:
+    url: https://github.com/ml-explore/mlx-swift-lm
+    exactVersion: 3.32.3
+  swift-huggingface:
+    url: https://github.com/huggingface/swift-huggingface
+    from: 0.9.0
+  swift-transformers:
+    url: https://github.com/huggingface/swift-transformers
+    from: 1.3.0
 targets:
   InterviewSpeakingCoach-macOS:
     type: application
     platform: macOS
     sources: [App, Models, Services, ViewModels, Views, Resources]
+    dependencies:
+      - package: mlx-swift-lm
+        product: MLXLLM
+      - package: mlx-swift-lm
+        product: MLXLMCommon
+      - package: mlx-swift-lm
+        product: MLXHuggingFace
+      - package: swift-huggingface
+        product: HuggingFace
+      - package: swift-transformers
+        product: Tokenizers
     settings:
       base:
         PRODUCT_NAME: InterviewSpeakingCoach
@@ -31,12 +52,24 @@ targets:
     type: application
     platform: iOS
     sources: [App, Models, Services, ViewModels, Views, Resources]
+    dependencies:
+      - package: mlx-swift-lm
+        product: MLXLLM
+      - package: mlx-swift-lm
+        product: MLXLMCommon
+      - package: mlx-swift-lm
+        product: MLXHuggingFace
+      - package: swift-huggingface
+        product: HuggingFace
+      - package: swift-transformers
+        product: Tokenizers
     settings:
       base:
         PRODUCT_NAME: InterviewSpeakingCoach
         PRODUCT_MODULE_NAME: InterviewSpeakingCoach
         PRODUCT_BUNDLE_IDENTIFIER: net.icuai.interviewspeakingcoach.ios
         INFOPLIST_FILE: Support/iOS-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Support/iOS.entitlements
         TARGETED_DEVICE_FAMILY: '1,2'
   InterviewSpeakingCoachTests-macOS:
     type: bundle.unit-test

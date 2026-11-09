@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "%@ 大小不符：应为 %lld，实际 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ size mismatch: expected %lld, actual %lld"
+          }
+        }
+      }
+    },
+    "%@ 校验失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ failed verification"
+          }
+        }
+      }
+    },
     "%lld / %lld 题": {
       "localizations": {
         "en": {
@@ -181,6 +201,26 @@
         }
       }
     },
+    "下载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "下载请求失败：HTTP %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download request failed: HTTP %lld"
+          }
+        }
+      }
+    },
     "严格模拟": {
       "localizations": {
         "en": {
@@ -257,6 +297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use OpenAI"
+          }
+        }
+      }
+    },
+    "使用蜂窝网络下载？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download over cellular?"
           }
         }
       }
@@ -411,6 +461,16 @@
         }
       }
     },
+    "删除 %@？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@?"
+          }
+        }
+      }
+    },
     "删除失败": {
       "localizations": {
         "en": {
@@ -511,6 +571,16 @@
         }
       }
     },
+    "可下载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        }
+      }
+    },
     "合并": {
       "localizations": {
         "en": {
@@ -577,6 +647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Answers"
+          }
+        }
+      }
+    },
+    "存储不足": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough storage"
           }
         }
       }
@@ -761,12 +841,42 @@
         }
       }
     },
+    "已下载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "已取消下载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download cancelled"
+          }
+        }
+      }
+    },
     "已导入。超过 9000 字符的部分不会发给模型。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Imported. Anything beyond 9000 characters isn't sent to the model."
+          }
+        }
+      }
+    },
+    "已有下载在进行": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A download is already running"
           }
         }
       }
@@ -807,6 +917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connected: %lld models; using %@"
+          }
+        }
+      }
+    },
+    "已选择 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected %@"
           }
         }
       }
@@ -951,6 +1071,26 @@
         }
       }
     },
+    "拒绝删除模型目录之外的路径：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refusing to delete a path outside the models directory: %@"
+          }
+        }
+      }
+    },
+    "拒绝非 https 的下载地址：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refusing a non-https download address: %@"
+          }
+        }
+      }
+    },
     "招聘描述（JD）": {
       "localizations": {
         "en": {
@@ -1071,6 +1211,16 @@
         }
       }
     },
+    "无法获取模型文件清单：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not fetch the model file list: %@"
+          }
+        }
+      }
+    },
     "无法解析模型返回的内容。": {
       "localizations": {
         "en": {
@@ -1181,6 +1331,36 @@
         }
       }
     },
+    "本机": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On device"
+          }
+        }
+      }
+    },
+    "本机模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device models"
+          }
+        }
+      }
+    },
+    "本机模型尚未下载：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model is not downloaded: %@"
+          }
+        }
+      }
+    },
     "标准音": {
       "localizations": {
         "en": {
@@ -1227,6 +1407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model ID (blank uses the first model)"
+          }
+        }
+      }
+    },
+    "模型文件清单为空": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model file list is empty"
           }
         }
       }
@@ -1391,6 +1581,16 @@
         }
       }
     },
+    "目录里没有这个本机模型：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No such on-device model in the catalog: %@"
+          }
+        }
+      }
+    },
     "目标岗位": {
       "localizations": {
         "en": {
@@ -1437,6 +1637,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sample answer"
+          }
+        }
+      }
+    },
+    "端侧模型不可用：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device model unavailable: %@"
+          }
+        }
+      }
+    },
+    "端侧模型不可用：未接线": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device model unavailable: not wired up"
+          }
+        }
+      }
+    },
+    "端侧模型不走网络请求": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device models never use network requests"
+          }
+        }
+      }
+    },
+    "端侧生成被中断：应用进入后台": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device generation was interrupted: the app went to the background"
           }
         }
       }
@@ -1781,6 +2021,16 @@
         }
       }
     },
+    "请先在设置里选择一个本机模型": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an on-device model in Settings first"
+          }
+        }
+      }
+    },
     "请先结束当前录音。": {
       "localizations": {
         "en": {
@@ -2027,6 +2277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The question can't be empty."
+          }
+        }
+      }
+    },
+    "需要下载 %@。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ will be downloaded."
           }
         }
       }

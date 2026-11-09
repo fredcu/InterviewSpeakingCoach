@@ -56,3 +56,23 @@
 - R1 的确认：`grep -n 'let pattern' Services/OnDeviceEngine.swift | od -c` 显示模式是 ` thinking[\\s\\S]*?</think>`，没有 `<think>`；`Tests/OnDeviceTests.swift:680` 的输入同样是 ` thinkingreasoning</think>`。
 - 读了 `OnDeviceEngine.swift` 全文、`OnDeviceModels.swift` 全文、`SettingsView.swift` 和三个接线文件的 diff，以及 `OnDeviceStore.swift` 的下载、校验、删除部分。
 - 没有下载模型，没有在模拟器或真机上运行。
+
+---
+
+## 返工第 1 次的审核（2026-11-10）
+
+- **结论：** **通过**（返工 1 次后，执行端：外部执行端）。由审核方提交，下一步审核方在 Fred 确认后装到他的 iPhone 上。
+
+### R1–R4 核对
+
+- **R1** 正则改成 `<think[\s\S]*?</think>`，另外处理了只有开标签的情况。执行端的环境会吃掉 `<think>` 里的 `>`，所以测试输入写成了 `<thinkreasoning</think>`，不是真实格式。我用真正的 `<think>…</think>` 单独跑了一遍（脚本在 scratchpad，把 `OnDeviceThinkStripper` 原样拷过去）：完整块、多行、只有开标签、Qwen 模板常见的空块 `<think>\n\n</think>` 四种都正确去掉，`hadThinkTags` 为真；纯文本为假。✓ 测试输入不是真实格式这一点不返工，记在这里。
+- **R2** `OnDeviceScreenAwake` 计数器。生成在 `acquire` 之后 `begin`，成功和失败两个出口各 `end` 一次，中间没有其他出口；下载的 `begin` / `endDownload` 在成功、失败、取消三条路径上都配对。✓
+- **R3** 删除失败时保留这一行、显示错误，日志记 `bytes: null` 和 `error`。测试用的是真实的权限错误。✓
+- **R4** `handleBackground` 只要引擎在忙就设标记，`acquire` 时清零；加载返回后检查标记，被设置就丢掉刚加载的权重并抛中断错误。测试用可阻塞的桩加载器，断言没有调用生成。只为测试加的 `loader` 注入点可以接受。✓ 排队中的请求也会被一起取消（遗留问题 3），这是对的。
+
+### 审核方实际运行（返工第 1 次）
+
+- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1-r1-review/dd.noindex test` → `Executed 145 tests, with 1 test skipped and 0 failures`；R1–R4 的 4 个用例都 `passed`。
+- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-OD-1-r1-review/dd.noindex build` → `** BUILD SUCCEEDED **`。
+- 评测工程没有重跑：本轮没改 `LLMClient.swift` / `AppSettings.swift` / `UsageLog.swift`，上一轮我已确认能编译。
+- 用 `swift` 脚本按真实 `<think>` 格式验证 R1（见上）。
