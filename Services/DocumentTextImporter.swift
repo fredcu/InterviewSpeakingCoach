@@ -23,6 +23,25 @@ enum DocumentTextImporter {
             .replacingOccurrences(of: "\r", with: "\n")
     }
 
+    /// What a pasted or imported text should do to a field that already has content.
+    enum PasteOutcome: Equatable {
+        /// Nothing to do: the text is only whitespace, or identical to what is already there.
+        case ignore
+        /// The field is empty, so the text goes in without asking.
+        case apply(String)
+        /// The field has different text, so ask before replacing it.
+        case confirm(String)
+    }
+
+    /// One rule for both the paste button and the file importer.
+    static func pasteResult(existing: String, pasted: String) -> PasteOutcome {
+        let incoming = normalizeText(pasted).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !incoming.isEmpty else { return .ignore }
+        let current = normalizeText(existing).trimmingCharacters(in: .whitespacesAndNewlines)
+        if current == incoming { return .ignore }
+        return current.isEmpty ? .apply(incoming) : .confirm(incoming)
+    }
+
     enum ImportError: LocalizedError {
         case cannotReadPDF
         var errorDescription: String? { L("无法提取 PDF 文字（扫描件可能需要 OCR）。") }

@@ -10,6 +10,7 @@ struct InterviewSpeakingCoachApp: App {
     @StateObject private var settings: AppSettings
     @StateObject private var coach: InterviewCoach
     @StateObject private var onDevice: OnDeviceModels
+    @StateObject private var jobs: JobsModel
 
     /// One engine per launch; the hook and the models page share it.
     private static let engine = OnDeviceEngine()
@@ -23,6 +24,7 @@ struct InterviewSpeakingCoachApp: App {
         _settings = StateObject(wrappedValue: settings)
         _coach = StateObject(wrappedValue: InterviewCoach())
         _onDevice = StateObject(wrappedValue: models)
+        _jobs = StateObject(wrappedValue: JobsModel(settings: settings))
 
         let engine = Self.engine
         OnDeviceHook.generator = { modelID, task, system, user in
@@ -51,10 +53,12 @@ struct InterviewSpeakingCoachApp: App {
         WindowGroup {
             RootView(settings: settings, coach: coach)
                 .environmentObject(onDevice)
+                .environmentObject(jobs)
                 .frame(minWidth: 350, minHeight: 540)
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .background else { return }
+            jobs.flush()
             Task { await Self.engine.handleBackground() }
         }
     }

@@ -82,10 +82,25 @@ enum SessionStore {
     }
 
     static func loadQuestionBank() -> [QuestionBankItem] {
-        let url = documentsDirectory().appendingPathComponent("InterviewSpeakingCoach", isDirectory: true)
-            .appendingPathComponent("QuestionBank.json")
+        loadQuestionBank(in: documentsDirectory().appendingPathComponent("InterviewSpeakingCoach", isDirectory: true))
+    }
+
+    static func loadQuestionBank(in root: URL) -> [QuestionBankItem] {
+        let url = root.appendingPathComponent("QuestionBank.json")
         guard let data = try? Data(contentsOf: url) else { return [] }
         return (try? JSONDecoder().decode([QuestionBankItem].self, from: data)) ?? []
+    }
+
+    /// Adds one item with the same rule as `QuestionBankMarkdown.merge`: a question that is already
+    /// there (ignoring case and surrounding spaces) has its answer updated instead.
+    static func addToQuestionBank(_ item: QuestionBankItem) throws -> QuestionBankMergeResult {
+        try addToQuestionBank(item, in: documentsDirectory().appendingPathComponent("InterviewSpeakingCoach", isDirectory: true))
+    }
+
+    static func addToQuestionBank(_ item: QuestionBankItem, in root: URL) throws -> QuestionBankMergeResult {
+        let merged = QuestionBankMarkdown.merge([item], into: loadQuestionBank(in: root))
+        try saveQuestionBank(merged.items, in: root)
+        return merged
     }
 
     static func saveQuestionBank(_ items: [QuestionBankItem]) throws {

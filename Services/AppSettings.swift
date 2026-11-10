@@ -82,6 +82,8 @@ final class AppSettings: ObservableObject {
     @Published var openAIKey: String { didSet { KeychainSecret.store(openAIKey, account: KeychainSecret.openAIAccount) } }
     @Published var openAIConsent: Bool { didSet { save("openAIConsent", openAIConsent) } }
     @Published var jobTitle: String { didSet { save("jobTitle", jobTitle) } }
+    /// Id of the active job in `Jobs.json`; empty means "not chosen yet".
+    @Published var activeJobID: String { didSet { save("activeJobID", activeJobID) } }
     @Published var jobDescription: String { didSet { save("jobDescription", jobDescription) } }
     @Published var jobDescriptionFilename: String { didSet { save("jobDescriptionFilename", jobDescriptionFilename) } }
     @Published var resumeNotes: String { didSet { save("resumeNotes", resumeNotes) } }
@@ -107,6 +109,7 @@ final class AppSettings: ObservableObject {
         openAIKey = KeychainSecret.read(account: KeychainSecret.openAIAccount) ?? ""
         openAIConsent = d.object(forKey: "openAIConsent") as? Bool ?? false
         jobTitle = d.string(forKey: "jobTitle") ?? "IKEA Country Replenishment & Inventory Leader"
+        activeJobID = d.string(forKey: "activeJobID") ?? ""
         jobDescription = d.string(forKey: "jobDescription") ?? ""
         jobDescriptionFilename = d.string(forKey: "jobDescriptionFilename") ?? ""
         resumeNotes = d.string(forKey: "resumeNotes") ?? ""

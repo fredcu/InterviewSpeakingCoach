@@ -1,8 +1,17 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// Which list the bank screen edits: this job's questions, or the shared question bank.
+enum QuestionBankScope {
+    case job
+    case general
+}
+
 struct QuestionBankView: View {
-    @State private var items = SessionStore.loadQuestionBank()
+    @ObservedObject var settings: AppSettings
+    @ObservedObject var jobs: JobsModel
+    let scope: QuestionBankScope
+    @State private var items: [QuestionBankItem] = []
     @State private var editingItem: QuestionBankItem?
     @State private var importing = false
     @State private var pendingImport: [QuestionBankItem] = []
@@ -38,8 +47,16 @@ struct QuestionBankView: View {
                 }
             }
         }
-        .navigationTitle("题库")
+        .navigationTitle(scope == .job ? L("本岗位题目") : L("通用题目"))
+        .onAppear { reload() }
         .toolbar {
+            PasteButton(payloadType: String.self) { strings in
+                guard let pasted = strings.first else { return }
+                Task { @MainActor in
+                    beginImport(QuestionBankMarkdown.parse(pasted))
+                }
+            }
+            .labelStyle(.iconOnly)
             Menu {
                 Button("新增题目", systemImage: "plus") {
                     editingItem = QuestionBankItem(question: "", modelAnswer: "")
@@ -51,16 +68,11 @@ struct QuestionBankView: View {
             }
         }
         .sheet(item: $editingItem) { item in
-            QuestionBankEditor(item: item, onSave: save)
+            QuestionBankEditor(item: item, settings: settings, onSave: save)
         }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [Self.markdownType]) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: [Self.markdownType, .plainText]) { result in
             do {
-                pendingImport = QuestionBankMarkdown.parse(try DocumentTextImporter.read(url: result.get()))
-                guard !pendingImport.isEmpty else {
-                    showAlert(title: L("没有题目"), message: L("文件中没有以 ## 开头的问题。"))
-                    return
-                }
-                choosingImportMode = true
+                beginImport(QuestionBankMarkdown.parse(try DocumentTextImporter.read(url: result.get())))
             } catch {
                 showAlert(title: L("导入失败"), message: error.localizedDescription)
             }
@@ -89,6 +101,24 @@ struct QuestionBankView: View {
         }
     }
 
+    @MainActor
+    private func reload() {
+        switch scope {
+        case .job: items = jobs.activeJob?.questions ?? []
+        case .general: items = SessionStore.loadQuestionBank()
+        }
+    }
+
+    @MainActor
+    private func persist(_ updated: [QuestionBankItem]) throws {
+        switch scope {
+        case .general:
+            try SessionStore.saveQuestionBank(updated)
+        case .job:
+            if let id = jobs.activeJob?.id { try jobs.setQuestions(updated, for: id) }
+        }
+    }
+
     private func save(_ item: QuestionBankItem) throws {
         let normalizedQuestion = item.question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalizedQuestion.isEmpty else { throw QuestionBankError.emptyQuestion }
@@ -98,7 +128,7 @@ struct QuestionBankView: View {
         } else {
             updated.append(QuestionBankItem(id: item.id, question: normalizedQuestion, modelAnswer: item.modelAnswer))
         }
-        try SessionStore.saveQuestionBank(updated)
+        try persist(updated)
         items = updated
         editingItem = nil
     }
@@ -106,11 +136,20 @@ struct QuestionBankView: View {
     private func delete(_ item: QuestionBankItem) {
         let updated = items.filter { $0.id != item.id }
         do {
-            try SessionStore.saveQuestionBank(updated)
+            try persist(updated)
             items = updated
         } catch {
             showAlert(title: L("删除失败"), message: error.localizedDescription)
         }
+    }
+
+    private func beginImport(_ parsed: [QuestionBankItem]) {
+        pendingImport = parsed
+        guard !parsed.isEmpty else {
+            showAlert(title: L("没有题目"), message: L("没有找到以 ## 或 ### 开头的问题。"))
+            return
+        }
+        choosingImportMode = true
     }
 
     private func mergeImported() {
@@ -124,7 +163,7 @@ struct QuestionBankView: View {
 
     private func finishImport(_ updated: [QuestionBankItem], message: String) {
         do {
-            try SessionStore.saveQuestionBank(updated)
+            try persist(updated)
             items = updated
             pendingImport = []
             showAlert(title: L("导入完成"), message: message)
@@ -144,15 +183,25 @@ private struct QuestionBankEditor: View {
     @State private var question: String
     @State private var answer: String
     @State private var errorMessage: String?
+    @State private var generating = false
+    @State private var generationError: String?
+    @State private var generationTask: Task<Void, Never>?
 
     let item: QuestionBankItem
+    let settings: AppSettings
     let onSave: (QuestionBankItem) throws -> Void
 
-    init(item: QuestionBankItem, onSave: @escaping (QuestionBankItem) throws -> Void) {
+    init(item: QuestionBankItem, settings: AppSettings, onSave: @escaping (QuestionBankItem) throws -> Void) {
         self.item = item
+        self.settings = settings
         self.onSave = onSave
         _question = State(initialValue: item.question)
         _answer = State(initialValue: item.modelAnswer)
+    }
+
+    private var canGenerate: Bool {
+        !question.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     var body: some View {
@@ -160,6 +209,19 @@ private struct QuestionBankEditor: View {
             Form {
                 TextField("问题", text: $question)
                 TextEditor(text: $answer).frame(minHeight: 220)
+                if canGenerate {
+                    if generating {
+                        ProgressView()
+                    } else {
+                        Button("生成示范回答") { generate() }
+                            .buttonStyle(.borderless)
+                    }
+                    if let generationError {
+                        Text(generationError)
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+                }
             }
             .navigationTitle(item.question.isEmpty ? L("新增题目") : L("编辑题目"))
             .toolbar {
@@ -177,6 +239,33 @@ private struct QuestionBankEditor: View {
                 Button("确定", role: .cancel) { errorMessage = nil }
             } message: {
                 Text(errorMessage ?? L("未知错误"))
+            }
+            .onDisappear {
+                generationTask?.cancel()
+                generationTask = nil
+                generating = false
+            }
+        }
+    }
+
+    /// Fills the answer box only; saving stays Fred's decision.
+    @MainActor
+    private func generate() {
+        let question = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !question.isEmpty else { return }
+        generating = true
+        generationError = nil
+        let configuration = LLMConfiguration(from: settings)
+        generationTask = Task {
+            do {
+                let generated = try await LLMClient(configuration: configuration).modelAnswer(question: question)
+                guard !Task.isCancelled else { return }
+                answer = generated
+                generating = false
+            } catch {
+                guard !Task.isCancelled else { return }
+                generationError = error.localizedDescription
+                generating = false
             }
         }
     }

@@ -5,8 +5,13 @@ struct InterviewView: View {
     @ObservedObject var coach: InterviewCoach
     var onPracticeUnclearWords: ((InterviewExchange) -> Void)? = nil
     @Environment(\.scenePhase) private var scenePhase
+    @EnvironmentObject private var jobs: JobsModel
     @State private var showingPicker = false
     @State private var bank: [QuestionBankItem] = []
+    @State private var jobQuestions: [QuestionBankItem] = []
+    @State private var generalQuestions: [QuestionBankItem] = []
+    @State private var storedQuestion: String?
+    @State private var bankAlert: String?
 
     var body: some View {
         ScrollView {
@@ -39,10 +44,16 @@ struct InterviewView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Interview Speaking Coach")
-        .onAppear { bank = SessionStore.loadQuestionBank() }
-        .onChange(of: coach.phase) { _, _ in bank = SessionStore.loadQuestionBank() }
+        .onAppear { reloadQuestions() }
+        .onChange(of: coach.phase) { _, _ in reloadQuestions() }
+        .onChange(of: coach.question) { _, _ in storedQuestion = nil }
+        .onChange(of: settings.activeJobID) { _, _ in
+            // The same question gets a different answer under another job.
+            coach.clearModelAnswerCache()
+            reloadQuestions()
+        }
         .sheet(isPresented: $showingPicker) {
-            QuestionPickerView(items: bank) { picked in
+            QuestionPickerView(jobItems: jobQuestions, generalItems: generalQuestions) { picked in
                 if coach.phase == .finished { coach.reset() }
                 coach.start(settings: settings, selectedQuestions: picked)
             }
@@ -51,6 +62,37 @@ struct InterviewView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { coach.audio.stopSpeaking() }
         }
+        .alert("无法保存题目", isPresented: Binding(
+            get: { bankAlert != nil },
+            set: { if !$0 { bankAlert = nil } }
+        )) {
+            Button("确定", role: .cancel) { bankAlert = nil }
+        } message: {
+            Text(bankAlert ?? "")
+        }
+    }
+
+    @MainActor
+    private func saveToBank() {
+        guard let answer = coach.currentModelAnswer else { return }
+        do {
+            if try jobs.addToActiveJobQuestions(QuestionBankItem(question: coach.question,
+                                                                 modelAnswer: answer)) == nil {
+                bankAlert = L("未知错误")
+                return
+            }
+            reloadQuestions()
+            storedQuestion = coach.question
+        } catch {
+            bankAlert = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func reloadQuestions() {
+        generalQuestions = SessionStore.loadQuestionBank()
+        jobQuestions = jobs.activeJob?.questions ?? []
+        bank = JobStore.combinedQuestions(job: jobQuestions, general: generalQuestions)
     }
 
     private var header: some View {
@@ -59,8 +101,7 @@ struct InterviewView: View {
                 .font(.caption.weight(.bold))
                 .tracking(1.7)
                 .foregroundStyle(.secondary)
-            Text(settings.jobTitle)
-                .font(.title2.bold())
+            jobTitleView
             HStack(spacing: 8) {
                 Label(settings.strictMode ? L("严格模拟") : L("逐题反馈"), systemImage: "person.fill.questionmark")
                 Text("·")
@@ -70,6 +111,37 @@ struct InterviewView: View {
             .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// One job: plain text. Several jobs: a menu, locked while an interview is running.
+    @ViewBuilder
+    private var jobTitleView: some View {
+        if jobs.jobs.count > 1 {
+            Menu {
+                ForEach(jobs.jobs) { job in
+                    Button {
+                        jobs.select(job.id)
+                    } label: {
+                        if job.id.uuidString == settings.activeJobID {
+                            Label(job.title, systemImage: "checkmark")
+                        } else {
+                            Text(verbatim: job.title)
+                        }
+                    }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(settings.jobTitle)
+                        .font(.title2.bold())
+                    Image(systemName: "chevron.down")
+                        .font(.title3)
+                }
+            }
+            .disabled(coach.phase != .idle && coach.phase != .finished)
+        } else {
+            Text(settings.jobTitle)
+                .font(.title2.bold())
+        }
     }
 
     private func progress(_ session: InterviewSession) -> some View {
@@ -156,6 +228,16 @@ struct InterviewView: View {
                         .textSelection(.enabled)
                 }
                 .frame(maxHeight: 220)
+                if coach.currentModelAnswerSource == .generated {
+                    if storedQuestion == coach.question {
+                        Button("已存入题库") {}
+                            .buttonStyle(.borderless)
+                            .disabled(true)
+                    } else {
+                        Button("存入题库") { saveToBank() }
+                            .buttonStyle(.borderless)
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: 220, alignment: .topLeading)

@@ -19,7 +19,7 @@ final class PronunciationCoach: ObservableObject {
         self.audio = audio
         self.interviewCoach = interviewCoach
         self.settings = settings
-        let sentences = PronunciationPractice.sentences(from: SessionStore.loadQuestionBank())
+        let sentences = PronunciationPractice.sentences(from: JobStore.loadPracticeQuestions(activeJobID: settings.activeJobID))
         sentence = sentences.randomElement() ?? PronunciationPractice.fallbackSentences[0]
     }
 
@@ -33,7 +33,7 @@ final class PronunciationCoach: ObservableObject {
 
     func changeSentence() {
         guard !isRecording else { return }
-        let sentences = PronunciationPractice.sentences(from: SessionStore.loadQuestionBank())
+        let sentences = PronunciationPractice.sentences(from: JobStore.loadPracticeQuestions(activeJobID: settings.activeJobID))
         let choices = PronunciationPractice.choices(from: sentences, excluding: sentence.text)
         guard let next = choices.randomElement() else { return }
         guard next.text != sentence.text else { return }
@@ -45,7 +45,7 @@ final class PronunciationCoach: ObservableObject {
 
     func refreshSentenceIfNeeded() {
         guard !isRecording else { return }
-        let sentences = PronunciationPractice.sentences(from: SessionStore.loadQuestionBank())
+        let sentences = PronunciationPractice.sentences(from: JobStore.loadPracticeQuestions(activeJobID: settings.activeJobID))
         let next = PronunciationPractice.refreshedSentence(current: sentence,
                                                           from: sentences,
                                                           at: Int.random(in: 0..<sentences.count))

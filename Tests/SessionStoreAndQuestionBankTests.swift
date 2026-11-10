@@ -48,22 +48,75 @@ final class SessionStoreAndQuestionBankTests: XCTestCase {
                                                               now: now), ["orphan.m4a"])
     }
 
-    func testQuestionBankMarkdownIgnoresPreambleAndKeepsNestedHeadingsAndEmptyAnswers() {
+    func testQuestionBankMarkdownTreatsNestedHeadingsAsQuestionsAndDropsDocumentTitles() {
         let markdown = """
 # Title
 Ignored introduction.
 ##  Tell me about forecasting.  
 First paragraph.
 
-### Detail stays in the answer.
-# A hash line also stays.
+### Detail is now a question.
+# A hash line ends the previous question.
 ## Describe a delay.
 """
         let items = QuestionBankMarkdown.parse(markdown)
 
-        XCTAssertEqual(items.map(\.question), ["Tell me about forecasting.", "Describe a delay."])
-        XCTAssertEqual(items[0].modelAnswer, "First paragraph.\n\n### Detail stays in the answer.\n# A hash line also stays.")
-        XCTAssertEqual(items[1].modelAnswer, "")
+        XCTAssertEqual(items.map(\.question),
+                       ["Tell me about forecasting.", "Detail is now a question.", "Describe a delay."])
+        XCTAssertEqual(items.map(\.modelAnswer), ["First paragraph.", "", ""])
+    }
+
+    func testQuestionBankMarkdownAcceptsThreeQuestionHeadingLevels() {
+        let markdown = """
+# Question bank
+## Second level?
+Answer two.
+### Third level?
+Answer three.
+#### Fourth level?
+Answer four.
+# Another title
+Text under a title is ignored.
+## After the title?
+"""
+        let items = QuestionBankMarkdown.parse(markdown)
+
+        XCTAssertEqual(items.map(\.question),
+                       ["Second level?", "Third level?", "Fourth level?", "After the title?"])
+        XCTAssertEqual(items.map(\.modelAnswer), ["Answer two.", "Answer three.", "Answer four.", ""])
+    }
+
+    func testPasteResultAppliesIgnoresOrConfirms() {
+        XCTAssertEqual(DocumentTextImporter.pasteResult(existing: "", pasted: "New JD"), .apply("New JD"))
+        XCTAssertEqual(DocumentTextImporter.pasteResult(existing: "Old JD", pasted: " \n\t "), .ignore)
+        XCTAssertEqual(DocumentTextImporter.pasteResult(existing: "Same", pasted: "Same"), .ignore)
+        XCTAssertEqual(DocumentTextImporter.pasteResult(existing: "Old JD", pasted: "New JD"), .confirm("New JD"))
+        XCTAssertEqual(DocumentTextImporter.pasteResult(existing: "", pasted: "line1\r\nline2"),
+                       .apply("line1\nline2"))
+        XCTAssertEqual(DocumentTextImporter.pasteResult(existing: "old", pasted: "a\r\nb"),
+                       .confirm("a\nb"))
+    }
+
+    func testAddToQuestionBankAddsThenUpdatesTheSameQuestion() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try SessionStore.saveQuestionBank([QuestionBankItem(question: "Existing?", modelAnswer: "old")], in: root)
+
+        let added = try SessionStore.addToQuestionBank(
+            QuestionBankItem(question: "New?", modelAnswer: "first answer"), in: root)
+        XCTAssertEqual(added.added, 1)
+        XCTAssertEqual(added.updated, 0)
+        XCTAssertEqual(SessionStore.loadQuestionBank(in: root).count, 2)
+
+        let updated = try SessionStore.addToQuestionBank(
+            QuestionBankItem(question: "  new?  ", modelAnswer: "second answer"), in: root)
+        XCTAssertEqual(updated.added, 0)
+        XCTAssertEqual(updated.updated, 1)
+
+        let items = SessionStore.loadQuestionBank(in: root)
+        XCTAssertEqual(items.count, 2)
+        XCTAssertEqual(items.first { $0.question.lowercased() == "new?" }?.modelAnswer, "second answer")
+        XCTAssertEqual(items.first { $0.question == "Existing?" }?.modelAnswer, "old")
     }
 
     func testQuestionBankMarkdownNormalizesCRLF() {
@@ -94,7 +147,7 @@ First paragraph.
     func testQuestionBankExportRoundTripsAnswersAndMarkdownBody() {
         let items = [
             QuestionBankItem(question: "Describe a planning decision.",
-                             modelAnswer: "First paragraph.\n\nSecond paragraph with #tag.\n### This is answer text."),
+                             modelAnswer: "First paragraph.\n\nSecond paragraph with #tag.\nIn-depth: this is answer text."),
             QuestionBankItem(question: "Tell me about a delay.", modelAnswer: "")
         ]
 

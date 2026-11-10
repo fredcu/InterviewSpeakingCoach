@@ -5,6 +5,8 @@ struct InterviewSession: Codable, Identifiable {
     var startedAt: Date = Date()
     var finishedAt: Date?
     var jobTitle: String
+    /// The job this session belongs to; older records have no value.
+    var jobID: UUID? = nil
     var strictMode: Bool
     var targetQuestions: Int
     var exchanges: [InterviewExchange] = []
@@ -56,9 +58,15 @@ enum QuestionBankMarkdown {
         var answer: [String] = []
 
         for line in normalized.components(separatedBy: "\n") {
-            if line.hasPrefix("## ") {
+            if let heading = questionHeading(in: line) {
                 if let question { entries.append((question, answer)) }
-                question = String(line.dropFirst(3)).trimmingCharacters(in: .whitespacesAndNewlines)
+                question = heading
+                answer = []
+            } else if line.hasPrefix("# ") {
+                // A level-1 heading is the document title: it ends the current question and is
+                // never part of an answer.
+                if let question { entries.append((question, answer)) }
+                question = nil
                 answer = []
             } else if question != nil {
                 answer.append(line)
@@ -72,6 +80,14 @@ enum QuestionBankMarkdown {
                                     modelAnswer: answer.joined(separator: "\n")
                                         .trimmingCharacters(in: .whitespacesAndNewlines))
         }
+    }
+
+    /// `## `, `### ` and `#### ` all start a question; `# ` is the document title.
+    private static func questionHeading(in line: String) -> String? {
+        for marker in ["#### ", "### ", "## "] where line.hasPrefix(marker) {
+            return String(line.dropFirst(marker.count)).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return nil
     }
 
     static func render(_ items: [QuestionBankItem]) -> String {

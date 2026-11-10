@@ -29,3 +29,32 @@
 
 - 「当前岗位」Picker 只有 1 个岗位时也显示：按规格保留。
 - `flush()` 里 `try? JobStore.save` 失败不提示：本次不改。
+
+---
+
+# 返工第 1 次审核（执行端：外部执行端）
+
+- **审核方**：Claude 主会话（2026-11-10）
+- **结论**：**通过**
+
+## 核对
+
+- R1：`JobStore.load` 返回 `.missing` / `.loaded` / `.unreadable`，`[]` 算缺失。读不出来时先改名为 `Jobs.unreadable-<时间>.json` 再迁移；改名失败则 `canWriteJobs = false`，所有写盘（`flush`、增删、存题）都跳过。`loadPracticeQuestions` 读不出来时只给通用题。测试用可注入的 `moveFile` 模拟改名失败，确认 `Jobs.json` 字节不变、目录里没有多出文件。
+- R2：设置页 Picker、「新增岗位」「删除此岗位」在 `phase` 不是 `.idle` / `.finished` 时禁用。
+- R3：`clearModelAnswerCache()` 清显示答案、来源、错误、生成状态，并递增 `answerGeneration`；生成的 `Task` 返回时计数变了就丢弃结果。`reset()` 同样递增。
+- R4：旧词条已删，`LocalizationTests` 检查它不在。
+
+## 审核方自己运行
+
+```
+$ xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-review-JP-1r1/dd.noindex test
+	 Executed 167 tests, with 1 test skipped and 0 failures (0 unexpected)
+** TEST SUCCEEDED **
+```
+
+iOS 构建、评测工程编译以执行端报告为准。
+
+## 记下来、不要求改
+
+- 改名失败的那次启动里，存题、改 JD 在界面上看起来成功，但没写盘（规格如此，路径极少见）。
+- 真机迁移未测：装机前审核方先备份 App 数据容器，装后核对岗位、题库、历史。

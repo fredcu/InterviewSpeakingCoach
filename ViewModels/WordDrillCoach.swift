@@ -444,7 +444,7 @@ final class WordDrillCoach: ObservableObject {
     }
 
     private func loadQuestionSentences() {
-        questionSentences = PronunciationPractice.sentences(from: SessionStore.loadQuestionBank())
+        questionSentences = PronunciationPractice.sentences(from: JobStore.loadPracticeQuestions(activeJobID: settings.activeJobID))
     }
 
     private var feedbackAlternatives: [String] = []

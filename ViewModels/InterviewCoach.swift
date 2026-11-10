@@ -28,6 +28,7 @@ final class InterviewCoach: ObservableObject {
     private var currentBankItem: QuestionBankItem?
     private var modelAnswerCache: [String: String] = [:]
     private var generatingAnswerFor: String?
+    private var answerGeneration = 0
     private var pendingNextQuestion: PendingNextQuestion?
     private var isPickedMode = false
     @Published private(set) var isRetrying = false
@@ -122,7 +123,7 @@ final class InterviewCoach: ObservableObject {
                                                        remainingBankQuestions: Array(picked.dropFirst()))
         } else {
             initialQuestion = Self.selectInitialQuestion(firstQuestion: firstQuestion,
-                                                         bankQuestions: SessionStore.loadQuestionBank().shuffled())
+                                                         bankQuestions: JobStore.loadPracticeQuestions(activeJobID: settings.activeJobID).shuffled())
         }
         remainingBankQuestions = initialQuestion.remainingBankQuestions
         currentBankItem = nil
@@ -138,6 +139,7 @@ final class InterviewCoach: ObservableObject {
         phase = .connecting
         let config = LLMConfiguration(from: settings)
         session = InterviewSession(jobTitle: settings.jobTitle,
+                                   jobID: UUID(uuidString: settings.activeJobID),
                                    strictMode: settings.strictMode,
                                    targetQuestions: isPickedMode ? (selectedQuestions?.count ?? 0) : settings.targetQuestions)
         Task {
@@ -252,12 +254,14 @@ final class InterviewCoach: ObservableObject {
 
         let requestedQuestion = question
         let client = LLMClient(configuration: LLMConfiguration(from: settings))
+        let generation = answerGeneration
         generatingAnswerFor = requestedQuestion
         isGeneratingModelAnswer = true
         modelAnswerError = nil
         Task {
             do {
                 let answer = try await client.modelAnswer(question: requestedQuestion)
+                guard answerGeneration == generation else { return }
                 modelAnswerCache[requestedQuestion] = answer
                 if question == requestedQuestion {
                     currentModelAnswer = answer
@@ -265,12 +269,15 @@ final class InterviewCoach: ObservableObject {
                     isGeneratingModelAnswer = false
                 }
             } catch {
+                guard answerGeneration == generation else { return }
                 if question == requestedQuestion {
                     modelAnswerError = error.localizedDescription
                     isGeneratingModelAnswer = false
                 }
             }
-            if generatingAnswerFor == requestedQuestion { generatingAnswerFor = nil }
+            if answerGeneration == generation, generatingAnswerFor == requestedQuestion {
+                generatingAnswerFor = nil
+            }
         }
     }
 
@@ -339,6 +346,17 @@ final class InterviewCoach: ObservableObject {
 
     func replayQuestion() { if !question.isEmpty { audio.say(question) } }
 
+    /// The same question has a different answer under another job, so the cache is dropped on switching.
+    func clearModelAnswerCache() {
+        answerGeneration += 1
+        modelAnswerCache = [:]
+        generatingAnswerFor = nil
+        currentModelAnswer = nil
+        currentModelAnswerSource = nil
+        modelAnswerError = nil
+        isGeneratingModelAnswer = false
+    }
+
     private func setQuestion(_ text: String, bankItem: QuestionBankItem?, settings: AppSettings) {
         question = text
         currentBankItem = bankItem
@@ -384,6 +402,7 @@ final class InterviewCoach: ObservableObject {
 
     func reset() {
         guard phase != .recording && phase != .evaluating else { return }
+        answerGeneration += 1
         audio.stopSpeaking()
         session = nil
         question = ""

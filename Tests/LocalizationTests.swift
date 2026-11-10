@@ -79,6 +79,49 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(L("存储不足"), "存储不足")
     }
 
+    func testImportAndQuestionBankStringsHaveEnglishText() {
+        UserDefaults.standard.set("en", forKey: "appLanguage")
+        XCTAssertEqual(L("从文件导入"), "Import from file")
+        XCTAssertEqual(L("替换现有内容？"), "Replace existing text?")
+        XCTAssertEqual(L("替换"), "Replace")
+        XCTAssertEqual(L("生成示范回答"), "Generate sample answer")
+        XCTAssertEqual(L("存入题库"), "Save to question bank")
+        XCTAssertEqual(L("已存入题库"), "Saved to question bank")
+        XCTAssertEqual(L("没有找到以 ## 或 ### 开头的问题。"), "No questions starting with ## or ### were found.")
+
+        UserDefaults.standard.set("zh-Hans", forKey: "appLanguage")
+        XCTAssertEqual(L("从文件导入"), "从文件导入")
+        XCTAssertEqual(L("存入题库"), "存入题库")
+    }
+
+    func testUnusedQuestionBankStringWasRemoved() throws {
+        let source = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Resources/Localizable.xcstrings")
+        let data = try Data(contentsOf: source)
+        let catalog = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let strings = try XCTUnwrap(catalog["strings"] as? [String: Any])
+        XCTAssertNil(strings["文件中没有以 ## 开头的问题。"])
+    }
+
+    func testJobStringsHaveEnglishText() {
+        UserDefaults.standard.set("en", forKey: "appLanguage")
+        XCTAssertEqual(L("当前岗位"), "Current job")
+        XCTAssertEqual(L("新增岗位"), "New job")
+        XCTAssertEqual(L("新岗位"), "New job")
+        XCTAssertEqual(L("删除此岗位"), "Delete this job")
+        XCTAssertEqual(L("删除「%@」？"), "Delete \"%@\"?")
+        XCTAssertEqual(L("本岗位题目"), "Questions for this job")
+        XCTAssertEqual(L("通用题目"), "General questions")
+        XCTAssertEqual(L("本岗位"), "This job")
+        XCTAssertEqual(L("通用"), "General")
+
+        UserDefaults.standard.set("zh-Hans", forKey: "appLanguage")
+        XCTAssertEqual(L("当前岗位"), "当前岗位")
+        XCTAssertEqual(L("通用题目"), "通用题目")
+    }
+
     func testEnglishStringsTableCoversTheCatalogWithoutUntranslatedValues() throws {
         let bundle = Bundle.main
         let table = try XCTUnwrap(bundle.url(forResource: "Localizable",

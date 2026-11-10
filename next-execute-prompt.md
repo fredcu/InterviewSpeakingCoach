@@ -7,15 +7,9 @@
 
 ## 本次要做的
 
-**本次只做一个任务：JP-1 返工第 1 次**（下面 JP-1 一节开头的「返工第 1 次」）。不做别的任务，不扩大范围。JP-1 原规格已经做完，这次只改返工里列出的 4 点。
+**目前没有待做任务。** 下一个任务由审核方写进这里之前，执行端不要开工。
 
-| 顺序 | 任务 | 完成报告 | 临时目录 |
-|---|---|---|---|
-| 1 | JP-1 返工第 1 次 | `docs/handoffs/JP-1-rework-1-completed.md` | `~/Project-work/isc-JP-1r1/` |
-
-背景：OD-1a、OD-1b、IM-1 已通过（2026-11-10）。JP-1 审核见 `docs/handoffs/JP-1-review.md`。
-
-**1.1 第 2 条在本次的例外：** IM-1 和 JP-1 的改动还没提交（两者改了同一批文件，等 JP-1 通过后一起提交），所以 `git status` 里会有 IM-1 / JP-1 的全部文件（`docs/handoffs/IM-1-*`、`JP-1-*`、`Services/JobStore.swift`、`ViewModels/JobsModel.swift`、`Tests/JobStoreTests.swift` 及各个 `M` 文件），这是预期的。除此之外出现别的路径就停下报告。
+背景：OD-1a、OD-1b、IM-1、JP-1（返工 1 次后）已通过（2026-11-10）。下一步是审核方经 Fred 同意后装到 Fred 的 iPhone，由 Fred 评测 OD-1b 的 4 个模型、试用多岗位。
 
 OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 OD-1 通过后装到 Fred 的 iPhone 上，由 Fred 实际使用 13 个模型，审核方读本机日志审核。
 
@@ -23,9 +17,9 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 
 | 任务 | 状态 | 审核 |
 |---|---|---|
-| JP-1 | **返工第 1 次**（本次唯一任务） | `docs/handoffs/JP-1-review.md` |
-| IM-1 | 已通过（未提交，随 JP-1 一起提交） | `docs/handoffs/IM-1-review.md` |
-| OD-1b | 已通过（审核通过后装 Fred 的 iPhone 评测） | `docs/handoffs/OD-1b-review.md` |
+| JP-1 | 已通过（返工 1 次后） | `docs/handoffs/JP-1-review.md` |
+| IM-1 | 已通过 | `docs/handoffs/IM-1-review.md` |
+| OD-1b | 已通过（待装 Fred 的 iPhone 评测） | `docs/handoffs/OD-1b-review.md` |
 | OD-1a | 已通过 | `docs/handoffs/OD-1a-review.md` |
 | EN-1 | 已通过 | `docs/handoffs/EN-1-review.md` |
 | L10N-1 | 已通过（运行中切换语言待 Fred 手动确认） | `docs/handoffs/L10N-1-review.md` |
@@ -38,7 +32,7 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
 | OD-0 | 阶段 A 已通过。Fred 2026-11-09 决定：跳过 LM Studio 对照数据（他没有 token）；阶段 B 待定 | `docs/handoffs/OD-0-review.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a、OD-1、OD-1a、OD-1b、IM-1（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a、OD-1、OD-1a、OD-1b、IM-1、JP-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -70,120 +64,6 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 
 ### 1.5 UI 文案
 不加不必要的副标题、说明行、提示文字，用分组、顺序、排版说明（`AGENTS.md`「UI 文案」）。下面规格里列出的文字就是全部文字；要多加一行，先想排版能不能解决。
-
----
-
-## JP-1：多个岗位，切换时 JD、简历、题目一起换
-
-### 返工第 1 次（2026-11-10，审核见 `docs/handoffs/JP-1-review.md`）
-
-只改下面 4 点，其余保持原样。原规格（本节「目标」以下）仍然有效，下面的规则优先。
-
-**R1. `Jobs.json` 读不出来时绝不覆盖（数据安全）**
-1. `JobStore` 区分三种情况：文件不存在、读出了岗位、文件存在但读不出来（读文件或解码出错）。写法自定，例如 `enum JobStoreLoad { case missing, loaded([JobProfile]), unreadable }`。文件存在且解码为空数组 `[]` 算「不存在」。
-2. `JobsModel` 初始化：
-   - 不存在 → 照旧迁移；
-   - 读不出来 → 先把原文件**改名**为同目录下的 `Jobs.unreadable-<yyyyMMdd-HHmmss>.json`（不删、不改内容），改名成功后再按「不存在」迁移；**改名失败**就不迁移、本次启动不写 `Jobs.json`（`flush`、增删、存题都不写盘，内存里用设置建一个临时岗位让界面能用）。
-   - 读出了岗位 → 照旧。
-3. `loadPracticeQuestions` 读不出来时只是不带本岗位题（返回通用题），不写盘。
-
-**R2. 面试进行中不能换岗位**
-设置页「目标岗位」里的「当前岗位」Picker、「新增岗位」「删除此岗位」在 `coach.phase` 不是 `.idle` 或 `.finished` 时 `.disabled(true)`，和面试页的岗位菜单一致。不加说明文字。
-
-**R3. 换岗位时示范回答清干净**
-`InterviewCoach.clearModelAnswerCache()` 除了清 `modelAnswerCache` 和 `generatingAnswerFor`，还要清 `currentModelAnswer`、`currentModelAnswerSource`、`modelAnswerError`，并把 `isGeneratingModelAnswer` 设为 `false`。正在进行的生成返回后**不得**写回：加一个计数（例如 `answerGeneration: Int`），`clearModelAnswerCache()` 和 `reset()` 时加 1，生成的 `Task` 开始时记下当时的值，返回时值变了就丢掉结果（不写缓存、不改界面状态）。
-
-**R4. 删掉旧词条**（IM-1 审核的小问题）
-`Resources/Localizable.xcstrings` 删掉不再使用的「文件中没有以 ## 开头的问题。」。
-
-**允许改动的路径**：`Services/JobStore.swift`、`ViewModels/JobsModel.swift`、`ViewModels/InterviewCoach.swift`、`Views/SettingsView.swift`、`Resources/Localizable.xcstrings`、`Tests/JobStoreTests.swift`、`Tests/LocalizationTests.swift`、`docs/ARCHITECTURE.md`（Jobs 一节补一句读不出来时的处理）、`docs/handoffs/JP-1-rework-1-completed.md`。不增删 Swift 文件，不需要 `xcodegen generate`。不改 `Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/UsageLog.swift`、`tools/ondevice-eval/`。
-
-**测试**（`Tests/JobStoreTests.swift`，临时目录 + 独立 `UserDefaults(suiteName:)`）：
-1. `Jobs.json` 内容是坏 JSON → 初始化后原字节原样出现在一个 `Jobs.unreadable-*.json` 里，新的 `Jobs.json` 有 1 个岗位，字段来自设置。
-2. `Jobs.json` 内容是 `[]` → 按第一次启动迁移，不产生 `Jobs.unreadable-*`。
-3. 改名失败（例如把测试的临时目录设成只读，或用可注入的改名函数模拟失败）→ `Jobs.json` 字节不变；之后 `flush()`、`addJob()` 也不改它。
-4. `clearModelAnswerCache()` 后 `currentModelAnswer`、`currentModelAnswerSource` 为 nil，`isGeneratingModelAnswer` 为 false（需要时用 `@testable` 直接设初值）。
-5. `LocalizationTests`：旧词条不在 `Localizable.xcstrings` 里。
-6. 已有测试全部保持通过。
-
-**验收**：
-- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-JP-1r1/dd.noindex test` 全部通过，贴出通过/失败数。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-JP-1r1/dd.noindex build` 成功。
-- 评测工程：`tools/ondevice-eval` 里 `xcodegen generate` 后 `xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-JP-1r1/dd.noindex build` 成功。
-- 不需要模拟器截图（R2 只加 `.disabled`）。不装真机。
-- 构建清理按 1.3（路径用 `isc-JP-1r1`）：结束时先打印字面路径 `~/Project-work/isc-JP-1r1/dd.noindex` 再 `rm -rf`；跑 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'` 和 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "OnDeviceEval*"c'`，删掉列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/` 下的只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 不删），再跑一次，报告删了几个、共多大。
-- 完成报告按 1.4，写到 `docs/handoffs/JP-1-rework-1-completed.md`，总结用中文，最后一行为 `完成时间：HH:MM`（先运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`）。
-
-### 原规格
-
-### 目标（Fred 2026-11-10）
-Fred 同时在面好几个岗位。每个岗位有自己的 JD 和**专门改过的简历**（每份都是定制的，所以简历跟着岗位存，不做共用的简历库）。题库里有不少通用题，所以题目分两层：**通用题**（所有岗位共用，就是现在的题库）和**本岗位题**。选了一个岗位，JD、简历、题目自动跟着换。
-
-### 数据
-1. 新文件 `Services/JobStore.swift`：
-   - `struct JobProfile: Codable, Identifiable, Equatable { id: UUID; title; jobDescription; jobDescriptionFilename; resumeNotes; resumeNotesFilename; questions: [QuestionBankItem]; createdAt: Date }`。
-   - 存在 `Documents/InterviewSpeakingCoach/Jobs.json`（和 `QuestionBank.json` 同一目录，原子写入），提供 `load(in:)` / `save(_:in:)`（带 `in root: URL` 的版本供测试用，写法同 `SessionStore`）。
-   - 纯函数 `combinedQuestions(job: [QuestionBankItem], general: [QuestionBankItem]) -> [QuestionBankItem]`：本岗位题在前，通用题在后；同一问题（去掉首尾空白、不分大小写）两边都有时只留本岗位那条。
-2. `QuestionBank.json` 不动，它就是通用题。
-3. `AppSettings` 只加一个 `activeJobID: String`（UserDefaults，默认空）。**不在 `AppSettings.swift` 里引用 `JobProfile` 或任何新类型**（评测工具会编译这个文件，见 2.2 的约束）。现有的 `jobTitle`、`jobDescription`、`jobDescriptionFilename`、`resumeNotes`、`resumeNotesFilename` 保留，作为**当前岗位的工作副本**：发给模型的提示（`LLMConfiguration(from:)`）照旧读它们，`LLMClient.swift` 不改。
-4. `InterviewSession` 加 `jobID: UUID?`（可选，旧的 JSON 没有这个字段也要能读）。开始面试时写入当前岗位的 id。
-
-### 同步（新文件 `ViewModels/JobsModel.swift`）
-- `@MainActor final class JobsModel: ObservableObject`，持有 `jobs: [JobProfile]`。在 App 入口创建一次，经 `environmentObject` 传下去（做法同 `OnDeviceModels`）。
-- **第一次启动迁移**：`Jobs.json` 不存在时，用 `AppSettings` 现有的五个字段建第一个岗位（`questions` 为空），把 `activeJobID` 设成它的 id，然后保存。`Jobs.json` 已存在就不迁移。`activeJobID` 为空或找不到对应岗位时，设成第一个岗位，并把它的字段写进 `AppSettings`。
-- **写回**：监听 `AppSettings` 这五个字段（Combine `$jobTitle` 等合并），变化 0.5 秒后写回 `Jobs.json` 里**当前岗位**那一项。App 进入后台时、切换岗位前，立即写一次（`flush()`）。
-- **切换** `select(_ id:)`：先 `flush()`，再设 `activeJobID`，然后把目标岗位的五个字段写进 `AppSettings`。顺序不能反：先改 id，写回才会落到新岗位上，而且值相同，无害。
-- **新增** `addJob()`：标题为「新岗位」，其余为空，加到列表末尾并切换过去。
-- **删除** `delete(_ id:)`：只剩一个岗位时不允许删。删的是当前岗位时，切到剩下的第一个。练习记录不删（里面存了 `jobTitle`，照常显示）。
-- **本岗位题目**的增删改、合并导入，都经 `JobsModel` 改当前岗位的 `questions` 并保存。
-
-### 用到题库的地方
-- 一律改用「本岗位题 + 通用题」合并后的列表（`combinedQuestions`）：`InterviewCoach` 开始面试时的 `bankQuestions`、`InterviewView` 的选题、`PronunciationCoach` 和 `WordDrillCoach` 取句子的地方。写一个 `SessionStore` 或 `JobStore` 的静态函数，例如 `loadPracticeQuestions(activeJobID: String) -> [QuestionBankItem]`，读两个文件后合并，这几处调用它（它们都拿得到 `settings`）。
-- `QuestionPickerView`：分两组显示，「本岗位」在上，「通用」在下；某一组为空就不显示这一组。
-- IM-1 的「存入题库」改为存进**当前岗位**的题目（这条回答是按这个岗位的 JD 和简历生成的）。
-- 切换岗位时清空 `InterviewCoach` 的示范回答缓存（`modelAnswerCache`），因为同一个问题换了岗位，答案就不同了。
-
-### 界面
-**「岗位与模型」→「目标岗位」分组**（不另做岗位详情页，就地编辑当前岗位）：
-1. 第一行 `Picker`「当前岗位」（`.menu` 样式），列出所有岗位的标题，选中即 `select`。
-2. 下面照旧：职位名称、JD 一行、简历一行（IM-1 做的粘贴和导入），编辑的都是当前岗位。
-3. 再下面两个按钮：「新增岗位」；「删除此岗位」（`role: .destructive`，只剩一个岗位时不显示）。删除前确认，标题「删除「{职位名称}」？」，按钮「删除」「取消」。
-
-**「题库」分组**：原来的一行「题目与示范回答」换成两行导航：「本岗位题目」「通用题目」。两行都进 `QuestionBankView`，给它加一个参数区分范围（本岗位题读写 `JobsModel`，通用题读写 `QuestionBank.json`）。导航标题就是这两个名字。IM-1 做的粘贴导入、生成示范回答、导入导出 Markdown 两边都有。
-
-**面试训练页顶部**：现在显示 `settings.jobTitle` 的标题，在有 2 个及以上岗位时改成 `Menu`：标题文字后面跟一个 `chevron.down`，菜单里列出所有岗位，当前的打 ✓，选中即切换。面试进行中（`phase` 不是 `.idle` 或 `.finished`）不能点。只有 1 个岗位时照旧显示纯文字。
-
-**训练历史**不加筛选：每行已经显示 `jobTitle`。发音练习和单词卡不按岗位区分。
-
-**英文**（`Localizable.xcstrings`）：「当前岗位」→ `Current job`，「新增岗位」→ `New job`，「新岗位」→ `New job`，「删除此岗位」→ `Delete this job`，「删除「{职位名称}」？」→ `Delete "{title}"?`，「本岗位题目」→ `Questions for this job`，「通用题目」→ `General questions`，「本岗位」→ `This job`，「通用」→ `General`。不再用的「题目与示范回答」词条删掉。
-
-除上面列出的文字外不加任何说明行（1.5）。
-
-### 允许改动的路径
-`Services/JobStore.swift`（新）、`ViewModels/JobsModel.swift`（新）、`Services/AppSettings.swift`（只加 `activeJobID`）、`Services/SessionStore.swift`、`Models/InterviewModels.swift`、`ViewModels/InterviewCoach.swift`、`ViewModels/PronunciationCoach.swift`、`ViewModels/WordDrillCoach.swift`、`App/InterviewSpeakingCoachApp.swift`、`Views/SettingsView.swift`、`Views/QuestionBankView.swift`、`Views/QuestionPickerView.swift`、`Views/InterviewView.swift`、`Resources/Localizable.xcstrings`、`Tests/JobStoreTests.swift`（新）及受影响的已有测试、`docs/ARCHITECTURE.md`（加一小节）、`docs/handoffs/JP-1-completed.md`、`docs/handoffs/JP-1-data/`（新）。新增文件后运行 `xcodegen generate`。**不改** `Services/LLMClient.swift`、`Services/UsageLog.swift`、`tools/ondevice-eval/`。
-
-### 测试（`Tests/JobStoreTests.swift`，临时目录和独立的 `UserDefaults(suiteName:)`，不碰真实数据）
-1. 迁移：没有 `Jobs.json` → 建出 1 个岗位，五个字段和原设置一致，`activeJobID` 指向它，`questions` 为空，`QuestionBank.json` 没变；再启动一次不会重复建。
-2. `combinedQuestions`：本岗位在前；同一问题（大小写、首尾空白不同）只留本岗位那条；两边都空 → 空。
-3. 写回：改 `settings.jobDescription` 后 `flush()` → `Jobs.json` 里只有当前岗位变了。
-4. 切换：A 的未写回修改在切到 B 时被保存；切到 B 后设置里的五个字段是 B 的；切回 A，A 的修改还在。
-5. 删除：只剩一个岗位时拒绝；删当前岗位 → 切到剩下的第一个，设置字段随之更新。
-6. `InterviewSession`：带 `jobID` 能往返编码；没有 `jobID` 的旧 JSON 能解码，`jobID` 为 nil。
-7. 「存入题库」存进当前岗位，通用题不变。
-8. 英文界面下新文字都有英文（加到 `LocalizationTests`）。
-9. 已有测试全部保持通过。
-
-### 验收
-- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-JP-1/dd.noindex test` 全部通过，贴出通过/失败数。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-JP-1/dd.noindex build` 成功。
-- 评测工程仍能编译：`tools/ondevice-eval` 里 `xcodegen generate` 后 `xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-JP-1/dd.noindex build` 成功。
-- **模拟器**：复用 `Test - iPhone 18 Pro Max`（`3A6C7AAC-6E98-4124-8916-ADDA5437A7AA`），不新建、不 erase。装上本次构建，建两个岗位（JD、简历各填一小段，第二个岗位加 1 道本岗位题），截图放 `docs/handoffs/JP-1-data/`：「目标岗位」分组（菜单展开）、面试训练页顶部的岗位菜单（展开）、选题页（两组都有题）。用完 `xcrun simctl terminate 3A6C7AAC-6E98-4124-8916-ADDA5437A7AA net.icuai.interviewspeakingcoach.ios`。
-- 不装真机。报告「未验证」写明：Fred 手机上已有数据的迁移没在真机上测（审核方装机时会先备份 App 的数据容器）。
-- 构建清理按 1.3（路径用 `isc-JP-1`）：结束时先打印字面路径 `~/Project-work/isc-JP-1/dd.noindex` 再 `rm -rf`；跑 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'` 和 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "OnDeviceEval*"c'`，删掉列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/` 下的只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 不删），再跑一次，报告删了几个、共多大。
-- 完成报告按 1.4，总结用中文，最后一行为 `完成时间：HH:MM`（先运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`）。
-
-### 不做
-共用简历库、岗位详情页、面试日期和提醒、按岗位筛选训练历史或弱项、按岗位区分发音练习、岗位的导入导出、从一个岗位复制题目到另一个、iCloud 同步。
 
 ---
 

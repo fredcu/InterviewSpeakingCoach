@@ -4,8 +4,11 @@ struct SettingsView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
     @EnvironmentObject private var onDevice: OnDeviceModels
+    @EnvironmentObject private var jobs: JobsModel
     @State private var importing = false
     @State private var importedToResume = false
+    @State private var pendingReplace: PendingReplace?
+    @State private var pendingDeleteJob: JobProfile?
     @State private var alertMessage: String?
     @State private var editingField: EditableField?
     @State private var pendingProvider: ModelProvider?
@@ -109,6 +112,13 @@ struct SettingsView: View {
                 Text("简历、JD 和你的回答转写会发送给 OpenAI。")
             }
             Section("目标岗位") {
+                Picker("当前岗位", selection: currentJobSelection) {
+                    ForEach(jobs.jobs) { job in
+                        Text(verbatim: job.title).tag(job.id)
+                    }
+                }
+                .pickerStyle(.menu)
+                .disabled(!canChangeJobs)
                 TextField("职位名称", text: $settings.jobTitle)
                 sourceRow(title: settings.jobDescriptionFilename.isEmpty
                           ? (settings.jobDescription.isEmpty ? L("JD 未导入") : L("JD 文本"))
@@ -120,15 +130,23 @@ struct SettingsView: View {
                           : settings.resumeNotesFilename,
                           field: .resumeNotes,
                           isResume: true)
-                Text("DOCX 直接导入将在后续版本增加；现阶段可在 Word 中复制文字粘贴。")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Button("新增岗位") { jobs.addJob() }
+                    .disabled(!canChangeJobs)
+                if jobs.jobs.count > 1 {
+                    Button("删除此岗位", role: .destructive) { pendingDeleteJob = jobs.activeJob }
+                        .disabled(!canChangeJobs)
+                }
             }
             Section("题库") {
                 NavigationLink {
-                    QuestionBankView()
+                    QuestionBankView(settings: settings, jobs: jobs, scope: .job)
                 } label: {
-                    Label("题目与示范回答", systemImage: "text.book.closed")
+                    Label("本岗位题目", systemImage: "person.text.rectangle")
+                }
+                NavigationLink {
+                    QuestionBankView(settings: settings, jobs: jobs, scope: .general)
+                } label: {
+                    Label("通用题目", systemImage: "text.book.closed")
                 }
             }
             Section("训练方式") {
@@ -149,17 +167,9 @@ struct SettingsView: View {
                       allowedContentTypes: DocumentTextImporter.supported) { result in
             do {
                 let url = try result.get()
-                let text = try DocumentTextImporter.read(url: url)
-                if importedToResume {
-                    settings.resumeNotes = text
-                    settings.resumeNotesFilename = url.lastPathComponent
-                } else {
-                    settings.jobDescription = text
-                    settings.jobDescriptionFilename = url.lastPathComponent
-                }
-                if text.count > PromptLibrary.sourceTextCharacterLimit {
-                    alertMessage = L("已导入。超过 9000 字符的部分不会发给模型。")
-                }
+                offer(try DocumentTextImporter.read(url: url),
+                      filename: url.lastPathComponent,
+                      isResume: importedToResume)
             } catch {
                 alertMessage = error.localizedDescription
             }
@@ -183,6 +193,39 @@ struct SettingsView: View {
         } message: {
             Text(alertMessage ?? "")
         }
+        .confirmationDialog("替换现有内容？", isPresented: replacePrompt, titleVisibility: .visible) {
+            Button("替换") {
+                if let pending = pendingReplace {
+                    write(pending.text, filename: pending.filename, isResume: pending.isResume)
+                }
+                pendingReplace = nil
+            }
+            Button("取消", role: .cancel) { pendingReplace = nil }
+        }
+        .alert(deleteJobTitle, isPresented: deleteJobPrompt) {
+            Button("删除", role: .destructive) {
+                if let job = pendingDeleteJob { jobs.delete(job.id) }
+                pendingDeleteJob = nil
+            }
+            Button("取消", role: .cancel) { pendingDeleteJob = nil }
+        }
+    }
+
+    @MainActor
+    private var currentJobSelection: Binding<UUID> {
+        Binding(get: { jobs.activeJob?.id ?? jobs.jobs.first?.id ?? UUID() },
+                set: { jobs.select($0) })
+    }
+
+    private var canChangeJobs: Bool { coach.phase == .idle || coach.phase == .finished }
+
+    private var deleteJobTitle: LocalizedStringKey {
+        "删除「\(pendingDeleteJob?.title ?? "")」？"
+    }
+
+    private var deleteJobPrompt: Binding<Bool> {
+        Binding(get: { pendingDeleteJob != nil },
+                set: { if !$0 { pendingDeleteJob = nil } })
     }
 
     private var providerSelection: Binding<ModelProvider> {
@@ -230,21 +273,78 @@ struct SettingsView: View {
 
     private func sourceRow(title: String, field: EditableField, isResume: Bool) -> some View {
         HStack(spacing: 10) {
-            Label(title, systemImage: "doc.text")
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .layoutPriority(1)
-            Spacer(minLength: 4)
-            Button("编辑") { editingField = field }
-            Button("导入") {
+            Button {
+                editingField = field
+            } label: {
+                Label(title, systemImage: "doc.text")
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+
+            PasteButton(payloadType: String.self) { strings in
+                guard let pasted = strings.first else { return }
+                Task { @MainActor in
+                    offer(pasted, filename: "", isResume: isResume)
+                }
+            }
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
+
+            Button {
                 importedToResume = isResume
                 importing = true
+            } label: {
+                Image(systemName: "square.and.arrow.down")
             }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("从文件导入"))
+        }
+    }
+
+    /// Pasted and imported text take the same path; only the filename they clear differs.
+    @MainActor
+    private func offer(_ rawText: String, filename: String, isResume: Bool) {
+        let existing = isResume ? settings.resumeNotes : settings.jobDescription
+        switch DocumentTextImporter.pasteResult(existing: existing, pasted: rawText) {
+        case .ignore:
+            break
+        case .apply(let text):
+            write(text, filename: filename, isResume: isResume)
+        case .confirm(let text):
+            pendingReplace = PendingReplace(text: text, filename: filename, isResume: isResume)
+        }
+    }
+
+    @MainActor
+    private func write(_ text: String, filename: String, isResume: Bool) {
+        if isResume {
+            settings.resumeNotes = text
+            settings.resumeNotesFilename = filename
+        } else {
+            settings.jobDescription = text
+            settings.jobDescriptionFilename = filename
+        }
+        if text.count > PromptLibrary.sourceTextCharacterLimit {
+            alertMessage = L("已导入。超过 9000 字符的部分不会发给模型。")
         }
     }
 
     private func textBinding(for field: EditableField) -> Binding<String> {
         field == .jobDescription ? $settings.jobDescription : $settings.resumeNotes
+    }
+
+    private struct PendingReplace {
+        let text: String
+        let filename: String
+        let isResume: Bool
+    }
+
+    private var replacePrompt: Binding<Bool> {
+        Binding(get: { pendingReplace != nil },
+                set: { if !$0 { pendingReplace = nil } })
     }
 
     private enum EditableField: String, Identifiable {

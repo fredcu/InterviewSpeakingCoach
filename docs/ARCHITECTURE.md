@@ -40,7 +40,9 @@ A third provider, **本机 / On device**, runs an MLX model inside the app and i
 failure is reported, never silently retried against LM Studio or OpenAI.
 
 ```
-OnDeviceCatalog  -> 13 fixed MLX repos at pinned revisions (+ file sizes for the UI)
+OnDeviceCatalog  -> 15 fixed MLX repos at pinned revisions (+ file sizes for the UI): 11 of the OD-3
+                    candidates plus 4 ready-made small Gemma builds (E4B 3.4-bit, E4B QAT 3-bit,
+                    E4B 3-bit, E2B QAT phone)
 OnDeviceStore    -> Application Support/InterviewSpeakingCoach/Models/<directory>/
                     manifest + https downloads from huggingface.co, SHA-256, .complete marker
 OnDeviceEngine   -> mlx-swift-lm (MLXLLM/MLXLMCommon/MLXHuggingFace) actor: one loaded model,
@@ -70,6 +72,29 @@ screen stays awake during downloads and generation, generation is cancelled when
 the background (GPU work cannot be submitted from there), and a memory warning frees an idle
 model without interrupting a running one. Picking a model that does not fit the free space shows
 「存储不足」 instead of starting the download.
+
+## Jobs (JP-1)
+
+`Jobs.json` (same folder as `QuestionBank.json`, atomic write) holds `[JobProfile]`: id, title, the
+job's own JD and resume notes (with their filenames), its own questions, and `createdAt`. The first
+launch migrates the five existing settings fields into one job and points `activeJobID` at it; after
+that `AppSettings` keeps those five fields as the **working copy of the active job**, because
+`LLMConfiguration(from:)` and every prompt read them and `LLMClient.swift` must not change.
+
+`JobsModel` (created once in the app entry, passed down as an `environmentObject`) owns the list. It
+writes the working copy back into `Jobs.json` 0.5 s after the last settings change and immediately
+on `flush()` — before switching jobs, before the app goes to the background, before add/delete.
+`select(_:)` flushes, sets `activeJobID`, then copies the target job's fields into the settings.
+If `Jobs.json` is unreadable, it is renamed for recovery before migration; if that rename fails, the
+app uses a temporary in-memory job and does not write the file.
+
+Questions are two layers: the job's own `questions` and the shared `QuestionBank.json`. Every
+practice screen uses `JobStore.loadPracticeQuestions(activeJobID:)`, which returns
+`combinedQuestions(job:general:)` — job questions first, then the general bank, with duplicates
+(matched on trimmed, case-insensitive question text) kept once as the job's version. The picker
+shows the two layers as two sections; 存入题库 in the practice screen writes into the active job.
+Practice records keep their own `jobTitle` plus an optional `jobID`, so deleting a job never
+deletes history.
 
 ## Future interface seams
 

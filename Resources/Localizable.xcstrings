@@ -101,16 +101,6 @@
         }
       }
     },
-    "DOCX 直接导入将在后续版本增加；现阶段可在 Word 中复制文字粘贴。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direct DOCX import is coming later; for now, copy the text from Word and paste it."
-          }
-        }
-      }
-    },
     "JD 文本": {
       "localizations": {
         "en": {
@@ -277,6 +267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preposition"
+          }
+        }
+      }
+    },
+    "从文件导入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from file"
           }
         }
       }
@@ -471,12 +471,32 @@
         }
       }
     },
+    "删除「%@」？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete \"%@\"?"
+          }
+        }
+      }
+    },
     "删除失败": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete failed"
+          }
+        }
+      }
+    },
+    "删除此岗位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this job"
           }
         }
       }
@@ -657,6 +677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not enough storage"
+          }
+        }
+      }
+    },
+    "存入题库": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to question bank"
           }
         }
       }
@@ -861,6 +891,16 @@
         }
       }
     },
+    "已存入题库": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to question bank"
+          }
+        }
+      }
+    },
     "已导入。超过 9000 字符的部分不会发给模型。": {
       "localizations": {
         "en": {
@@ -1011,6 +1051,16 @@
         }
       }
     },
+    "当前岗位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current job"
+          }
+        }
+      }
+    },
     "当时的录音": {
       "localizations": {
         "en": {
@@ -1151,16 +1201,6 @@
         }
       }
     },
-    "文件中没有以 ## 开头的问题。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file has no questions starting with ##."
-          }
-        }
-      }
-    },
     "新增 %lld 题，更新 %lld 题": {
       "localizations": {
         "en": {
@@ -1171,12 +1211,32 @@
         }
       }
     },
+    "新增岗位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New job"
+          }
+        }
+      }
+    },
     "新增题目": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "New question"
+          }
+        }
+      }
+    },
+    "新岗位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New job"
           }
         }
       }
@@ -1251,12 +1311,32 @@
         }
       }
     },
+    "替换": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        }
+      }
+    },
     "替换全部": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Replace all"
+          }
+        }
+      }
+    },
+    "替换现有内容？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace existing text?"
           }
         }
       }
@@ -1327,6 +1407,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't save the local record: %@"
+          }
+        }
+      }
+    },
+    "本岗位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This job"
+          }
+        }
+      }
+    },
+    "本岗位题目": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questions for this job"
           }
         }
       }
@@ -1511,6 +1611,16 @@
         }
       }
     },
+    "没有找到以 ## 或 ### 开头的问题。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No questions starting with ## or ### were found."
+          }
+        }
+      }
+    },
     "没有识别到英文回答。录音仍保存在设备中，可重录这道题。": {
       "localizations": {
         "en": {
@@ -1577,6 +1687,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Answer in English now. The transcript appears here…"
+          }
+        }
+      }
+    },
+    "生成示范回答": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate sample answer"
           }
         }
       }
@@ -2191,6 +2311,26 @@
         }
       }
     },
+    "通用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "通用题目": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General questions"
+          }
+        }
+      }
+    },
     "重听面试官提问": {
       "localizations": {
         "en": {
@@ -2367,16 +2507,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Question bank actions"
-          }
-        }
-      }
-    },
-    "题目与示范回答": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questions and sample answers"
           }
         }
       }
