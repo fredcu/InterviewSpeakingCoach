@@ -60,8 +60,11 @@ final class OnDeviceStubProtocol: URLProtocol {
         } else if url.path.hasSuffix("/models") {
             send((try? JSONSerialization.data(withJSONObject: ["data": [["id": "stub-model"]]])) ?? Data())
         } else {
-            let name = url.lastPathComponent
-            send(Self.manifestFiles.first { $0.name == name }?.data ?? Data())
+            // Manifest names may contain a folder (`eval/summary.json`), so match on the path suffix.
+            let data = Self.manifestFiles.first { file in
+                url.path.hasSuffix("/" + file.name)
+            }?.data ?? Data()
+            send(data)
         }
     }
 
@@ -230,11 +233,13 @@ final class OnDeviceTests: XCTestCase {
 
     // MARK: 1. Catalog
 
-    func testCatalogHasTheThirteenCandidatesOfTheEvalTool() {
+    func testCatalogHasAllFifteenModels() {
         let expected: [(id: String, repoID: String, revision: String, directory: String)] = [
-            ("gemma-4-e4b-it-qat-mobile", "mlx-community/gemma-4-E4B-it-qat-mobile", "659820526b0c35dc548eca973741b3efe8ae8a35", "gemma-4-E4B-it-qat-mobile"),
             ("gemma-4-e2b-it-4bit", "mlx-community/gemma-4-e2b-it-4bit", "238767527555cb75a05732a84dff5d6ba0dd6809", "gemma-4-e2b-it-4bit"),
-            ("gemma-4-e2b-it-qat-mobile", "mlx-community/gemma-4-E2B-it-qat-mobile", "0548ff6ddfb85b478bbb7d3294545e8974d47f1c", "gemma-4-E2B-it-qat-mobile"),
+            ("gemma-4-e4b-text-mixed-3.4bpw", "maglun/Gemma-4-E4B-it-Text-MLX-Mixed-3.40bpw", "420d07cf551b6334f1f8b2cd2333d5c283add30b", "Gemma-4-E4B-it-Text-MLX-Mixed-3.40bpw"),
+            ("gemma-4-e4b-qat-oq3e-text", "RepublicOfKorokke/gemma-4-E4B-it-qat-q4_0-unquantized-oQ3e-text-fp16", "9e155f30dcd1d948d0981a419be4a60d9e3b021a", "gemma-4-E4B-it-qat-q4_0-unquantized-oQ3e-text-fp16"),
+            ("gemma-4-e4b-it-3bit", "salohcin714/gemma-4-E4B-it-3bit-mlx", "4e36ab66c9ef31a66c1a60af891354ca074bebfe", "gemma-4-E4B-it-3bit-mlx"),
+            ("gemma-4-e2b-qat-phone", "roman220220/gemma-4-E2B-it-qat-phone-mlx", "d7cdd65ea09c97c55856b8fcc238ef99e130ba19", "gemma-4-E2B-it-qat-phone-mlx"),
             ("qwen3.5-4b-4bit", "mlx-community/Qwen3.5-4B-4bit", "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "Qwen3.5-4B-4bit"),
             ("qwen3-4b-2507-4bit", "mlx-community/Qwen3-4B-Instruct-2507-4bit", "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b", "Qwen3-4B-Instruct-2507-4bit"),
             ("qwen3.5-2b-4bit", "mlx-community/Qwen3.5-2B-4bit", "674aaa7240b91e8012fcad5d791b7dfe5ba90207", "Qwen3.5-2B-4bit"),
@@ -247,7 +252,7 @@ final class OnDeviceTests: XCTestCase {
             ("ternary-bonsai-4b-2bit", "prism-ml/Ternary-Bonsai-4B-mlx-2bit", "e1374ad6bf9b1b56afd743936b8faa33c409a75f", "Ternary-Bonsai-4B-mlx-2bit")
         ]
 
-        XCTAssertEqual(OnDeviceCatalog.all.count, 13)
+        XCTAssertEqual(OnDeviceCatalog.all.count, 15)
         XCTAssertEqual(OnDeviceCatalog.all.map(\.id), expected.map(\.id))
         for (model, item) in zip(OnDeviceCatalog.all, expected) {
             XCTAssertEqual(model.repoID, item.repoID)
@@ -260,7 +265,32 @@ final class OnDeviceTests: XCTestCase {
             XCTAssertGreaterThan(model.downloadBytes, 0)
             XCTAssertFalse(model.displayName.contains("(MLX"), "display names stay short")
         }
-        XCTAssertEqual(Set(OnDeviceCatalog.all.map(\.id)).count, 13, "ids must be unique")
+        XCTAssertEqual(Set(OnDeviceCatalog.all.map(\.id)).count, 15, "ids must be unique")
+        XCTAssertTrue(OnDeviceCatalog.all.allSatisfy { !$0.id.contains("qat-mobile") },
+                      "the qat-mobile builds do not load with mlx-swift-lm 3.32.3")
+
+        // The four small Gemma builds sit right after Gemma 4 E2B, in this order.
+        let expectedBytes: [String: Int64] = [
+            "gemma-4-e4b-text-mixed-3.4bpw": 3_204_936_947,
+            "gemma-4-e4b-qat-oq3e-text": 3_484_881_934,
+            "gemma-4-e4b-it-3bit": 3_298_445_510,
+            "gemma-4-e2b-qat-phone": 3_246_488_896
+        ]
+        for (id, bytes) in expectedBytes {
+            XCTAssertEqual(OnDeviceCatalog.model(id: id)?.downloadBytes, bytes, "\(id) file sizes come from the pinned revision")
+        }
+        let ids = OnDeviceCatalog.all.map(\.id)
+        let anchor = ids.firstIndex(of: "gemma-4-e2b-it-4bit")
+        XCTAssertNotNil(anchor)
+        if let anchor, anchor + 4 < ids.count {
+            XCTAssertEqual(Array(ids[(anchor + 1)...(anchor + 4)]),
+                           ["gemma-4-e4b-text-mixed-3.4bpw",
+                            "gemma-4-e4b-qat-oq3e-text",
+                            "gemma-4-e4b-it-3bit",
+                            "gemma-4-e2b-qat-phone"])
+        } else {
+            XCTFail("the four Gemma builds must follow gemma-4-e2b-it-4bit")
+        }
     }
 
     // MARK: 2. Storage gate
@@ -300,6 +330,77 @@ final class OnDeviceTests: XCTestCase {
         XCTAssertEqual(second.filesDownloaded, 0)
         XCTAssertEqual(second.filesSkipped, 2)
         XCTAssertEqual(OnDeviceStubProtocol.fileRequests.count, before)
+    }
+
+    func testDownloadCreatesSubdirectoriesAndSkipsThemOnSecondRun() async throws {
+        let root = OnDeviceTestSupport.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let config = Data(#"{"model_type":"test"}"#.utf8)
+        let summary = Data(#"{"score":1}"#.utf8)
+        OnDeviceStubProtocol.manifestFiles = [
+            OnDeviceStubProtocol.ManifestFile(name: "config.json", data: config, sha256: nil, declaredSize: nil),
+            OnDeviceStubProtocol.ManifestFile(name: "eval/summary.json", data: summary,
+                                              sha256: OnDeviceTestSupport.sha256(summary), declaredSize: nil)
+        ]
+        let model = OnDeviceTestSupport.syntheticModel()
+        let store = OnDeviceStore(modelsDirectory: root, configuration: OnDeviceTestSupport.configuration())
+
+        let report = try await store.download(model) { _ in }
+        XCTAssertEqual(report.filesDownloaded, 2)
+        XCTAssertEqual(report.filesSkipped, 0)
+
+        let directory = root.appendingPathComponent(model.directoryName)
+        let nested = directory.appendingPathComponent("eval").appendingPathComponent("summary.json")
+        XCTAssertEqual(try Data(contentsOf: nested), summary)
+        XCTAssertTrue(FileManager.default.fileExists(
+            atPath: directory.appendingPathComponent(OnDeviceStore.completeMarkerName).path))
+
+        // The second run re-verifies both files locally and downloads neither.
+        let before = OnDeviceStubProtocol.fileRequests.count
+        let second = try await store.download(model) { _ in }
+        XCTAssertEqual(second.filesDownloaded, 0)
+        XCTAssertEqual(second.filesSkipped, 2)
+        XCTAssertEqual(OnDeviceStubProtocol.fileRequests.count, before, "no file request on the second run")
+    }
+
+    func testManifestPathsCannotEscapeTheModelDirectory() async throws {
+        let root = OnDeviceTestSupport.temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let model = OnDeviceTestSupport.syntheticModel()
+        let store = OnDeviceStore(modelsDirectory: root, configuration: OnDeviceTestSupport.configuration())
+        let directory = root.appendingPathComponent(model.directoryName)
+
+        // A dot-prefixed name is dropped as a hidden file, so the manifest is empty and nothing runs.
+        OnDeviceStubProtocol.manifestFiles = [
+            OnDeviceStubProtocol.ManifestFile(name: "../x.json", data: Data("x".utf8),
+                                              sha256: nil, declaredSize: nil)
+        ]
+        do {
+            _ = try await store.download(model) { _ in }
+            XCTFail("a manifest with only ../x.json must fail")
+        } catch let error as OnDeviceStoreError {
+            XCTAssertEqual(error, .emptyManifest)
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("x.json").path))
+
+        // A nested path that resolves above the model directory is refused before anything is moved.
+        OnDeviceStubProtocol.manifestFiles = [
+            OnDeviceStubProtocol.ManifestFile(name: "config.json", data: Data(#"{"model_type":"test"}"#.utf8),
+                                              sha256: nil, declaredSize: nil),
+            OnDeviceStubProtocol.ManifestFile(name: "a/../../x.json", data: Data("x".utf8),
+                                              sha256: nil, declaredSize: nil)
+        ]
+        do {
+            _ = try await store.download(model) { _ in }
+            XCTFail("a manifest path outside the model directory must be refused")
+        } catch let error as OnDeviceStoreError {
+            guard case .outsideModelsDirectory = error else {
+                return XCTFail("unexpected error \(error)")
+            }
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("x.json").path))
+        XCTAssertFalse(FileManager.default.fileExists(
+            atPath: directory.appendingPathComponent(OnDeviceStore.completeMarkerName).path))
     }
 
     func testChecksumMismatchFailsWithoutMarkerOrLeftoverFile() async throws {

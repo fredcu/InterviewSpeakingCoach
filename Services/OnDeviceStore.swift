@@ -413,6 +413,10 @@ actor OnDeviceStore {
                 }
             }
             try? FileManager.default.removeItem(at: destination)
+            // Some repos put files in subfolders (`eval/summary.json`); the check above already
+            // proved the path stays inside the model directory, so creating the parent is safe.
+            try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
             try FileManager.default.moveItem(at: temporary, to: destination)
             verifiedBytes += file.size
             filesDownloaded += 1

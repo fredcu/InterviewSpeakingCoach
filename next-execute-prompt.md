@@ -7,16 +7,15 @@
 
 ## 本次要做的
 
-**本次按顺序做四个任务：OD-1a → OD-1b → IM-1 → JP-1**（都在第 2 节之前）。不做别的任务，不扩大范围。JP-1 要用到 IM-1 做的粘贴行、题库界面和「存入题库」，必须在 IM-1 之后做。
+**本次只做一个任务：JP-1 返工第 1 次**（下面 JP-1 一节开头的「返工第 1 次」）。不做别的任务，不扩大范围。JP-1 原规格已经做完，这次只改返工里列出的 4 点。
 
 | 顺序 | 任务 | 完成报告 | 临时目录 |
 |---|---|---|---|
-| 1 | OD-1a | `docs/handoffs/OD-1a-completed.md` | `~/Project-work/isc-OD-1a/` |
-| 2 | OD-1b | `docs/handoffs/OD-1b-completed.md` | `~/Project-work/isc-OD-1b/` |
-| 3 | IM-1 | `docs/handoffs/IM-1-completed.md` | `~/Project-work/isc-IM-1/` |
-| 4 | JP-1 | `docs/handoffs/JP-1-completed.md` | `~/Project-work/isc-JP-1/` |
+| 1 | JP-1 返工第 1 次 | `docs/handoffs/JP-1-rework-1-completed.md` | `~/Project-work/isc-JP-1r1/` |
 
-背景：OD-1 已通过（2026-11-10），Fred 在 iPhone 上实际使用时，`Gemma 4 E4B qat-mobile` 加载失败（见 OD-1a 一节）。OD-1b 往本机目录里加 4 个现成的小体积 Gemma，由 Fred 在手机上下载评测。IM-1 让 iPhone 上导入 JD、简历和题库更简单。JP-1 支持同时准备多个岗位。
+背景：OD-1a、OD-1b、IM-1 已通过（2026-11-10）。JP-1 审核见 `docs/handoffs/JP-1-review.md`。
+
+**1.1 第 2 条在本次的例外：** IM-1 和 JP-1 的改动还没提交（两者改了同一批文件，等 JP-1 通过后一起提交），所以 `git status` 里会有 IM-1 / JP-1 的全部文件（`docs/handoffs/IM-1-*`、`JP-1-*`、`Services/JobStore.swift`、`ViewModels/JobsModel.swift`、`Tests/JobStoreTests.swift` 及各个 `M` 文件），这是预期的。除此之外出现别的路径就停下报告。
 
 OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 OD-1 通过后装到 Fred 的 iPhone 上，由 Fred 实际使用 13 个模型，审核方读本机日志审核。
 
@@ -24,10 +23,10 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 
 | 任务 | 状态 | 审核 |
 |---|---|---|
-| OD-1a | **待做**（本次第 1 个） | 完成报告：`docs/handoffs/OD-1a-completed.md` |
-| OD-1b | **待做**（本次第 2 个） | 完成报告：`docs/handoffs/OD-1b-completed.md` |
-| IM-1 | **待做**（本次第 3 个） | 完成报告：`docs/handoffs/IM-1-completed.md` |
-| JP-1 | **待做**（本次第 4 个） | 完成报告：`docs/handoffs/JP-1-completed.md` |
+| JP-1 | **返工第 1 次**（本次唯一任务） | `docs/handoffs/JP-1-review.md` |
+| IM-1 | 已通过（未提交，随 JP-1 一起提交） | `docs/handoffs/IM-1-review.md` |
+| OD-1b | 已通过（审核通过后装 Fred 的 iPhone 评测） | `docs/handoffs/OD-1b-review.md` |
+| OD-1a | 已通过 | `docs/handoffs/OD-1a-review.md` |
 | EN-1 | 已通过 | `docs/handoffs/EN-1-review.md` |
 | L10N-1 | 已通过（运行中切换语言待 Fred 手动确认） | `docs/handoffs/L10N-1-review.md` |
 | OD-3 | 3.4 已通过；其余拆成 OD-3a / OD-3b | `docs/handoffs/OD-3-review.md` |
@@ -39,7 +38,7 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 | TK-1 | 已通过 | `docs/handoffs/TK-1-review.md` |
 | OD-0 | 阶段 A 已通过。Fred 2026-11-09 决定：跳过 LM Studio 对照数据（他没有 token）；阶段 B 待定 | `docs/handoffs/OD-0-review.md` |
 
-已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a、OD-1（审核见 `docs/handoffs/<任务>-review.md`）。
+已通过：PB-1、SA-B、SA-C、RA-1、WK-1、FB-1、PR-1、QS-1、PH-1、BR-1、WD-1、WD-2、WD-3、PV-1、TK-1、EN-1、L10N-1、FX-1、OD-3a、OD-1、OD-1a、OD-1b、IM-1（审核见 `docs/handoffs/<任务>-review.md`）。
 
 ---
 
@@ -74,133 +73,48 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 
 ---
 
-## OD-1a：从「本机」目录里删掉两个加载不了的 qat-mobile 模型
-
-### 现象（Fred 2026-11-10，iPhone 17 Pro Max）
-选 `Gemma 4 E4B qat-mobile` 练单词卡，界面报：
-
-```
-模型服务错误：端侧模型不可用：Mismatched parameter language_model.lm_head.weight in Gemma4Model.Gemma4TextModel.Linear shape. Actual [262144, 640], expected [262144, 2560]
-```
-
-### 原因（审核方已查清，不用再查）
-- `mlx-community/gemma-4-E4B-it-qat-mobile` 和 `mlx-community/gemma-4-E2B-it-qat-mobile` 的 `config.json` 没有 MLX 的 `quantization` 字段，用的是 Google 的 `quantization_config`（`quant_method: "gemma"`，`module_quant_configs` 里 `lm_head` 和嵌入层是 2 bit，权重里有 `embedding_quantized`、`weight_scale`、`input_activation_scale` 这种张量）。
-- `mlx-swift-lm` 3.32.3 不认这个格式，把 `lm_head` 当未量化的 `Linear` 建，于是形状对不上。3.32.3 已经是最新版本，没法靠升级解决。OD-3 的规格（第 3.2 节）当时就预判过这一点。
-- `gemma-4-e2b-it-4bit` 是标准 MLX 4 bit，不受影响，保留。
-
-### 要做的
-1. `Services/OnDeviceCatalog.swift`：从 `all` 里**删掉**这两项（`gemma-4-e4b-it-qat-mobile`、`gemma-4-e2b-it-qat-mobile`）。`all` 剩 11 项，其余顺序不变。不做启动清理：Fred 2026-11-10 已经从手机上手动删掉了这两个模型。选中的 id 不在目录里时，已有的启动逻辑（2.7）会清空它，不用改。
-2. `docs/ARCHITECTURE.md` 第 43 行把「13 fixed MLX repos」改成「11」。
-3. **不改** `tools/ondevice-eval/`（评测工具仍是 13 个候选，它是历史记录）。
-
-### 允许改动的路径
-`Services/OnDeviceCatalog.swift`、`Tests/OnDeviceTests.swift`、`docs/ARCHITECTURE.md`、`docs/handoffs/OD-1a-completed.md`。不改其他文件，不需要 `xcodegen generate`（没有增删文件）。
-
-### 测试（`Tests/OnDeviceTests.swift`）
-1. 目录测试改为：`all` 11 项，与写死的 11 组 id/repo/revision/directoryName 逐项一致（原 13 组去掉两个 `qat-mobile`）；`all` 里没有任何 id 含 `qat-mobile`。
-2. 已有测试里用到这两个 id 的，改用目录里还在的模型，不要删掉测试。
-3. 已有测试全部保持通过。
-
-### 验收
-- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1a/dd.noindex test` 全部通过，贴出通过/失败数。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-OD-1a/dd.noindex build` 成功。
-- 不装真机（审核方做）。
-- 构建清理按 1.3（路径用 `isc-OD-1a`）：结束时先打印字面路径 `~/Project-work/isc-OD-1a/dd.noindex` 再 `rm -rf`；跑 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'`，删掉列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/InterviewSpeakingCoach-*` 只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 不删），再跑一次 `mdfind`，报告删了几个、共多大。
-- 完成报告按 1.4，总结用中文，最后一行为 `完成时间：HH:MM`（先运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`）。
-
----
-
-## OD-1b：「本机」目录加 4 个现成的小体积 Gemma（Fred 在手机上下载评测）
-
-### 背景（审核方 2026-11-10 已查清，不用再查）
-- 原计划自己把 Google qat-mobile 转成 MLX，**取消**：已有人做过逐位等价的转换（GitHub `rromenskyi/quant-ternary` 的 `gemma4-quant/poc/qat_mobile_convert.py`，`docs/FINDINGS.md`「E2B for phones」一节）。这套权重是按 NPU 上激活值也用 int8 训练的；MLX 的激活值是 bf16，E2B 的困惑度因此从 41 升到 65（他自己的混合位数版是 36.4），音频完全失效，所以他没发布。
-- 现成的标准 MLX affine 版里，下面 4 个的权重 ≤ 约 3.5 GB（OD-3 3.1 的内存门槛），`model_type` 是 3.32.3 已注册的 `gemma4` / `gemma4_text`（`LLMModelFactory.swift` 第 63–65 行），不需要登录，chat template 默认不开 thinking（`enable_thinking | default(false)`）。
-- **评测不在 Mac 上做**（Fred 2026-11-10）：本任务只把这 4 个加进目录、修好下载器。审核通过后由审核方装到 Fred 的 iPhone，Fred 在手机上逐个下载评测，审核方读本机日志。
-
-### 要做的
-1. `Services/OnDeviceCatalog.swift`：在 `all` 里 `gemma-4-e2b-it-4bit` 那一项**后面**依次插入下面 4 项（OD-1a 之后 `all` 是 11 项，插入后 15 项，其余顺序不变）。`thinking` 都是 `.none`（和已有的 Gemma 项一样）。
-
-| id | displayName | repoID | revision | directoryName | downloadBytes |
-|---|---|---|---|---|---|
-| `gemma-4-e4b-text-mixed-3.4bpw` | `Gemma 4 E4B 3.4-bit` | `maglun/Gemma-4-E4B-it-Text-MLX-Mixed-3.40bpw` | `420d07cf551b6334f1f8b2cd2333d5c283add30b` | `Gemma-4-E4B-it-Text-MLX-Mixed-3.40bpw` | `3_204_936_947` |
-| `gemma-4-e4b-qat-oq3e-text` | `Gemma 4 E4B QAT 3-bit` | `RepublicOfKorokke/gemma-4-E4B-it-qat-q4_0-unquantized-oQ3e-text-fp16` | `9e155f30dcd1d948d0981a419be4a60d9e3b021a` | `gemma-4-E4B-it-qat-q4_0-unquantized-oQ3e-text-fp16` | `3_484_881_934` |
-| `gemma-4-e4b-it-3bit` | `Gemma 4 E4B 3-bit` | `salohcin714/gemma-4-E4B-it-3bit-mlx` | `4e36ab66c9ef31a66c1a60af891354ca074bebfe` | `gemma-4-E4B-it-3bit-mlx` | `3_298_445_510` |
-| `gemma-4-e2b-qat-phone` | `Gemma 4 E2B QAT phone` | `roman220220/gemma-4-E2B-it-qat-phone-mlx` | `d7cdd65ea09c97c55856b8fcc238ef99e130ba19` | `gemma-4-E2B-it-qat-phone-mlx` | `3_246_488_896` |
-
-   `downloadBytes` 是审核方按 2.4 的规则（除 `.gitattributes`、根目录 `README.md`、以 `.` 开头的文件外全部相加）从 `https://huggingface.co/api/models/<repoID>/revision/<revision>?blobs=true` 算出的。开工时自己再请求一遍：和上表不一致就停下报告，不要改值。`OnDeviceCatalog.all` 上方的注释（「the same 13 candidates…」）改成如实描述：原 13 个里的 11 个，加这 4 个。
-2. **修下载器的子目录 bug**（`Services/OnDeviceStore.swift`）：maglun 的仓库里有 `eval/README.md`、`eval/summary.json`、`reference/chat_template.original.jinja.reference` 这种带 `/` 的文件。现在的代码直接 `moveItem(at: temporary, to: directory/<name>)`，父目录 `eval/` 不存在，移动就失败，整个下载报错。改为：移动前对 `destination.deletingLastPathComponent()` 执行 `createDirectory(withIntermediateDirectories: true)`。已有的「目标路径必须在模型目录之内」检查保留，并且放在建目录**之前**。`isDownloadable` 不改（子目录里的 `README.md` 照样下载，`downloadBytes` 已经算进去了）。
-3. `docs/ARCHITECTURE.md`：OD-1a 改过的那一行把「11」改成「15」，说明新增 4 个 Gemma。
-4. **不改** `tools/ondevice-eval/`。
-
-### 允许改动的路径
-`Services/OnDeviceCatalog.swift`、`Services/OnDeviceStore.swift`、`Tests/OnDeviceTests.swift`、`docs/ARCHITECTURE.md`、`docs/handoffs/OD-1b-completed.md`。不需要 `xcodegen generate`。
-
-### 测试（`Tests/OnDeviceTests.swift`）
-1. 目录测试：`all` 15 项，id 互不重复，与写死的 15 组 id/repo/revision/directoryName 逐项一致（OD-1a 的 11 组 + 上表 4 组）；上表 4 项的 `downloadBytes` 与表中数值相等；4 个新项在 `all` 里紧跟 `gemma-4-e2b-it-4bit`，顺序同上表。
-2. 子目录下载（`URLProtocol` 桩 + 临时目录，不联网）：清单里有 `config.json` 和 `eval/summary.json` 两个文件 → 下载成功，`<model>/eval/summary.json` 存在且内容正确，写了 `.complete`；再下一次两个文件都跳过（桩统计请求数为 0）。清单里有 `../x.json` 时被拒绝，模型目录外不产生任何文件。
-3. 已有测试全部保持通过。
-
-### 验收
-- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-OD-1b/dd.noindex test` 全部通过，贴出通过/失败数。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-OD-1b/dd.noindex build` 成功。
-- **不在 Mac 上下载或运行这 4 个模型**，不装真机。报告「未验证」写明：4 个模型能否加载、内存、速度、输出质量都没测，留给 Fred 在 iPhone 上评测。
-- 构建清理按 1.3（路径用 `isc-OD-1b`）：结束时先打印字面路径 `~/Project-work/isc-OD-1b/dd.noindex` 再 `rm -rf`；跑 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'`，删掉列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/InterviewSpeakingCoach-*` 只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 不删），再跑一次 `mdfind`，报告删了几个、共多大。
-- 完成报告按 1.4，总结用中文，最后一行为 `完成时间：HH:MM`（先运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`）。
-
----
-
-## IM-1：iPhone 上导入 JD、简历和题库更简单
-
-### 现状（审核方 2026-11-10 读代码）
-- JD 和简历在「岗位与模型」→「目标岗位」，每行有「编辑」「导入」两个按钮。「导入」只能从「文件」选 txt / md / pdf。在 iPhone 上，JD 通常来自 Safari（Seek、LinkedIn），简历在 Word 或邮件里，要先存成文件才能导入。行下面还有一行说明「DOCX 直接导入将在后续版本增加…」。
-- 题库（「题目与示范回答」）只能一题一题手打，或者导入以 `## ` 开头的 `.md` 文件。iPhone 上很难做出 `.md` 文件；ChatGPT 这类工具给出的题目常用 `###`。示范回答要自己写，练习时模型生成的示范回答也存不进题库。
-
-### 要做的
-**A. JD / 简历一键粘贴**（`Views/SettingsView.swift` 的 `sourceRow`）
-1. 每行改成：左边整行是按钮（文件名或「JD 未导入」等现有标题），点它打开现有的编辑器；右边两个只有图标的按钮：SwiftUI 的 `PasteButton(payloadType: String.self)`（`.labelStyle(.iconOnly)`，系统自带的粘贴按钮，iOS 上不会弹「允许粘贴」）和「从文件导入」（图标 `square.and.arrow.down`，`accessibilityLabel` 为「从文件导入」，走现有的 `fileImporter`）。去掉文字按钮「编辑」「导入」。`Form` 里一行有多个按钮，三个都要 `.buttonStyle(.borderless)`，否则点哪里都会触发所有按钮。
-2. 粘贴：文字经 `DocumentTextImporter.normalizeText` 处理，再去掉首尾空白，写入 `jobDescription` / `resumeNotes`，对应的 `…Filename` 清空（标题因此显示「JD 文本」/「简历文本」）。粘贴内容为空就什么都不做。`onPaste` 回调里的修改要放到主线程（`Task { @MainActor in … }`）。超过 `PromptLibrary.sourceTextCharacterLimit` 时弹现有的「已导入。超过 9000 字符的部分不会发给模型。」。
-3. **替换前确认**（粘贴和文件导入都适用）：原有文字非空、且和新文字不同时，先弹确认框，标题「替换现有内容？」，按钮「替换」「取消」；取消就保持原样。原来为空时直接写入。
-4. 删掉「DOCX 直接导入将在后续版本增加；现阶段可在 Word 中复制文字粘贴。」这行说明（有了粘贴按钮，这行没必要了）。
-5. 判断逻辑写成纯函数放在 `Services/DocumentTextImporter.swift`，例如 `static func pasteResult(existing: String, pasted: String) -> PasteOutcome`（`.ignore` / `.apply(String)` / `.confirm(String)`），供测试用。
-
-**B. 题库粘贴导入**（`Views/QuestionBankView.swift`、`Models/InterviewModels.swift`）
-1. 工具栏在现有「题库操作」菜单**左边**加一个 `PasteButton(payloadType: String.self)`（只有图标）。粘贴的文字走和文件导入同一条路：`QuestionBankMarkdown.parse` → 为空时弹现有的「没有题目」提示 → 不为空时弹现有的「合并 / 替换全部 / 取消」。
-2. `QuestionBankMarkdown.parse` 放宽：`## `、`### `、`#### ` 开头的行都算一道题（`# ` 一级标题是文档标题，不算题，也不算进上一题的答案：遇到 `# ` 行就结束当前这一题）。提示「文件中没有以 ## 开头的问题。」改成「没有找到以 ## 或 ### 开头的问题。」。`render` 不变（仍输出 `## `）。
-3. 文件导入允许 `.md` 和纯文本（`allowedContentTypes: [Self.markdownType, .plainText]`）。
-
-**C. 示范回答不用手打**
-1. 题目编辑器（`QuestionBankEditor`）：问题不为空、答案为空时，答案编辑框下面显示按钮「生成示范回答」。点了用现有的 `LLMClient(configuration: LLMConfiguration(from: settings)).modelAnswer(question:)` 生成（它用的是当前选的模型服务和 JD、简历），生成中按钮换成 `ProgressView`，成功后填进答案框（不自动保存，Fred 改完点「保存」），失败时按钮下面一行红色小字写原因。关掉编辑器时取消进行中的生成。`QuestionBankView` 和 `QuestionBankEditor` 因此要拿到 `AppSettings`：`SettingsView` 里改成 `QuestionBankView(settings: settings)`。
-2. 练习时存进题库（`Views/InterviewView.swift` 的 `modelAnswerPanel`）：来源是 `.generated` 且已生成出答案时，在答案下面显示按钮「存入题库」。点了把当前问题和这条答案合并进题库（同一问题已存在就更新答案，规则同 `QuestionBankMarkdown.merge`），然后按钮换成不可点的「已存入题库」；换题后恢复。存失败时弹出原因。合并加保存写成 `SessionStore` 里的一个函数（例如 `static func addToQuestionBank(_ item: QuestionBankItem) throws -> QuestionBankMergeResult`），供测试用；存完刷新 `InterviewView` 的 `bank`。
-
-**D. 英文**：新文字在 `Resources/Localizable.xcstrings` 里补英文：「从文件导入」→ `Import from file`，「替换现有内容？」→ `Replace existing text?`，「替换」→ `Replace`，「生成示范回答」→ `Generate sample answer`，「存入题库」→ `Save to question bank`，「已存入题库」→ `Saved to question bank`，「没有找到以 ## 或 ### 开头的问题。」→ `No questions starting with ## or ### were found.`。删掉那行 DOCX 说明后，它的词条也删掉。
-
-除上面列出的文字外不加任何说明行（1.5）。
-
-### 允许改动的路径
-`Views/SettingsView.swift`、`Views/QuestionBankView.swift`、`Views/InterviewView.swift`、`Models/InterviewModels.swift`、`Services/DocumentTextImporter.swift`、`Services/SessionStore.swift`、`Resources/Localizable.xcstrings`、`Tests/SessionStoreAndQuestionBankTests.swift`、`Tests/LocalizationTests.swift`、`docs/handoffs/IM-1-completed.md`。不增删文件，不需要 `xcodegen generate`。注意 `tools/ondevice-eval` 会编译 `Services/LLMClient.swift`、`AppSettings.swift`、`UsageLog.swift`，本任务不改这三个文件。
-
-### 测试
-1. `pasteResult`：原文为空 → `.apply`；粘贴空白 → `.ignore`；原文和新文字相同 → `.ignore`；原文不同 → `.confirm`；`\r\n` 被规范成 `\n`。
-2. `parse`：`##`、`###`、`####` 都解析成题；`# 标题` 不算题，也不进上一题的答案；混合层级的文件题数和答案都对；原有的 `## ` 测试保持通过。
-3. `addToQuestionBank`（临时目录）：新问题 → 新增 1；同一问题（大小写、首尾空白不同）→ 更新 1，题数不变。
-4. 英文界面下新文字都有英文（加到 `LocalizationTests` 的检查里）。
-5. 已有测试全部保持通过。
-
-### 验收
-- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-IM-1/dd.noindex test` 全部通过，贴出通过/失败数。
-- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-IM-1/dd.noindex build` 成功。
-- 评测工程仍能编译：`tools/ondevice-eval` 里 `xcodegen generate` 后 `xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-IM-1/dd.noindex build` 成功。
-- **模拟器截图**：复用 `Test - iPhone 18 Pro Max`（`3A6C7AAC-6E98-4124-8916-ADDA5437A7AA`），不新建、不 erase。装上本次构建，截三张图放 `docs/handoffs/IM-1-data/`：「目标岗位」分组、题库页（工具栏可见）、题目编辑器（问题有字、答案为空，能看到「生成示范回答」）。在模拟器里用 `xcrun simctl pbcopy` 放一段文字后点粘贴按钮，确认 JD 被填入（截第四张图）。用完 `xcrun simctl terminate 3A6C7AAC-6E98-4124-8916-ADDA5437A7AA net.icuai.interviewspeakingcoach.ios`。`IM-1-data/` 也在允许改动的路径内。
-- 不装真机。报告「未验证」写明：真机上的粘贴、生成示范回答、存入题库没测。
-- 构建清理按 1.3（路径用 `isc-IM-1`）：结束时先打印字面路径 `~/Project-work/isc-IM-1/dd.noindex` 再 `rm -rf`；跑 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'` 和 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "OnDeviceEval*"c'`，删掉列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/` 下的只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 不删），再跑一次，报告删了几个、共多大。
-- 完成报告按 1.4，总结用中文，最后一行为 `完成时间：HH:MM`（先运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`）。
-
-### 不做
-分享扩展（从 Safari / 邮件「分享到本 App」，要新加一个扩展目标，以后再说）、DOCX 解析（iOS 没有现成的读法；在 Word 里全选复制再粘贴即可）、拍照 OCR、用模型从任意格式的文字里拆题目、自动保存生成的示范回答。
-
----
-
 ## JP-1：多个岗位，切换时 JD、简历、题目一起换
+
+### 返工第 1 次（2026-11-10，审核见 `docs/handoffs/JP-1-review.md`）
+
+只改下面 4 点，其余保持原样。原规格（本节「目标」以下）仍然有效，下面的规则优先。
+
+**R1. `Jobs.json` 读不出来时绝不覆盖（数据安全）**
+1. `JobStore` 区分三种情况：文件不存在、读出了岗位、文件存在但读不出来（读文件或解码出错）。写法自定，例如 `enum JobStoreLoad { case missing, loaded([JobProfile]), unreadable }`。文件存在且解码为空数组 `[]` 算「不存在」。
+2. `JobsModel` 初始化：
+   - 不存在 → 照旧迁移；
+   - 读不出来 → 先把原文件**改名**为同目录下的 `Jobs.unreadable-<yyyyMMdd-HHmmss>.json`（不删、不改内容），改名成功后再按「不存在」迁移；**改名失败**就不迁移、本次启动不写 `Jobs.json`（`flush`、增删、存题都不写盘，内存里用设置建一个临时岗位让界面能用）。
+   - 读出了岗位 → 照旧。
+3. `loadPracticeQuestions` 读不出来时只是不带本岗位题（返回通用题），不写盘。
+
+**R2. 面试进行中不能换岗位**
+设置页「目标岗位」里的「当前岗位」Picker、「新增岗位」「删除此岗位」在 `coach.phase` 不是 `.idle` 或 `.finished` 时 `.disabled(true)`，和面试页的岗位菜单一致。不加说明文字。
+
+**R3. 换岗位时示范回答清干净**
+`InterviewCoach.clearModelAnswerCache()` 除了清 `modelAnswerCache` 和 `generatingAnswerFor`，还要清 `currentModelAnswer`、`currentModelAnswerSource`、`modelAnswerError`，并把 `isGeneratingModelAnswer` 设为 `false`。正在进行的生成返回后**不得**写回：加一个计数（例如 `answerGeneration: Int`），`clearModelAnswerCache()` 和 `reset()` 时加 1，生成的 `Task` 开始时记下当时的值，返回时值变了就丢掉结果（不写缓存、不改界面状态）。
+
+**R4. 删掉旧词条**（IM-1 审核的小问题）
+`Resources/Localizable.xcstrings` 删掉不再使用的「文件中没有以 ## 开头的问题。」。
+
+**允许改动的路径**：`Services/JobStore.swift`、`ViewModels/JobsModel.swift`、`ViewModels/InterviewCoach.swift`、`Views/SettingsView.swift`、`Resources/Localizable.xcstrings`、`Tests/JobStoreTests.swift`、`Tests/LocalizationTests.swift`、`docs/ARCHITECTURE.md`（Jobs 一节补一句读不出来时的处理）、`docs/handoffs/JP-1-rework-1-completed.md`。不增删 Swift 文件，不需要 `xcodegen generate`。不改 `Services/LLMClient.swift`、`Services/AppSettings.swift`、`Services/UsageLog.swift`、`tools/ondevice-eval/`。
+
+**测试**（`Tests/JobStoreTests.swift`，临时目录 + 独立 `UserDefaults(suiteName:)`）：
+1. `Jobs.json` 内容是坏 JSON → 初始化后原字节原样出现在一个 `Jobs.unreadable-*.json` 里，新的 `Jobs.json` 有 1 个岗位，字段来自设置。
+2. `Jobs.json` 内容是 `[]` → 按第一次启动迁移，不产生 `Jobs.unreadable-*`。
+3. 改名失败（例如把测试的临时目录设成只读，或用可注入的改名函数模拟失败）→ `Jobs.json` 字节不变；之后 `flush()`、`addJob()` 也不改它。
+4. `clearModelAnswerCache()` 后 `currentModelAnswer`、`currentModelAnswerSource` 为 nil，`isGeneratingModelAnswer` 为 false（需要时用 `@testable` 直接设初值）。
+5. `LocalizationTests`：旧词条不在 `Localizable.xcstrings` 里。
+6. 已有测试全部保持通过。
+
+**验收**：
+- `xcodebuild -scheme InterviewSpeakingCoach-macOS -skipMacroValidation -derivedDataPath ~/Project-work/isc-JP-1r1/dd.noindex test` 全部通过，贴出通过/失败数。
+- `xcodebuild -scheme InterviewSpeakingCoach-iOS -destination 'generic/platform=iOS' -skipMacroValidation -allowProvisioningUpdates -derivedDataPath ~/Project-work/isc-JP-1r1/dd.noindex build` 成功。
+- 评测工程：`tools/ondevice-eval` 里 `xcodegen generate` 后 `xcodebuild -scheme OnDeviceEval-macOS -destination 'platform=macOS' -skipMacroValidation -derivedDataPath ~/Project-work/isc-JP-1r1/dd.noindex build` 成功。
+- 不需要模拟器截图（R2 只加 `.disabled`）。不装真机。
+- 构建清理按 1.3（路径用 `isc-JP-1r1`）：结束时先打印字面路径 `~/Project-work/isc-JP-1r1/dd.noindex` 再 `rm -rf`；跑 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'` 和 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "OnDeviceEval*"c'`，删掉列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/` 下的只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 不删），再跑一次，报告删了几个、共多大。
+- 完成报告按 1.4，写到 `docs/handoffs/JP-1-rework-1-completed.md`，总结用中文，最后一行为 `完成时间：HH:MM`（先运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`）。
+
+### 原规格
 
 ### 目标（Fred 2026-11-10）
 Fred 同时在面好几个岗位。每个岗位有自己的 JD 和**专门改过的简历**（每份都是定制的，所以简历跟着岗位存，不做共用的简历库）。题库里有不少通用题，所以题目分两层：**通用题**（所有岗位共用，就是现在的题库）和**本岗位题**。选了一个岗位，JD、简历、题目自动跟着换。
