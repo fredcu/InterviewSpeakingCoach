@@ -293,6 +293,17 @@ final class OnDeviceTests: XCTestCase {
         }
     }
 
+    func testCatalogAuthorsComeFromRepositoryOwners() throws {
+        for model in OnDeviceCatalog.all {
+            XCTAssertFalse(model.author.isEmpty, model.id)
+            XCTAssertFalse(model.author.contains("/"), model.id)
+            XCTAssertTrue(model.repoID.hasPrefix("\(model.author)/"), model.id)
+        }
+
+        let gemma = try XCTUnwrap(OnDeviceCatalog.model(id: "gemma-4-e4b-text-mixed-3.4bpw"))
+        XCTAssertEqual(gemma.author, "maglun")
+    }
+
     // MARK: 2. Storage gate
 
     func testStorageGateNeedsTenPercentHeadroom() {

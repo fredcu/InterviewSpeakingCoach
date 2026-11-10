@@ -426,7 +426,7 @@ struct OnDeviceModelsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: model.displayName)
                         .foregroundStyle(greyed(model) ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
-                    Text(verbatim: sizeText(model.downloadBytes))
+                    Text(verbatim: "\(model.author) · \(sizeText(model.downloadBytes))")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -486,7 +486,8 @@ struct OnDeviceModelsView: View {
     }
 
     private var deleteTitle: LocalizedStringKey {
-        "删除 \(pendingDelete?.displayName ?? "")？"
+        let model = pendingDelete.map { "\($0.displayName)（\($0.author)）" } ?? ""
+        return "删除 \(model)？"
     }
 
     private var deletePrompt: Binding<Bool> {

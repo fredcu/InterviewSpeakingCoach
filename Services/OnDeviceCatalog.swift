@@ -21,6 +21,8 @@ struct OnDeviceModel: Identifiable, Equatable, Sendable {
     let thinking: OnDeviceThinking
     /// Sum of the file sizes the downloader fetches, from the Hugging Face API at `revision`.
     let downloadBytes: Int64
+
+    var author: String { String(repoID.prefix { $0 != "/" }) }
 }
 
 enum OnDeviceCatalog {
