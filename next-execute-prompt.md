@@ -43,10 +43,10 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 ## 1. 通用规则（每个任务都适用）
 
 ### 1.1 开工前
-1. 记下基线：`git -C /Users/fredcu/Project log --oneline -1`。
+1. 记下基线：`git -C /Users/fredcu/Project/InterviewSpeakingCoach log --oneline -1`。
 2. 确认：
-   - `git -C /Users/fredcu/Project branch --show-current` 输出 `main`；
-   - `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 只允许出现 `next-execute-prompt.md`（审核方刚写的，尚未提交），以及本批里前面任务的改动（审核通过后才由审核方提交，所以做第 2、3 个任务时状态里会有前一个任务的文件，这是预期的）；其余路径出现就停下，报告实际输出，不要自行修正。该命令只看 `InterviewSpeakingCoach` 目录；上一级仓库里兄弟项目（`Depthrift` 等）的改动不在其中，也不是你的，别动。
+   - `git -C /Users/fredcu/Project/InterviewSpeakingCoach branch --show-current` 输出 `main`；
+   - `git -C /Users/fredcu/Project/InterviewSpeakingCoach status --short` 只允许出现 `next-execute-prompt.md`（审核方刚写的，尚未提交），以及本批里前面任务的改动（审核通过后才由审核方提交，所以做第 2、3 个任务时状态里会有前一个任务的文件，这是预期的）；其余路径出现就停下，报告实际输出，不要自行修正。本目录是独立仓库；不在上一级 `/Users/fredcu/Project` 运行 git 命令。
 3. 临时目录：`~/Project-work/isc-<任务编号>/`。
 
 ### 1.2 不做
@@ -61,7 +61,7 @@ OD-3b（Mac 上无人值守跑全量）**取消**（Fred 2026-11-09）：改为 
 - 运行 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'`，删除列出的所有构建副本（删 `Build/Products` 的上一层目录；`~/Library/Developer/Xcode/DerivedData/` 下的只在 `pgrep -x Xcode` 和 `pgrep xcodebuild` 都无输出时删；`/Applications/InterviewSpeakingCoach.app` 是 Fred 在用的，不删）。再跑一次，报告删了几个、共多大。
 
 ### 1.4 完成报告
-- 写到上表"完成报告"一栏的路径，按 `AGENTS.md`「交接格式」：任务编号与角色、基线 HEAD、实际改动的文件（附 `git -C /Users/fredcu/Project status --short InterviewSpeakingCoach` 原样输出）、实际运行的命令和结果、未验证的部分、遗留问题、下一个角色（Claude 主会话审核）。
+- 写到上表"完成报告"一栏的路径，按 `AGENTS.md`「交接格式」：任务编号与角色、基线 HEAD、实际改动的文件（附 `git -C /Users/fredcu/Project/InterviewSpeakingCoach status --short` 原样输出）、实际运行的命令和结果、未验证的部分、遗留问题、下一个角色（Claude 主会话审核）。
 - 不要改本文件；任务状态由审核方更新。
 - 给 Fred 的总结用中文；代码、命令、路径、错误信息保持原样。
 - 总结最后一行恰为 `完成时间：HH:MM`。写之前运行 `date '+%H:%M'` 读取，不得估算；无法运行命令时写 `完成时间：无法读取`。

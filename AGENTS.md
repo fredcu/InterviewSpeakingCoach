@@ -20,9 +20,10 @@
 
 ## 工作区
 
-- 目录 `/Users/fredcu/Project/InterviewSpeakingCoach`，git 根在上一级 `/Users/fredcu/Project`。**只用 `main`，不建分支、不建 worktree。**
-- 只改开发文档允许的路径。不改兄弟项目（`../Depthrift`、`../Constellume` 等），上一级仓库里它们的未提交改动不是你的，别动。
-- 实现者不 `git reset`、不 `git clean`、不 `git add -A`，不提交、不推送；审核通过后由审核方提交。
+- 目录 `/Users/fredcu/Project/InterviewSpeakingCoach`，本身就是独立 git 仓库（2026-11-10 起），远程 `origin` = `https://github.com/fredcu/InterviewSpeakingCoach`（私有）。**只用 `main`，不建分支、不建 worktree。**
+- 上一级 `/Users/fredcu/Project` 是另一个仓库，已忽略本目录。不在上一级运行 git 命令，不改兄弟项目（`../Depthrift`、`../Constellume` 等）。
+- 只改开发文档允许的路径。
+- 实现者不 `git reset`、不 `git clean`、不 `git add -A`，不提交、不推送；审核通过后由审核方提交并 `git push`。
 - 工程由 XcodeGen 生成：改 `project.yml` 或增删文件后运行 `xcodegen generate`，不要手改 `project.pbxproj`。
 - 编译通过不等于正确：交接里写清实际跑了哪些命令、结果如何、哪些没验证。
 
