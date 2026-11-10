@@ -7,7 +7,11 @@
 
 ## 本次要做的
 
-**目前没有待做任务。** 下一个任务由审核方写进这里之前，执行端不要开工。
+只做 **OD-1c**（见第 5 节），做完写 `docs/handoffs/OD-1c-completed.md`。不做别的任务，不扩大范围。
+
+| 任务 | 状态 | 规格 | 完成报告 |
+|---|---|---|---|
+| OD-1c | 待做 | 第 5 节 | `docs/handoffs/OD-1c-completed.md` |
 
 背景：OD-1a、OD-1b、IM-1、JP-1（返工 1 次后）已通过（2026-11-10）。下一步是审核方经 Fred 同意后装到 Fred 的 iPhone，由 Fred 评测 OD-1b 的 4 个模型、试用多岗位。
 
@@ -347,6 +351,31 @@ Fred 2026-11-09 要求：评分能不能在端侧做，并且在更多端侧模�
 - 完成报告：阶段 A 的摘要表（13 个候选，加 Mac 上的峰值内存一栏）；进入阶段 B 的候选和依据；阶段 B 每个候选一张指标表（3.7 全部项）；阶段 C 选出的两个和依据，以及 3.10 四个变体的对比表；所有「不可用」候选的原始错误；每个候选各挑 **3 条原始输出**（strong / mid / weak 各一条）贴在报告里，供审核方人工看；列出所有失败项的原始错误；`fixtures/evaluate.json` 的构造说明（虚构公司名、两份 JD/简历各自的字符数）。
 - 「未验证」必须写明：iPhone 上的内存、首 token、发热没测；没有人工标准答案，分数是否"准"没验证；LM Studio 对照没做。
 - 构建清理按 1.3，路径用 `isc-OD-3`。
+
+---
+
+## 5. OD-1c：「本机」模型列表显示上传者
+
+### 背景（Fred 2026-11-10）
+OD-1b 起 `displayName` 去掉了来源，列表里 5 个 Gemma 只剩「Gemma 4 E4B 3-bit」这种名字，分不出是谁做的构建。上传者就是 `repoID` 斜杠前那一段（`maglun`、`RepublicOfKorokke`、`mlx-community` 等），已经在目录里，不用再存一份。
+
+### 允许改动的路径
+`Services/OnDeviceCatalog.swift`、`Views/SettingsView.swift`、`Tests/OnDeviceTests.swift`。不改目录里任何一项的 id / repo / revision / directoryName / downloadBytes / displayName，不改顺序。
+
+### 要做的
+1. `OnDeviceModel` 加计算属性 `author: String`：`repoID` 第一个 `/` 之前的部分。不加存储字段。
+2. `SettingsView.row(_:isDownloaded:)`：大小那一行改成 `<author> · <大小>`（例：`maglun · 3.2 GB`），字体和颜色不变。15 项都这样显示，不只 Gemma。
+3. 删除确认的标题（`deleteTitle`）改成 `删除 <displayName>（<author>）？`。
+4. 其他地方（设置首页「本机模型」右侧的已选模型名、引擎报错）不改。
+
+### 测试
+`Tests/OnDeviceTests.swift` 加一条：每一项的 `author` 不为空、不含 `/`，且 `"\(author)/"` 是 `repoID` 的前缀；抽查 `gemma-4-e4b-text-mixed-3.4bpw` 的 `author == "maglun"`。原有目录测试不改。
+
+### 验收
+- `xcodebuild test` 跑 iOS 模拟器（`Test - iPhone 18 Pro Max`，`3A6C7AAC-6E98-4124-8916-ADDA5437A7AA`）和 macOS 两个目标，全部通过，`-derivedDataPath ~/Project-work/isc-OD-1c/dd.noindex`。
+- 模拟器上打开「设置 → 本机模型」截一张图，放 `~/Project-work/isc-OD-1c/`，报告里写路径。用完 `xcrun simctl terminate 3A6C7AAC-6E98-4124-8916-ADDA5437A7AA net.icuai.interviewspeakingcoach.ios`。
+- 按 1.3 清理构建产物：先打印 `~/Project-work/isc-OD-1c/dd.noindex` 的完整字面路径再删除；运行 `mdfind 'kMDItemKind == "Application" && kMDItemFSName == "InterviewSpeakingCoach*"c'`，删除列出的所有构建副本，再跑一次，报告删了几个、共多大。
+- 报告用中文，最后一行 `完成时间：HH:MM`（先运行 `date '+%H:%M'`）。
 
 ---
 
