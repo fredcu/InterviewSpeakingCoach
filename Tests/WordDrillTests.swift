@@ -40,6 +40,20 @@ final class WordDrillTests: XCTestCase {
         XCTAssertNil(unavailable.confidence)
     }
 
+    func testZeroConfidenceOnTargetWordIsNotAssessableWhenOtherWordsHaveConfidence() {
+        let outcome = WordDrill.evaluate(word: "think",
+                                         targetText: "I think",
+                                         transcript: "I think",
+                                         words: [
+                                            .init(word: "I", timestamp: 0, duration: 0.2, confidence: 0.9),
+                                            .init(word: "think", timestamp: 0.3, duration: 0.4, confidence: 0)
+                                         ])
+
+        XCTAssertEqual(outcome.result, .clear)
+        XCTAssertFalse(outcome.isAssessable)
+        XCTAssertNil(outcome.confidence)
+    }
+
     func testMissingOrUnmatchedASRWordsAreNotAssessable() {
         let empty = WordDrill.evaluate(word: "think", targetText: "think", transcript: "think", words: [])
         XCTAssertFalse(empty.isAssessable)

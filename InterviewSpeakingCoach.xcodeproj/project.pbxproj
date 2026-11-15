@@ -44,6 +44,7 @@
 		455F31AFA07684E320AEF2E1 /* WordDrillTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C16C6F707FF32131F202113 /* WordDrillTests.swift */; };
 		494BA55CFE755440F430AE00 /* UsageLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85A2D817C0C2DD7C3049F080 /* UsageLog.swift */; };
 		4B9FE23A612FD7293F468D50 /* PracticeWordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27EAA9CC8C45DB42FE997280 /* PracticeWordTests.swift */; };
+		4D356915694F957D3D4231FE /* SpeechTranscriptAssemblyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA587C066F45CAD01BC0E270 /* SpeechTranscriptAssemblyTests.swift */; };
 		4EBCAB22895BABD6D120E440 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = 8A3FC4AB4E9EE3CD43CDE92A /* Tokenizers */; };
 		54CF100716FBBA4825380536 /* PracticeWord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125629328AB6CECF470DD4C4 /* PracticeWord.swift */; };
 		54FD1F4AD0DF3B7C6379215C /* PronunciationPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF11714993F655E88EDB145 /* PronunciationPractice.swift */; };
@@ -61,6 +62,7 @@
 		687CC81BBCD5D10C5908D89F /* HuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 5F2207684B3106372AFFD4CB /* HuggingFace */; };
 		687D6DEA0679DD110F5D573C /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA5CCDA407D52B89451E72F8 /* LLMClient.swift */; };
 		697A3982C22835A47776CCA1 /* PromptLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3A1BE56A6C1D1427C7CA0F /* PromptLibraryTests.swift */; };
+		6A0331D83D4FC05C244B8685 /* SpeechTranscriptAssemblyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA587C066F45CAD01BC0E270 /* SpeechTranscriptAssemblyTests.swift */; };
 		6A5E9727FA7D37F7CB4B87AB /* InterviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692AACF9A5342AD123B047A6 /* InterviewView.swift */; };
 		6DA438728A2D9B33A5697F70 /* PronunciationCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D99CA41922D3AB6DDC676A /* PronunciationCoach.swift */; };
 		6DC1DB6961BA82517F43218F /* PracticeWordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F99783C2B2F3E94272AD081 /* PracticeWordStore.swift */; };
@@ -189,6 +191,7 @@
 		E52F13F4C76124636BFB55A0 /* OnDeviceCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceCatalog.swift; sourceTree = "<group>"; };
 		E5D7C266CD7FDCED94D443B8 /* EvaluatePromptSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaluatePromptSnapshotTests.swift; sourceTree = "<group>"; };
 		E7BEF231028F97D384842445 /* SpeechInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechInput.swift; sourceTree = "<group>"; };
+		EA587C066F45CAD01BC0E270 /* SpeechTranscriptAssemblyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechTranscriptAssemblyTests.swift; sourceTree = "<group>"; };
 		EDA97A687BCDD3171C3CF582 /* InterviewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterviewModels.swift; sourceTree = "<group>"; };
 		EFCB0A040F2DFC7B5E3EAD0F /* JobsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsModel.swift; sourceTree = "<group>"; };
 		F72553395742F2485D10DE20 /* QuestionBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionBankView.swift; sourceTree = "<group>"; };
@@ -331,6 +334,7 @@
 				E060E84FFEA84D867562F0BE /* ProviderTests.swift */,
 				8CCD454534341E0AC1AB61CC /* SessionStoreAndQuestionBankTests.swift */,
 				A95201FF84EFFB52D509FB2A /* SpeechMetricsTests.swift */,
+				EA587C066F45CAD01BC0E270 /* SpeechTranscriptAssemblyTests.swift */,
 				DCDD957BB6AC4C96DD26CF8F /* WeakPointSummaryTests.swift */,
 				E413A424A51F530E9D4D7938 /* WordDrillCoachTests.swift */,
 				7C16C6F707FF32131F202113 /* WordDrillTests.swift */,
@@ -571,6 +575,7 @@
 				06FFA19B2753376B7247F5D5 /* ProviderTests.swift in Sources */,
 				065B49CD73A52A61118DAB79 /* SessionStoreAndQuestionBankTests.swift in Sources */,
 				43DB89CFE640908ABA425AAD /* SpeechMetricsTests.swift in Sources */,
+				6A0331D83D4FC05C244B8685 /* SpeechTranscriptAssemblyTests.swift in Sources */,
 				0DC9796219D1B2C1A68B351D /* WeakPointSummaryTests.swift in Sources */,
 				CA899A64D4B697FB02771C77 /* WordDrillCoachTests.swift in Sources */,
 				455F31AFA07684E320AEF2E1 /* WordDrillTests.swift in Sources */,
@@ -633,6 +638,7 @@
 				8007FDBEC7F85E461065C6B2 /* ProviderTests.swift in Sources */,
 				02CD645967310099CD0FD7EB /* SessionStoreAndQuestionBankTests.swift in Sources */,
 				176BA34215862E2769F88F25 /* SpeechMetricsTests.swift in Sources */,
+				4D356915694F957D3D4231FE /* SpeechTranscriptAssemblyTests.swift in Sources */,
 				C904FEB209BBD958A1D12C35 /* WeakPointSummaryTests.swift in Sources */,
 				8ECE703CB31AB0F34E868AF7 /* WordDrillCoachTests.swift in Sources */,
 				7C9CF23A74481031B5B51539 /* WordDrillTests.swift in Sources */,

@@ -18,7 +18,9 @@ final class SpeechInput: ObservableObject {
     private var audioFileSink: AudioFileSink?
     private var finalMetrics: SpeechMetrics?
     private var finalWords: [SpeechMetricWord] = []
+    private var transcriptAssembly = SpeechTranscriptAssembly()
     private var recognitionFinished = false
+    private var audioEnded = false
     private var finalResultContinuation: CheckedContinuation<SpeechMetrics?, Never>?
     private var finalResultTimeout: Task<Void, Never>?
 
@@ -44,7 +46,9 @@ final class SpeechInput: ObservableObject {
         transcript = ""
         finalMetrics = nil
         finalWords = []
+        transcriptAssembly = SpeechTranscriptAssembly()
         recognitionFinished = false
+        audioEnded = false
         recognitionTask?.cancel()
         recognitionTask = nil
 
@@ -76,26 +80,24 @@ final class SpeechInput: ObservableObject {
             let text = result?.bestTranscription.formattedString
             let isFinal = result?.isFinal == true
             let failed = error != nil
-            let words = isFinal ? result?.bestTranscription.segments.map {
+            let words = result?.bestTranscription.segments.map {
                 SpeechMetricWord(word: $0.substring,
                                  timestamp: $0.timestamp,
                                  duration: $0.duration,
                                  confidence: Double($0.confidence),
                                  alternatives: $0.alternativeSubstrings)
-            } : nil
-            let metadata = isFinal ? result?.speechRecognitionMetadata : nil
-            let speechDuration = metadata?.speechDuration
-            let averagePauseDuration = metadata?.averagePauseDuration
+            } ?? []
             Task { @MainActor [weak self] in
                 guard let self else { return }
-                if let text { self.transcript = text }
-                if let words {
-                    self.finalMetrics = SpeechMetrics.calculate(words: words,
-                                                                speechDuration: speechDuration,
-                                                                averagePauseDuration: averagePauseDuration)
-                    self.finalWords = words
-                    self.finishRecognitionWait()
-                } else if failed {
+                if let text {
+                    self.transcriptAssembly = self.transcriptAssembly.updating(text: text,
+                                                                              isFinal: isFinal,
+                                                                              segments: words)
+                    self.transcript = self.transcriptAssembly.transcript
+                    self.finalWords = self.transcriptAssembly.finalWords
+                    self.finalMetrics = SpeechMetrics.calculate(words: self.finalWords)
+                }
+                if failed || (isFinal && self.audioEnded) {
                     self.finishRecognitionWait()
                 }
             }
@@ -134,6 +136,7 @@ final class SpeechInput: ObservableObject {
         }
         audioFileSink?.close()
         audioFileSink = nil
+        audioEnded = true
         request?.endAudio()
         engine = nil
         request = nil
@@ -146,7 +149,9 @@ final class SpeechInput: ObservableObject {
                 finalResultTimeout = Task { @MainActor [weak self] in
                     try? await Task.sleep(nanoseconds: 3_000_000_000)
                     guard !Task.isCancelled else { return }
-                    self?.finishRecognitionWait()
+                    guard let self else { return }
+                    self.finalMetrics = SpeechMetrics.calculate(words: self.finalWords)
+                    self.finishRecognitionWait()
                 }
             }
         }

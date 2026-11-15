@@ -46,9 +46,7 @@ enum WordDrill {
         } else {
             asrWord = words.first { PracticeWordList.key(for: $0.word) == spokenWords[transcriptIndex].normalized }
         }
-        guard !words.isEmpty,
-              !words.allSatisfy({ $0.confidence == 0 }),
-              let confidence = asrWord?.confidence else {
+        guard let confidence = asrWord?.confidence, confidence > 0 else {
             return DrillOutcome(result: .clear,
                                 confidence: nil,
                                 heardAs: nil,

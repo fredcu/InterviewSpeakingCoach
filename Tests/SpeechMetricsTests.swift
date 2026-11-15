@@ -6,53 +6,91 @@ final class SpeechMetricsTests: XCTestCase {
         let metrics = SpeechMetrics.calculate(words: [
             .init(word: "I", timestamp: 0, duration: 0.5, confidence: 0.9),
             .init(word: "worked", timestamp: 2, duration: 0.5, confidence: 0.9)
-        ], speechDuration: 3, averagePauseDuration: nil)
+        ])
 
         XCTAssertEqual(metrics?.longPauses, [LongPause(afterWord: "I", seconds: 1.5)])
+        XCTAssertEqual(metrics?.averagePauseSeconds, 1.5)
     }
 
     func testLowConfidenceWordsAreSelected() {
         let metrics = SpeechMetrics.calculate(words: [
             .init(word: "supplier", timestamp: 0, duration: 0.4, confidence: 0.31),
             .init(word: "late", timestamp: 0.5, duration: 0.3, confidence: 0.8)
-        ], speechDuration: 1, averagePauseDuration: 0.2)
+        ])
 
         XCTAssertEqual(metrics?.lowConfidenceWords, [
             LowConfidenceWord(word: "supplier", confidence: 0.31, timestamp: 0, duration: 0.4)
         ])
-        XCTAssertEqual(metrics?.averagePauseSeconds, 0.2)
+        XCTAssertEqual(metrics?.averagePauseSeconds ?? -1, 0.1, accuracy: 0.0001)
     }
 
     func testNoWordsReturnsNil() {
-        XCTAssertNil(SpeechMetrics.calculate(words: [], speechDuration: nil, averagePauseDuration: nil))
+        XCTAssertNil(SpeechMetrics.calculate(words: []))
     }
 
     func testWordsPerMinuteFallsBackToWordTimesWithoutMetadata() {
         let metrics = SpeechMetrics.calculate(words: [
             .init(word: "I", timestamp: 1, duration: 0.5, confidence: 0.8),
             .init(word: "worked", timestamp: 3, duration: 0.5, confidence: 0.8)
-        ], speechDuration: nil, averagePauseDuration: nil)
+        ])
 
         XCTAssertEqual(metrics?.wordsPerMinute, 48)
     }
 
-    func testWordsPerMinuteCountsWordsInsideSegments() {
+    func testWordsPerMinuteUsesTheFullSegmentTimestampSpan() {
         let metrics = SpeechMetrics.calculate(words: [
             .init(word: "had a", timestamp: 0, duration: 0.4, confidence: 0.8),
-            .init(word: "them in the", timestamp: 0.5, duration: 0.5, confidence: 0.8)
-        ], speechDuration: 60, averagePauseDuration: nil)
+            .init(word: "them in the", timestamp: 4, duration: 0.5, confidence: 0.8)
+        ])
 
-        XCTAssertEqual(metrics?.wordsPerMinute, 5)
+        XCTAssertEqual(metrics?.wordsPerMinute, 66)
     }
 
     func testAllZeroConfidenceDoesNotMarkWordsAsUnclear() {
         let metrics = SpeechMetrics.calculate(words: [
             .init(word: "I", timestamp: 0, duration: 0.3, confidence: 0),
             .init(word: "worked", timestamp: 0.4, duration: 0.4, confidence: 0)
-        ], speechDuration: 1, averagePauseDuration: nil)
+        ])
 
         XCTAssertEqual(metrics?.lowConfidenceWords, [])
         XCTAssertEqual(metrics?.averageConfidence, 0)
+    }
+
+    func testZeroConfidenceIsIgnoredWhenAveragingKnownWords() {
+        let metrics = SpeechMetrics.calculate(words: [
+            .init(word: "partial", timestamp: 0, duration: 0.3, confidence: 0),
+            .init(word: "clear", timestamp: 0.4, duration: 0.3, confidence: 0.8)
+        ])
+
+        XCTAssertEqual(metrics?.averageConfidence, 0.8)
+        XCTAssertEqual(metrics?.lowConfidenceWords, [])
+    }
+
+    func testZeroTimestampMiddleWordDoesNotCreatePause() {
+        let metrics = SpeechMetrics.calculate(words: [
+            .init(word: "first", timestamp: 1, duration: 0.3, confidence: 0.8),
+            .init(word: "second", timestamp: 1.5, duration: 0.3, confidence: 0.8),
+            .init(word: "partial", timestamp: 0, duration: 0.3, confidence: 0),
+            .init(word: "last", timestamp: 1.8, duration: 0.3, confidence: 0.8),
+            .init(word: "trailing partial", timestamp: 0, duration: 0.3, confidence: 0)
+        ])
+
+        XCTAssertEqual(metrics?.speechStartSeconds, 1)
+        XCTAssertEqual(metrics?.longPauses, [])
+        XCTAssertEqual(metrics?.averagePauseSeconds ?? -1, 0.2, accuracy: 0.0001)
+        XCTAssertEqual(metrics?.wordsPerMinute, 327)
+    }
+
+    func testAveragePauseUsesPositiveReliableGaps() {
+        let metrics = SpeechMetrics.calculate(words: [
+            .init(word: "first", timestamp: 0, duration: 0.3, confidence: 0.8),
+            .init(word: "overlap", timestamp: 0.2, duration: 0.3, confidence: 0.8),
+            .init(word: "second", timestamp: 0.8, duration: 0.3, confidence: 0.8),
+            .init(word: "third", timestamp: 2.1, duration: 0.3, confidence: 0.8)
+        ])
+
+        XCTAssertEqual(metrics?.averagePauseSeconds ?? -1, 0.75, accuracy: 0.0001)
+        XCTAssertEqual(metrics?.longPauses, [])
     }
 }
 
