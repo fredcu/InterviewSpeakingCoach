@@ -1,13 +1,12 @@
 # Development Roadmap
 
-## Current review: WD-4 pronunciation intelligibility (pending multi-model review)
+## Current: WD-4 pronunciation intelligibility
 
-Fred's reported priority is that individual word pronunciation, sentence clarity and speech under interview pressure may cause misunderstanding; the desired outcome is **first-pass comprehension, not an Australian accent**. Independent technical review is required before development.
+Fred (2026-11-15) dropped the multi-model review; findings come from his own iPhone practice recordings.
 
-- Review brief: [WD-4 pronunciation / intelligibility multi-model review](research/WD-4-pronunciation-intelligibility-multimodel-review.md)
-- Status: **review only**; no approved WD-4 implementation task, no phoneme scorer integration, no changes to `next-execute-prompt.md`.
-- First audit item: inspect `WordDrill.evaluate` handling of missing/zero confidence; distinguish ASR recognition from proven pronunciation accuracy; preserve existing practice data.
-- Decision gate: collect at least two independent reviews and obtain Fred's approval before writing work into the project's sole execution handoff file.
+- Findings: [WD-4 device data findings](research/WD-4-device-data-findings.md) (original brief: [review brief](research/WD-4-pronunciation-intelligibility-multimodel-review.md))
+- Biggest issue: the iPhone app saved only 15% of each spoken answer (39/41 answers under half), so scoring and auto-collected words were built on fragments.
+- Proposed: WD-4A full transcript, WD-4B collect intended words, WD-4C seed 12 real misheard words, WD-4D drill false-pass fix. Approved 2026-11-15; WD-4A/B/D are in `next-execute-prompt.md`, WD-4C is manual.
 
 ## P0 — Device verification (before adding features)
 
