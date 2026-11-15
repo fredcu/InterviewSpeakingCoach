@@ -1,5 +1,14 @@
 # Development Roadmap
 
+## Current review: WD-4 pronunciation intelligibility (pending multi-model review)
+
+Fred's reported priority is that individual word pronunciation, sentence clarity and speech under interview pressure may cause misunderstanding; the desired outcome is **first-pass comprehension, not an Australian accent**. Independent technical review is required before development.
+
+- Review brief: [WD-4 pronunciation / intelligibility multi-model review](research/WD-4-pronunciation-intelligibility-multimodel-review.md)
+- Status: **review only**; no approved WD-4 implementation task, no phoneme scorer integration, no changes to `next-execute-prompt.md`.
+- First audit item: inspect `WordDrill.evaluate` handling of missing/zero confidence; distinguish ASR recognition from proven pronunciation accuracy; preserve existing practice data.
+- Decision gate: collect at least two independent reviews and obtain Fred's approval before writing work into the project's sole execution handoff file.
+
 ## P0 — Device verification (before adding features)
 
 - [ ] Build and run macOS target in Xcode on Apple Silicon.
