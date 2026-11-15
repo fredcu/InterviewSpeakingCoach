@@ -14,6 +14,8 @@
 | 1 | WD-4A 整段转写（**返工第 1 次**：上次卡在 Speech 授权，没有复现） | 第 2 节，先看 2.0 | `docs/handoffs/WD-4A-completed.md`（覆盖旧文件） |
 | 2 | WD-4B 补真实模型实测（代码已通过，只跑一次请求） | 第 3 节 | 追加到 `docs/handoffs/WD-4B-completed.md` 末尾 |
 
+WD-4A 停下不影响 WD-4B：WD-4B 和 WD-4A 无关，不管 WD-4A 结果如何都要做。
+
 WD-4C（把实测出的 12 个易错词加进词库）由 Fred 在 App 里手动做，不是执行端的任务。
 
 已通过任务的状态：
@@ -79,8 +81,9 @@ WD-4C（把实测出的 12 个易错词加进词库）由 Fred 在 App 里手动
 上次的临时 helper 调 `SFSpeechRecognizer.requestAuthorization` 后一直没有返回，所以没有复现，也没改代码（判断正确）。这次：
 1. 临时 helper 仍用 `.app` 形式，`CFBundleIdentifier` 固定为 `net.icuai.interviewspeakingcoach.wd4a-repro`，放在 `~/Project-work/isc-WD-4A/SpeechRepro.app`，**整个任务期间不要删、不要换路径**（换路径或重新签名可能要重新授权）。
 2. 直接启动 helper，等授权最多 180 秒。Fred 已经知道会有一个"语音识别"授权弹窗，会去点允许。
-3. 180 秒仍没返回，停下，在报告里写明，不要再试别的绕过方法。
-4. 复现成功后按 2.3–2.6 做。临时音频、脚本、helper 在任务结束时删除（先打印字面路径）。
+3. 第 2 次尝试（2026-11-15 15:40）授权成功，但识别报 `Siri and Dictation are disabled`；Fred 会先在系统设置里打开听写再派这一轮。仍报这个错就停下。
+4. 180 秒仍没返回，停下，在报告里写明，不要再试别的绕过方法。
+5. 复现成功后按 2.3–2.6 做。临时音频、脚本、helper 在任务结束时删除（先打印字面路径）。
 
 ### 2.1 问题（实测，不是推断）
 Fred iPhone 上 41 段面试回答：录音里约 4845 词，App 保存的 `transcript` 只有 731 词；39 段保存不到一半。例：190 秒的回答只存了 `Across the national get a walk`。面试官模型、评分、WPM、低置信度词都基于这些碎片。
