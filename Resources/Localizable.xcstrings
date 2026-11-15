@@ -1651,6 +1651,16 @@
         }
       }
     },
+    "没听清，再录一次": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn't catch that; record again."
+          }
+        }
+      }
+    },
     "添加": {
       "localizations": {
         "en": {
@@ -2047,6 +2057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unclear words"
+          }
+        }
+      }
+    },
+    "可能听错：": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Possible mishearing:"
           }
         }
       }

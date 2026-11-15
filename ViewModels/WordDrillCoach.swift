@@ -21,6 +21,7 @@ final class WordDrillCoach: ObservableObject {
     @Published private(set) var feedback: String?
     @Published private(set) var feedbackError: String?
     @Published private(set) var currentAttempt: DrillAttempt?
+    @Published private(set) var needsRecordingRetry = false
 
     private let settings: AppSettings
     private let interviewCoach: InterviewCoach
@@ -36,10 +37,7 @@ final class WordDrillCoach: ObservableObject {
 
     init(settings: AppSettings,
          interviewCoach: InterviewCoach,
-         root: URL = PracticeWordStore.documentsDirectory(),
-         sessionRoot: URL? = nil,
-         defaults: UserDefaults = .standard,
-         now: Date = Date()) {
+         root: URL = PracticeWordStore.documentsDirectory()) {
         self.settings = settings
         self.interviewCoach = interviewCoach
         self.root = root
@@ -51,21 +49,6 @@ final class WordDrillCoach: ObservableObject {
             list = PracticeWordList()
             storageError = error.localizedDescription
         }
-        let sessions = sessionRoot.map { SessionStore.loadAll(in: $0) } ?? SessionStore.loadAll()
-        backfillInterviewWords(sessions: sessions, defaults: defaults, now: now)
-    }
-
-    private func backfillInterviewWords(sessions: [InterviewSession], defaults: UserDefaults, now: Date) {
-        let key = "wordDrillBackfillDone"
-        guard !defaults.bool(forKey: key),
-              let since = WeakPointRange.last30Days.since(now: now) else { return }
-        for session in sessions where session.startedAt >= since {
-            for exchange in session.exchanges {
-                addInterviewWords(from: exchange)
-            }
-        }
-        guard storageError == nil else { return }
-        defaults.set(true, forKey: key)
     }
 
     var dueCount: Int { list.words.filter { $0.isDue }.count }
@@ -107,28 +90,25 @@ final class WordDrillCoach: ObservableObject {
         }
     }
 
-    func addInterviewWords(from exchange: InterviewExchange) -> String? {
-        guard let metrics = exchange.metrics else { return nil }
-        var firstKey: String?
-        var seen = Set<String>()
-        for item in metrics.lowConfidenceWords {
-            let key = PracticeWordList.key(for: item.word)
-            guard seen.insert(key).inserted,
-                  PracticeWordList.validationError(for: item.word) == nil,
-                  !PracticeWordList.isFunctionWord(key) else { continue }
-            let origin = list.origin(for: item.word, in: exchange)
-            if let existing = word(for: key) {
-                if origin == nil || origin.map({ existing.origins.contains($0) }) == true {
-                    firstKey = firstKey ?? existing.key
-                    continue
-                }
-            }
-            if let added = try? list.add(item.word, origin: origin, source: .interview) {
-                firstKey = firstKey ?? added
-            }
-        }
-        if firstKey != nil { save() }
-        return firstKey
+    func addMisheardWord(_ item: MisheardWord, from exchange: InterviewExchange) -> String? {
+        let heard = item.heard.trimmingCharacters(in: .whitespacesAndNewlines)
+        let intended = item.intended.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard PracticeWordList.containsWord(heard, in: exchange.transcript),
+              intended.caseInsensitiveCompare(heard) != .orderedSame,
+              PracticeWordList.validationError(for: intended) == nil else { return nil }
+        let key = PracticeWordList.key(for: intended)
+        if let existing = word(for: key) { return existing.key }
+        guard let sentence = PronunciationPractice.splitSentences(exchange.transcript)
+            .first(where: { PracticeWordList.containsWord(heard, in: $0) }) else { return nil }
+        let origin = WordOrigin(sentence: sentence,
+                                question: exchange.question,
+                                recordingFilename: exchange.recordingFilename,
+                                timestamp: nil,
+                                duration: nil,
+                                date: exchange.askedAt)
+        guard let added = try? list.add(intended, origin: origin, source: .interview) else { return nil }
+        save()
+        return added
     }
 
     func addWeakPointWord(_ rawWord: String, origin: WordOrigin?) -> String? {
@@ -183,6 +163,7 @@ final class WordDrillCoach: ObservableObject {
         queuePassAttemptDate = nil
         activeWordKey = word.key
         currentAttempt = nil
+        needsRecordingRetry = false
         selectedTargetIndex = 0
         resetFeedback()
         recordingError = nil
@@ -200,6 +181,7 @@ final class WordDrillCoach: ObservableObject {
     func selectTarget(_ index: Int) {
         guard index == 0 || (1...activeSentences.count).contains(index) else { return }
         selectedTargetIndex = index
+        needsRecordingRetry = false
         audio.stopSpeaking()
     }
 
@@ -247,6 +229,7 @@ final class WordDrillCoach: ObservableObject {
               activeTargetText != nil,
               interviewCoach.acquireMicrophone(for: .wordDrill) else { return }
         isStartingRecording = true
+        needsRecordingRetry = false
         recordingError = nil
         audio.stopSpeaking()
         Task {
@@ -287,12 +270,21 @@ final class WordDrillCoach: ObservableObject {
                 for key: String,
                 targetText: String,
                 mode: DrillMode,
-                date: Date = Date()) -> DrillAttempt {
+                date: Date = Date()) -> DrillAttempt? {
         let word = word(for: key)?.word ?? key
         let outcome = WordDrill.evaluate(word: word,
                                          targetText: targetText,
                                          transcript: answer.transcript,
                                          words: answer.words)
+        guard outcome.isAssessable else {
+            deletePracticeRecordings(answer.recordingFilename.map { [$0] } ?? [])
+            if activeWordKey == key {
+                currentAttempt = nil
+                needsRecordingRetry = true
+                resetFeedback()
+            }
+            return nil
+        }
         let attempt = DrillAttempt(date: date,
                                    mode: mode,
                                    text: targetText,
@@ -304,6 +296,7 @@ final class WordDrillCoach: ObservableObject {
         record(attempt, for: key)
 
         if activeWordKey == key {
+            needsRecordingRetry = false
             resetFeedback()
             if mode == .word, outcome.result == .clear,
                let activeWord, !sentenceOptions(for: activeWord).isEmpty {
@@ -322,7 +315,10 @@ final class WordDrillCoach: ObservableObject {
         let deleted = list.record(attempt: attempt, for: key)
         save()
         deletePracticeRecordings(deleted)
-        if activeWordKey == key { currentAttempt = attempt }
+        if activeWordKey == key {
+            currentAttempt = attempt
+            needsRecordingRetry = false
+        }
         if isQueueMode, queueKeys.indices.contains(queueIndex), queueKeys[queueIndex] == key {
             queuePassAttemptDate = word(for: key)?.isPassed == true ? attempt.date : nil
         }
@@ -357,6 +353,7 @@ final class WordDrillCoach: ObservableObject {
         audio.stopSpeaking()
         activeWordKey = nil
         currentAttempt = nil
+        needsRecordingRetry = false
         queueKeys = []
         queueIndex = 0
         queuePassAttemptDate = nil
@@ -387,6 +384,7 @@ final class WordDrillCoach: ObservableObject {
                 queueIndex = next
                 activeWordKey = word.key
                 currentAttempt = nil
+                needsRecordingRetry = false
                 queuePassAttemptDate = nil
                 selectedTargetIndex = 0
                 resetFeedback()

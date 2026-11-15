@@ -154,7 +154,11 @@ private struct WordDrillCardView: View {
                         }
                     }
                     recordingControls
-                    if let attempt { resultPanel(attempt) }
+                    if coach.needsRecordingRetry {
+                        Text(L("没听清，再录一次")).foregroundStyle(.orange)
+                    } else if let attempt {
+                        resultPanel(attempt)
+                    }
                     progress(word)
                 }
             }

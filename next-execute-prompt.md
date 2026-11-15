@@ -7,13 +7,12 @@
 
 ## 本次要做的
 
-**按顺序做 WD-4A → WD-4B → WD-4D，只做这三个，不扩大范围。** 依据：`docs/research/WD-4-device-data-findings.md`（审核方用 Fred iPhone 上 41 段录音做的实测，Fred 2026-11-15 同意据此开发）。
+**按顺序做下面两项，只做这两项，不扩大范围。** 依据：`docs/research/WD-4-device-data-findings.md`。
 
 | 顺序 | 任务 | 规格 | 完成报告 |
 |---|---|---|---|
-| 1 | WD-4A 整段转写 | 第 2 节 | `docs/handoffs/WD-4A-completed.md` |
-| 2 | WD-4B 收"想说的词" | 第 3 节 | `docs/handoffs/WD-4B-completed.md` |
-| 3 | WD-4D 单词练习不再假过关 | 第 4 节 | `docs/handoffs/WD-4D-completed.md` |
+| 1 | WD-4A 整段转写（**返工第 1 次**：上次卡在 Speech 授权，没有复现） | 第 2 节，先看 2.0 | `docs/handoffs/WD-4A-completed.md`（覆盖旧文件） |
+| 2 | WD-4B 补真实模型实测（代码已通过，只跑一次请求） | 第 3 节 | 追加到 `docs/handoffs/WD-4B-completed.md` 末尾 |
 
 WD-4C（把实测出的 12 个易错词加进词库）由 Fred 在 App 里手动做，不是执行端的任务。
 
@@ -21,6 +20,8 @@ WD-4C（把实测出的 12 个易错词加进词库）由 Fred 在 App 里手动
 
 | 任务 | 状态 | 审核 |
 |---|---|---|
+| WD-4B | 代码已通过（真实模型实测待补） | `docs/handoffs/WD-4B-review.md` |
+| WD-4D | 已通过 | `docs/handoffs/WD-4D-review.md` |
 | OD-1c | 已通过 | `docs/handoffs/OD-1c-review.md` |
 | JP-1 | 已通过（返工 1 次后） | `docs/handoffs/JP-1-review.md` |
 | IM-1 | 已通过 | `docs/handoffs/IM-1-review.md` |
@@ -74,6 +75,13 @@ WD-4C（把实测出的 12 个易错词加进词库）由 Fred 在 App 里手动
 
 ## 2. WD-4A：整段转写（iPhone 上丢了 85% 的回答）
 
+### 2.0 返工第 1 次（审核方 2026-11-15）
+上次的临时 helper 调 `SFSpeechRecognizer.requestAuthorization` 后一直没有返回，所以没有复现，也没改代码（判断正确）。这次：
+1. 临时 helper 仍用 `.app` 形式，`CFBundleIdentifier` 固定为 `net.icuai.interviewspeakingcoach.wd4a-repro`，放在 `~/Project-work/isc-WD-4A/SpeechRepro.app`，**整个任务期间不要删、不要换路径**（换路径或重新签名可能要重新授权）。
+2. 直接启动 helper，等授权最多 180 秒。Fred 已经知道会有一个"语音识别"授权弹窗，会去点允许。
+3. 180 秒仍没返回，停下，在报告里写明，不要再试别的绕过方法。
+4. 复现成功后按 2.3–2.6 做。临时音频、脚本、helper 在任务结束时删除（先打印字面路径）。
+
 ### 2.1 问题（实测，不是推断）
 Fred iPhone 上 41 段面试回答：录音里约 4845 词，App 保存的 `transcript` 只有 731 词；39 段保存不到一半。例：190 秒的回答只存了 `Across the national get a walk`。面试官模型、评分、WPM、低置信度词都基于这些碎片。
 
@@ -102,65 +110,10 @@ Fred iPhone 上 41 段面试回答：录音里约 4845 词，App 保存的 `tran
 
 ---
 
-## 3. WD-4B：收"想说的词"，不收"听错后的词"
+## 3. WD-4B：补真实模型实测
 
-### 3.1 问题（实测）
-自动收词把低置信度的**识别结果**收进词库：`yuppie`（Fred 说的是 ERP）、`obtuse`（Optus）、`appearance`（experience）、`pass`（parts）。另有大量 `not`、`from`、`have` 等常用词。68 个词只练了 7 个。
-
-### 3.2 做法：复用现有的 `evaluate` 请求，不新增模型调用
-1. `LLMClient.evaluatePrompt` 的 JSON 增加一个键：
-   `"misheardWords": [{"heard":"exact transcript word","intended":"word the candidate most likely said"}]`
-   提示词规则（英文写进 prompt）：只在结合问题、岗位 JD、简历、上下文后，transcript 里的词明显不合理、且能确定想说的词时才列出；`heard` 必须是 transcript 里的原词；`intended` 是一个英文单词或固定词组（≤ 3 词，如 `lead time`）；拿不准就不列；最多 5 个；没有就返回空数组。JD 和简历已经在系统提示里，不用另传。
-2. 解析：`heard` 不在 transcript 里、`intended` 为空、`intended == heard`（忽略大小写）的条目丢掉。旧会话没有这个键，解码为空数组，不报错。
-3. 面试回答卡片（`Views/InterviewView.swift` 的 `ExchangeCard`）：把现在的"识别不清：…"那一行换成"可能听错："，每项显示 `heard → intended`，每项可以点，点了把 `intended` 加进词库并打开单词练习（复用现有 `onPracticeUnclearWords` 的打开方式，改成带参数）。没有条目时这一行不显示。
-4. **删除自动收词**：`Views/RootView.swift` 里 `.onChange(of: coach.session?.exchanges.last?.id)` 自动调用 `addInterviewWords` 的那段删掉；加词只在 Fred 点了之后发生。`backfillInterviewWords` 不再调用（标记已经设过，不用清）。
-5. `intended` 是词组（含空格）时：`PracticeWordList.validationError` 现在不允许空格。本任务只允许单个词加进词库；词组项显示但不能点。不要改词库校验规则。
-6. Fred 现有词库**不删、不改**：已经收进来的词留着，由他自己删。
-
-### 3.3 不做
-- 不改历史页"薄弱点"（`WeakPointSummary`、`WeakPointsView`）。
-- 不改单词卡提示词、反馈提示词。
-- 不用模型猜音素或口音。
-
-### 3.4 允许改动的路径
-`Services/LLMClient.swift`、`Models/InterviewModels.swift`、`ViewModels/WordDrillCoach.swift`、`Views/InterviewView.swift`、`Views/RootView.swift`、`Tests/EvaluatePromptSnapshotTests.swift`、`Tests/SessionStoreAndQuestionBankTests.swift`，需要时新增 `Tests/MisheardWordsTests.swift`。`Resources` 下的本地化文件只加"可能听错："这一条。
-
-### 3.5 测试
-- 提示词快照更新；解析：正常、`heard` 不在原文、`intended` 为空或等于 `heard`、缺键（旧数据）、超过 5 个只取前 5。
-- 点击加词：单词加入并带 `WordOrigin`（句子取 transcript 中含 `heard` 的那句）；词组不能加；已存在的词不重复加。
-- 确认收到新回答后词库不会自动变化。
-- 用 LM Studio（`http://127.0.0.1:1234/v1`，`google/gemma-4-26b-a4b-qat`）跑一次真实 `evaluate`，用这段 transcript：`I understand obtuse is moving to a new SAP. I have been through the yuppie changes before and I have strong appearance in supply planning.`，岗位 JD 填 `Spares Planner at Optus, SAP ERP, inventory, lead times`。报告模型返回的 `misheardWords` 原样输出。LM Studio 没开就写"未验证"，不要编造。
-
-### 3.6 验收
-测试全部通过；真实请求能列出 obtuse→Optus 或 appearance→experience 中至少一项（没列出不算失败，但写进报告）；`git status` 只出现 3.4 的路径。
-
----
-
-## 4. WD-4D：单词练习"判断不了"时不算通过
-
-### 4.1 问题（代码路径确认，真实数据里 8 次通过暂未出现）
-`Models/WordDrill.swift` `WordDrill.evaluate` 有三种情况会返回 `.clear` 却没有可信依据：
-1. `words` 为空（没等到 final），第 48 行；
-2. 所有词 `confidence == 0`，第 48 行；
-3. 词数对不上、按词找不到 `asrWord`，`confidence == nil`，第 53 行把 `nil` 当作 `.clear`。
-
-### 4.2 做法：不加枚举、不迁移数据
-1. `DrillOutcome` 增加"判断不了"的表示（例如 `result` 改为可选，或加 `isAssessable: Bool`，选一个最小的写法）。`DrillResult` 枚举**不改**，`PracticeWords.json` 格式不变。
-2. 三种情况都返回"判断不了"。目标词没对上（现在返回 `.missed` 的分支）不变。
-3. `WordDrillCoach.record(answer:…)`：判断不了时**不记录** `DrillAttempt`、不请求模型反馈、不推进到句子；录音文件删除；界面在原来显示结果的位置显示"没听清，再录一次"。
-4. 过关、复习日期逻辑不改（不记录就自然不影响）。
-
-### 4.3 允许改动的路径
-`Models/WordDrill.swift`、`ViewModels/WordDrillCoach.swift`、`Views/WordDrillView.swift`、`Tests/WordDrillTests.swift`、`Tests/WordDrillCoachTests.swift`；本地化文件只加"没听清，再录一次"。
-
-### 4.4 测试
-- `Tests/WordDrillTests.swift:30` 现有断言（全 0 置信度 → `.clear`）改为"判断不了"。
-- 新增：`words` 为空；词数对不上且找不到对应词；正常高置信度仍是 `.clear`；低置信度仍是 `.unclear`；没对上仍是 `.missed`。
-- Coach：判断不了时 `attempts` 数量不变、录音文件被删除、`isPassed` 不变。
-- 旧的 `PracticeWords.json`（用现有测试夹具）能正常读出。
-
-### 4.5 验收
-测试全部通过；`git status` 只出现 4.3 的路径。
+代码已通过（`docs/handoffs/WD-4B-review.md`），不要改代码。LM Studio 现在不需要 token（`curl http://127.0.0.1:1234/v1/models` 返回 200）。
+用产品的 `LLMClient.evaluate`（模型 `google/gemma-4-26b-a4b-qat`）跑一次，transcript：`I understand obtuse is moving to a new SAP. I have been through the yuppie changes before and I have strong appearance in supply planning.`，岗位 JD：`Spares Planner at Optus, SAP ERP, inventory, lead times`。把返回的 `misheardWords` 原样写进报告。没列出 obtuse→Optus 或 appearance→experience 也不算失败，照实写。
 
 ## 5. 审核方备注（执行端不用管）
 - **OD-2 预案（HF 导入，Fred 2026-11-09 要求过，OD-1 之后再写规格）**：输入 `owner/repo`，先请求 `https://huggingface.co/api/models/<id>` 看文件清单和大小。必须是 MLX 格式（`config.json`、`*.safetensors`、tokenizer 文件齐全）；`model_type` 要在所链接的 `mlx-swift-lm` 版本支持范围内；受限（需登录）仓库不支持；总大小超过内存门槛直接拒绝（iOS 因内存超限被系统杀掉无法捕获，必须在下载前拦）；只允许 `huggingface.co` 的 https，按 HF 给的 sha256 校验；启用前先跑一遍 OD-0 的自动检查，不过关不启用；显示许可证。导入的模型也只服务轻量任务。

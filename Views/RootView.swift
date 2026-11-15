@@ -21,8 +21,8 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             NavigationStack {
-                InterviewView(settings: settings, coach: coach) { exchange in
-                    guard let key = wordDrillCoach.addInterviewWords(from: exchange) else { return }
+                InterviewView(settings: settings, coach: coach) { item, exchange in
+                    guard let key = wordDrillCoach.addMisheardWord(item, from: exchange) else { return }
                     openWordDrill(key)
                 }
             }
@@ -63,12 +63,6 @@ struct RootView: View {
         .frame(minWidth: 760, minHeight: 600)
         #endif
         .environment(\.locale, settings.appLanguage.locale)
-        .onChange(of: coach.session?.exchanges.last?.id) { oldID, newID in
-            guard oldID != newID,
-                  let exchange = coach.session?.exchanges.last,
-                  exchange.metrics != nil else { return }
-            _ = wordDrillCoach.addInterviewWords(from: exchange)
-        }
     }
 
     private func openWordDrill(_ key: String) {

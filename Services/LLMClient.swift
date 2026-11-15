@@ -323,10 +323,23 @@ struct LLMClient {
         let raw = try await complete(system: system, user: user, task: .evaluate)
         guard let object = PromptLibrary.extractJSONObject(raw),
               let data = object.data(using: .utf8),
-              let review = try? JSONDecoder().decode(CoachReview.self, from: data) else {
+              var review = try? JSONDecoder().decode(CoachReview.self, from: data) else {
             throw LLMError.malformedResponse
         }
+        review.misheardWords = Self.validMisheardWords(review.misheardWords, in: transcript)
         return review
+    }
+
+    static func validMisheardWords(_ words: [MisheardWord], in transcript: String) -> [MisheardWord] {
+        let transcriptWords = Set(PronunciationPractice.tokens(in: transcript).map(\.normalized))
+        return words.prefix(5).compactMap { item in
+            let heard = item.heard.trimmingCharacters(in: .whitespacesAndNewlines)
+            let intended = item.intended.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard transcriptWords.contains(PracticeWordList.key(for: heard)),
+                  !intended.isEmpty,
+                  intended.caseInsensitiveCompare(heard) != .orderedSame else { return nil }
+            return MisheardWord(heard: heard, intended: intended)
+        }
     }
 
     static func evaluatePrompt(question: String,
@@ -382,6 +395,7 @@ struct LLMClient {
           "fluency": 1,
           "clarity": 1,
           "grammarIssues": [{"quote":"exact transcript text","correction":"corrected text","type":"past_tense"}],
+          "misheardWords": [{"heard":"exact transcript word","intended":"word or phrase"}],
           "notes": "Brief English feedback on the 2 most important issues; quote English fragments for grammar issues. Do not judge accent.",
           "suggestedAnswer": "A concise, natural English improvement that stays strictly within the candidate's stated facts and does NOT invent metrics, responsibilities, or results.",
           "nextQuestion": "An English follow-up that probes the candidate's last answer, or a new relevant question. Empty string if no next question.",
@@ -391,6 +405,7 @@ struct LLMClient {
         Fluency is a 1-5 score based on available speech timing metrics; return null if those metrics are unavailable.
         Clarity is a 1-5 score based only on recognition confidence and means how easy the words were to recognize. It is not phoneme or accent scoring. Return null if confidence data is unavailable or all confidence values are zero.
         Each grammarIssues quote MUST be an exact original substring of the candidate answer transcript. Return an empty array when there are no grammar issues. Types must be past_tense, agreement, article, preposition, or other.
+        Only list a misheardWords item when the transcript word is clearly unreasonable after considering the question, job description, resume, and context, and you can identify the candidate's likely intended word. The heard value MUST be an exact word from the transcript; intended must be an English word or fixed phrase of no more than 3 words. Do not guess. Return at most 5 items, or an empty array when unsure or when there are none.
         Never score phoneme pronunciation or accent from text. If the transcript is incomplete, note uncertainty.
         If there will be another question, prefer a short probing follow-up if the answer allows it.
         If there is not another question, nextQuestion MUST be empty.

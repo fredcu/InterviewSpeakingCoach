@@ -5,6 +5,7 @@ struct DrillOutcome: Equatable {
     var confidence: Double?
     var heardAs: String?
     var alternatives: [String]
+    var isAssessable = true
 }
 
 enum WordDrill {
@@ -45,12 +46,16 @@ enum WordDrill {
         } else {
             asrWord = words.first { PracticeWordList.key(for: $0.word) == spokenWords[transcriptIndex].normalized }
         }
-        guard !words.isEmpty, !words.allSatisfy({ $0.confidence == 0 }) else {
-            return DrillOutcome(result: .clear, confidence: nil, heardAs: nil, alternatives: asrWord?.alternatives ?? [])
+        guard !words.isEmpty,
+              !words.allSatisfy({ $0.confidence == 0 }),
+              let confidence = asrWord?.confidence else {
+            return DrillOutcome(result: .clear,
+                                confidence: nil,
+                                heardAs: nil,
+                                alternatives: asrWord?.alternatives ?? [],
+                                isAssessable: false)
         }
-
-        let confidence = asrWord?.confidence
-        return DrillOutcome(result: confidence.map { $0 < SpeechMetrics.lowConfidenceThreshold } == true ? .unclear : .clear,
+        return DrillOutcome(result: confidence < SpeechMetrics.lowConfidenceThreshold ? .unclear : .clear,
                             confidence: confidence,
                             heardAs: nil,
                             alternatives: asrWord?.alternatives ?? [])

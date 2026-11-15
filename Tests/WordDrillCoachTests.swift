@@ -11,27 +11,17 @@ final class WordDrillCoachTests: XCTestCase {
         let interviewCoach = InterviewCoach()
         let coach = makeCoach(root: root, interviewCoach: interviewCoach)
         let base = Date(timeIntervalSince1970: 1_800_000_000)
-        let metrics = SpeechMetrics(speechStartSeconds: 0,
-                                    wordsPerMinute: 100,
-                                    averagePauseSeconds: nil,
-                                    longPauses: [],
-                                    lowConfidenceWords: [LowConfidenceWord(word: "think", confidence: 0.2, timestamp: 1, duration: 0.3)],
-                                    averageConfidence: 0.2)
-        let exchange = InterviewExchange(askedAt: base,
-                                         question: "Tell me about your work.",
-                                         transcript: "I think carefully.",
-                                         recordingFilename: "interview.m4a",
-                                         durationSeconds: 2,
-                                         review: nil,
-                                         metrics: metrics)
-        let key = try XCTUnwrap(coach.addInterviewWords(from: exchange))
+        let key = try XCTUnwrap(coach.addWeakPointWord("think", origin: nil))
         FileManager.default.createFile(atPath: recordings.appendingPathComponent("interview.m4a").path, contents: Data([1]))
 
-        let first = coach.record(answer: RecordedAnswer(transcript: "think", recordingFilename: "practice-0.m4a", durationSeconds: 1),
+        let first = try XCTUnwrap(coach.record(answer: RecordedAnswer(transcript: "think",
+                                                                     recordingFilename: "practice-0.m4a",
+                                                                     durationSeconds: 1,
+                                                                     words: [.init(word: "think", timestamp: 0, duration: 0.3, confidence: 0.9)]),
                                  for: key,
                                  targetText: "think",
                                  mode: .word,
-                                 date: base)
+                                 date: base))
         XCTAssertEqual(first.result, .clear)
         FileManager.default.createFile(atPath: recordings.appendingPathComponent("practice-0.m4a").path, contents: Data([1]))
 
@@ -115,7 +105,8 @@ final class WordDrillCoachTests: XCTestCase {
         coach.startTraining()
 
         for attemptIndex in 0..<3 {
-            _ = coach.record(answer: RecordedAnswer(transcript: "think", recordingFilename: nil, durationSeconds: 0.2),
+            _ = coach.record(answer: RecordedAnswer(transcript: "think", recordingFilename: nil, durationSeconds: 0.2,
+                                                    words: [.init(word: "think", timestamp: 0, duration: 0.2, confidence: 0.9)]),
                             for: "think", targetText: "think", mode: .word,
                             date: date.addingTimeInterval(Double(attemptIndex)))
         }
@@ -124,7 +115,8 @@ final class WordDrillCoachTests: XCTestCase {
         XCTAssertEqual(coach.activeWordKey, "stock")
 
         for attemptIndex in 0..<3 {
-            _ = coach.record(answer: RecordedAnswer(transcript: "stock", recordingFilename: nil, durationSeconds: 0.2),
+            _ = coach.record(answer: RecordedAnswer(transcript: "stock", recordingFilename: nil, durationSeconds: 0.2,
+                                                    words: [.init(word: "stock", timestamp: 0, duration: 0.2, confidence: 0.9)]),
                             for: "stock", targetText: "stock", mode: .word,
                             date: date.addingTimeInterval(Double(attemptIndex + 10)))
         }
@@ -149,8 +141,10 @@ final class WordDrillCoachTests: XCTestCase {
 
         coach.openWord("think")
         XCTAssertNil(coach.currentAttempt)
-        let attempt = coach.record(answer: RecordedAnswer(transcript: "think", recordingFilename: nil, durationSeconds: 0.2),
-                                  for: "think", targetText: "think", mode: .word, date: date)
+        let attempt = try XCTUnwrap(coach.record(answer: RecordedAnswer(transcript: "think", recordingFilename: nil,
+                                                                         durationSeconds: 0.2,
+                                                                         words: [.init(word: "think", timestamp: 0, duration: 0.2, confidence: 0.9)]),
+                                                        for: "think", targetText: "think", mode: .word, date: date))
         XCTAssertEqual(coach.currentAttempt, attempt)
 
         coach.startTraining()
@@ -161,91 +155,105 @@ final class WordDrillCoachTests: XCTestCase {
         XCTAssertNil(coach.currentAttempt)
     }
 
-    func testRepeatedInterviewAdditionKeepsPassedWordAndHitCount() throws {
+    func testUnassessableAnswerDoesNotRecordOrAdvanceAndDeletesRecording() throws {
         let root = try temporaryDirectory()
         defer { cleanup(root) }
-        let base = Calendar.current.startOfDay(for: Date(timeIntervalSince1970: 1_800_000_000)).addingTimeInterval(12 * 60 * 60)
-        let metrics = SpeechMetrics(speechStartSeconds: 0, wordsPerMinute: 100,
-                                    averagePauseSeconds: nil, longPauses: [],
-                                    lowConfidenceWords: [LowConfidenceWord(word: "think", confidence: 0.2, timestamp: 1, duration: 0.3)],
-                                    averageConfidence: 0.2)
-        let exchange = InterviewExchange(askedAt: base, question: "Tell me about your work.",
-                                        transcript: "I think carefully.", recordingFilename: nil,
-                                        durationSeconds: 2, review: nil, metrics: metrics)
-        let coach = makeCoach(root: root)
-        let key = try XCTUnwrap(coach.addInterviewWords(from: exchange))
-        let nextDay = try XCTUnwrap(Calendar.current.date(byAdding: .day, value: 1, to: base))
-        for date in [base.addingTimeInterval(60), nextDay.addingTimeInterval(60), nextDay.addingTimeInterval(120)] {
-            _ = coach.record(DrillAttempt(date: date, mode: .word, text: "think", result: .clear,
-                                          confidence: nil, heardAs: nil, recordingFilename: nil), for: key)
+        let recordings = root.appendingPathComponent("Recordings", isDirectory: true)
+        try FileManager.default.createDirectory(at: recordings, withIntermediateDirectories: true)
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let card = WordCard(ipa: "/x/", syllables: [], stressIndex: 0, tip: "", pitfall: nil,
+                            examples: ["I think about the plan carefully."])
+        let attempts = (0..<3).map { offset in
+            DrillAttempt(date: date.addingTimeInterval(Double(offset) * 86_400),
+                        mode: .word,
+                        text: "think",
+                        result: .clear,
+                        confidence: 0.9,
+                        heardAs: nil,
+                        recordingFilename: nil)
         }
-        let before = try XCTUnwrap(coach.word(for: key))
-        XCTAssertTrue(before.isPassed)
-        XCTAssertEqual(before.interviewHitCount, 1)
+        try PracticeWordStore.save(PracticeWordList(words: [
+            PracticeWord(key: "think", word: "think", addedAt: date, card: card, attempts: attempts)
+        ]), in: root)
+        let coach = makeCoach(root: root)
+        coach.openWord("think")
+        XCTAssertTrue(coach.isPassed)
+        XCTAssertFalse(coach.activeSentences.isEmpty)
+        FileManager.default.createFile(atPath: recordings.appendingPathComponent("unassessable.m4a").path, contents: Data([1]))
 
-        XCTAssertEqual(coach.addInterviewWords(from: exchange), key)
-        XCTAssertEqual(coach.addInterviewWords(from: exchange), key)
-        let after = try XCTUnwrap(coach.word(for: key))
-        XCTAssertEqual(after.interviewHitCount, 1)
-        XCTAssertEqual(after.lastFlaggedAt, before.lastFlaggedAt)
-        XCTAssertTrue(after.isPassed)
+        let result = coach.record(answer: RecordedAnswer(transcript: "think",
+                                                         recordingFilename: "unassessable.m4a",
+                                                         durationSeconds: 0.2),
+                                  for: "think",
+                                  targetText: "think",
+                                  mode: .word,
+                                  date: date.addingTimeInterval(3 * 86_400))
+
+        XCTAssertNil(result)
+        XCTAssertEqual(coach.word(for: "think")?.attempts.count, 3)
+        XCTAssertTrue(coach.isPassed)
+        XCTAssertEqual(coach.selectedTargetIndex, 0)
+        XCTAssertNil(coach.currentAttempt)
+        XCTAssertTrue(coach.needsRecordingRetry)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: recordings.appendingPathComponent("unassessable.m4a").path))
+        XCTAssertFalse(coach.isLoadingFeedback)
+        XCTAssertNil(coach.feedback)
+        XCTAssertNil(coach.feedbackError)
     }
 
-    func testInterviewAnswerCollectionAddsWordOnceWhenSameExchangeIsDeliveredAgain() throws {
+    func testMisheardWordIsAddedOnlyWhenRequestedWithHeardSentenceOrigin() throws {
         let root = try temporaryDirectory()
         defer { cleanup(root) }
         let base = Date(timeIntervalSince1970: 1_800_000_000)
-        let metrics = SpeechMetrics(speechStartSeconds: 0, wordsPerMinute: 100,
-                                    averagePauseSeconds: nil, longPauses: [],
-                                    lowConfidenceWords: [LowConfidenceWord(word: "think", confidence: 0.2, timestamp: 1, duration: 0.3)],
-                                    averageConfidence: 0.2)
-        let exchange = InterviewExchange(askedAt: base, question: "Tell me about your work.",
-                                        transcript: "I think carefully.", recordingFilename: nil,
-                                        durationSeconds: 2, review: nil, metrics: metrics)
-        let coach = makeCoach(root: root, now: base)
+        let exchange = InterviewExchange(askedAt: base,
+                                         question: "Tell me about the network.",
+                                         transcript: "I discussed obtuse yesterday. Then I checked the supply plan.",
+                                         recordingFilename: "interview.m4a",
+                                         durationSeconds: 8,
+                                         review: CoachReview(misheardWords: [MisheardWord(heard: "obtuse", intended: "Optus")]))
+        let coach = makeCoach(root: root)
+        XCTAssertTrue(coach.list.words.isEmpty)
 
-        XCTAssertEqual(coach.addInterviewWords(from: exchange), "think")
-        XCTAssertEqual(coach.addInterviewWords(from: exchange), "think")
-        XCTAssertEqual(coach.word(for: "think")?.interviewHitCount, 1)
+        let key = try XCTUnwrap(coach.addMisheardWord(try XCTUnwrap(exchange.review?.misheardWords.first), from: exchange))
+        let added = try XCTUnwrap(coach.word(for: key))
+        XCTAssertEqual(key, "optus")
+        XCTAssertEqual(added.origins.first?.sentence, "I discussed obtuse yesterday.")
+        XCTAssertEqual(added.origins.first?.question, exchange.question)
+        XCTAssertEqual(added.origins.first?.recordingFilename, "interview.m4a")
+        XCTAssertEqual(added.origins.first?.date, base)
     }
 
-    func testOneTimeBackfillUsesRecentSessionsFiltersFunctionWordsAndKeepsDeletions() throws {
+    func testMisheardPhraseCannotBeAdded() throws {
         let root = try temporaryDirectory()
         defer { cleanup(root) }
-        let now = Date(timeIntervalSince1970: 1_800_000_000)
-        let cutoff = try XCTUnwrap(WeakPointRange.last30Days.since(now: now))
-        let recentMetrics = SpeechMetrics(speechStartSeconds: 0, wordsPerMinute: 100,
-                                          averagePauseSeconds: nil, longPauses: [],
-                                          lowConfidenceWords: [LowConfidenceWord(word: "think", confidence: 0.2, timestamp: 1),
-                                                               LowConfidenceWord(word: "the", confidence: 0.2, timestamp: 2)],
-                                          averageConfidence: 0.2)
-        let recentExchange = InterviewExchange(askedAt: cutoff, question: "Tell me about your work.",
-                                              transcript: "I think the plan worked.", recordingFilename: nil,
-                                              durationSeconds: 2, review: nil, metrics: recentMetrics)
-        let oldMetrics = SpeechMetrics(speechStartSeconds: 0, wordsPerMinute: 100,
-                                       averagePauseSeconds: nil, longPauses: [],
-                                       lowConfidenceWords: [LowConfidenceWord(word: "stock", confidence: 0.2, timestamp: 1)],
-                                       averageConfidence: 0.2)
-        let oldExchange = InterviewExchange(askedAt: cutoff.addingTimeInterval(-60), question: "Old question.",
-                                           transcript: "Stock was delayed.", recordingFilename: nil,
-                                           durationSeconds: 2, review: nil, metrics: oldMetrics)
-        try SessionStore.save(InterviewSession(startedAt: cutoff, jobTitle: "Test", strictMode: false,
-                                               targetQuestions: 1, exchanges: [recentExchange]), in: root)
-        try SessionStore.save(InterviewSession(startedAt: cutoff.addingTimeInterval(-60), jobTitle: "Test",
-                                               strictMode: false, targetQuestions: 1, exchanges: [oldExchange]), in: root)
-        let defaults = testDefaults(for: root)
+        let exchange = InterviewExchange(question: "How do you plan?",
+                                         transcript: "We need time to confirm supply.",
+                                         recordingFilename: nil,
+                                         durationSeconds: 2,
+                                         review: nil)
+        let coach = makeCoach(root: root)
 
-        let first = makeCoach(root: root, defaults: defaults, now: now)
-        XCTAssertTrue(defaults.bool(forKey: "wordDrillBackfillDone"))
-        XCTAssertEqual(first.list.words.map(\.key), ["think"])
-        XCTAssertEqual(first.word(for: "think")?.interviewHitCount, 1)
+        XCTAssertNil(coach.addMisheardWord(MisheardWord(heard: "need", intended: "lead time"), from: exchange))
+        XCTAssertTrue(coach.list.words.isEmpty)
+    }
 
-        let second = makeCoach(root: root, defaults: defaults, now: now)
-        XCTAssertEqual(second.word(for: "think")?.interviewHitCount, 1)
-        second.deleteWord("think")
+    func testRepeatedMisheardWordDoesNotAddASecondHitOrOrigin() throws {
+        let root = try temporaryDirectory()
+        defer { cleanup(root) }
+        let exchange = InterviewExchange(question: "Tell me about the network.",
+                                         transcript: "I discussed obtuse yesterday.",
+                                         recordingFilename: nil,
+                                         durationSeconds: 2,
+                                         review: nil)
+        let coach = makeCoach(root: root)
+        let item = MisheardWord(heard: "obtuse", intended: "Optus")
 
-        let third = makeCoach(root: root, defaults: defaults, now: now)
-        XCTAssertNil(third.word(for: "think"))
+        let first = try XCTUnwrap(coach.addMisheardWord(item, from: exchange))
+        let before = try XCTUnwrap(coach.word(for: first))
+        XCTAssertEqual(coach.addMisheardWord(item, from: exchange), first)
+        let after = try XCTUnwrap(coach.word(for: first))
+        XCTAssertEqual(after.interviewHitCount, before.interviewHitCount)
+        XCTAssertEqual(after.origins, before.origins)
     }
 
     private func temporaryDirectory() throws -> URL {
@@ -255,25 +263,13 @@ final class WordDrillCoachTests: XCTestCase {
     }
 
     private func makeCoach(root: URL,
-                           interviewCoach: InterviewCoach? = nil,
-                           defaults: UserDefaults? = nil,
-                           now: Date = Date()) -> WordDrillCoach {
+                           interviewCoach: InterviewCoach? = nil) -> WordDrillCoach {
         WordDrillCoach(settings: AppSettings(),
                        interviewCoach: interviewCoach ?? InterviewCoach(),
-                       root: root,
-                       sessionRoot: root,
-                       defaults: defaults ?? testDefaults(for: root),
-                       now: now)
-    }
-
-    private func testDefaults(for root: URL) -> UserDefaults {
-        let name = "WordDrillCoachTests.\(root.lastPathComponent)"
-        return UserDefaults(suiteName: name)!
+                       root: root)
     }
 
     private func cleanup(_ root: URL) {
-        let name = "WordDrillCoachTests.\(root.lastPathComponent)"
-        UserDefaults(suiteName: name)?.removePersistentDomain(forName: name)
         try? FileManager.default.removeItem(at: root)
     }
 }

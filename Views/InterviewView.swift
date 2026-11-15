@@ -3,7 +3,7 @@ import SwiftUI
 struct InterviewView: View {
     @ObservedObject var settings: AppSettings
     @ObservedObject var coach: InterviewCoach
-    var onPracticeUnclearWords: ((InterviewExchange) -> Void)? = nil
+    var onPracticeMisheardWord: ((MisheardWord, InterviewExchange) -> Void)? = nil
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var jobs: JobsModel
     @State private var showingPicker = false
@@ -361,7 +361,7 @@ struct InterviewView: View {
                                  exchange: exchange,
                                  audio: coach.audio,
                                  replay: { coach.replay(exchange) },
-                                 onPracticeUnclearWords: { onPracticeUnclearWords?(exchange) })
+                                 onPracticeMisheardWord: { item in onPracticeMisheardWord?(item, exchange) })
                 }
             }
         }
@@ -397,13 +397,7 @@ struct ExchangeCard: View {
     let exchange: InterviewExchange
     @ObservedObject var audio: SpeechOutput
     let replay: () -> Void
-    var onPracticeUnclearWords: (() -> Void)? = nil
-
-    private var hasPracticeableWords: Bool {
-        exchange.metrics?.lowConfidenceWords.contains {
-            PracticeWordList.validationError(for: $0.word) == nil && !PracticeWordList.isFunctionWord($0.word)
-        } == true
-    }
+    var onPracticeMisheardWord: ((MisheardWord) -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -441,18 +435,23 @@ struct ExchangeCard: View {
                         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8))
                     }
                 }
-                if let metrics = exchange.metrics,
-                   metrics.averageConfidence > 0,
-                   !metrics.lowConfidenceWords.isEmpty {
-                    HStack {
-                        Text(L("识别不清：") + joinedList(metrics.lowConfidenceWords.map {
-                            "\($0.word) \(Int(($0.confidence * 100).rounded()))%"
-                        }))
+                if !review.misheardWords.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(L("可能听错："))
                             .font(.subheadline)
-                        Spacer(minLength: 4)
-                        if hasPracticeableWords, let onPracticeUnclearWords {
-                            Button("练习这些词", action: onPracticeUnclearWords)
-                                .buttonStyle(.borderless)
+                        ForEach(review.misheardWords.indices, id: \.self) { index in
+                            let item = review.misheardWords[index]
+                            let label = "\(item.heard) → \(item.intended)"
+                            if PracticeWordList.validationError(for: item.intended) == nil,
+                               let onPracticeMisheardWord {
+                                Button(label) { onPracticeMisheardWord(item) }
+                                    .buttonStyle(.borderless)
+                                    .font(.subheadline)
+                            } else {
+                                Text(label)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }

@@ -21,19 +21,40 @@ final class WordDrillTests: XCTestCase {
                                            transcript: "think",
                                            words: [.init(word: "think", timestamp: 0, duration: 0.4, confidence: 0.3, alternatives: ["sink"])])
         XCTAssertEqual(uncertain.result, .unclear)
+        XCTAssertTrue(uncertain.isAssessable)
         XCTAssertEqual(uncertain.confidence, 0.3)
         XCTAssertEqual(uncertain.alternatives, ["sink"])
+
+        let clear = WordDrill.evaluate(word: "think",
+                                       targetText: "think",
+                                       transcript: "think",
+                                       words: [.init(word: "think", timestamp: 0, duration: 0.4, confidence: 0.9)])
+        XCTAssertEqual(clear.result, .clear)
+        XCTAssertTrue(clear.isAssessable)
 
         let unavailable = WordDrill.evaluate(word: "think",
                                              targetText: "think",
                                              transcript: "think",
                                              words: [.init(word: "think", timestamp: 0, duration: 0.4, confidence: 0)])
-        XCTAssertEqual(unavailable.result, .clear)
+        XCTAssertFalse(unavailable.isAssessable)
         XCTAssertNil(unavailable.confidence)
     }
 
+    func testMissingOrUnmatchedASRWordsAreNotAssessable() {
+        let empty = WordDrill.evaluate(word: "think", targetText: "think", transcript: "think", words: [])
+        XCTAssertFalse(empty.isAssessable)
+
+        let unmatched = WordDrill.evaluate(word: "stock",
+                                           targetText: "stock",
+                                           transcript: "I think stock",
+                                           words: [.init(word: "think", timestamp: 1, duration: 0.4, confidence: 0.9)])
+        XCTAssertFalse(unmatched.isAssessable)
+    }
+
     func testTargetMissingIsAUsageMiss() {
-        XCTAssertEqual(WordDrill.evaluate(word: "think", targetText: "answer", transcript: "answer", words: []).result, .missed)
+        let outcome = WordDrill.evaluate(word: "think", targetText: "answer", transcript: "answer", words: [])
+        XCTAssertEqual(outcome.result, .missed)
+        XCTAssertTrue(outcome.isAssessable)
     }
 
     func testWordCardPromptIncludesRequiredRulesAndContext() {
@@ -262,7 +283,13 @@ final class WordDrillTests: XCTestCase {
                         heardAs: String?,
                         file: StaticString = #filePath,
                         line: UInt = #line) {
-        let outcome = WordDrill.evaluate(word: word, targetText: target, transcript: transcript, words: [])
+        let words = PronunciationPractice.tokens(in: transcript).enumerated().map { index, token in
+            SpeechMetricWord(word: token.original,
+                             timestamp: Double(index),
+                             duration: 0.2,
+                             confidence: 0.9)
+        }
+        let outcome = WordDrill.evaluate(word: word, targetText: target, transcript: transcript, words: words)
         XCTAssertEqual(outcome.result, result, file: file, line: line)
         XCTAssertEqual(outcome.heardAs, heardAs, file: file, line: line)
     }

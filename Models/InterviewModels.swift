@@ -163,13 +163,14 @@ struct CoachReview: Codable, Equatable {
     var fluency: Int? = nil
     var clarity: Int? = nil
     var grammarIssues: [GrammarIssue]? = nil
+    var misheardWords: [MisheardWord] = []
     var notes: String?
     var suggestedAnswer: String?
     var nextQuestion: String?
     var isFollowUp: Bool?
 
     private enum CodingKeys: String, CodingKey {
-        case relevance, specificity, structure, grammar, fluency, clarity, grammarIssues
+        case relevance, specificity, structure, grammar, fluency, clarity, grammarIssues, misheardWords
         case notes, suggestedAnswer, nextQuestion, isFollowUp
     }
 
@@ -185,6 +186,11 @@ struct CoachReview: Codable, Equatable {
     }
 }
 
+struct MisheardWord: Codable, Equatable {
+    var heard: String
+    var intended: String
+}
+
 extension CoachReview {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -196,6 +202,8 @@ extension CoachReview {
         clarity = try values.decodeIfPresent(Int.self, forKey: .clarity)
         grammarIssues = (try? values.decode([LossyDecodable<GrammarIssue>].self, forKey: .grammarIssues))?
             .compactMap(\.value)
+        misheardWords = (try? values.decode([LossyDecodable<MisheardWord>].self, forKey: .misheardWords))?
+            .compactMap(\.value) ?? []
         notes = try values.decodeIfPresent(String.self, forKey: .notes)
         suggestedAnswer = try values.decodeIfPresent(String.self, forKey: .suggestedAnswer)
         nextQuestion = try values.decodeIfPresent(String.self, forKey: .nextQuestion)
